@@ -21,10 +21,10 @@ interface ActionListProps {
 }
 
 const rowBase =
-  "flex h-row min-h-target w-full items-center justify-between gap-3 px-md font-sans text-action transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-row min-h-target w-full items-center justify-between gap-3 px-sm text-left font-sans text-action transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 /**
- * Tool actions as a list of 52px rows with the keyboard shortcut on the right.
+ * Tool actions as a list of 44px rows with the keyboard shortcut on the right.
  * Vertical from 1024px; below that, a horizontally scrollable row.
  */
 export function ActionList({ actions, secondaryItems = [], ariaLabel }: ActionListProps) {
@@ -62,9 +62,11 @@ export function ActionList({ actions, secondaryItems = [], ariaLabel }: ActionLi
               action.variant === "danger" && "text-danger hover:bg-surface",
             )}
           >
-            <span className="flex items-center gap-2">
+            <span className="flex min-w-0 items-center gap-2 leading-tight">
               <i
-                className={action.loading ? "fas fa-spinner fa-spin" : `fas fa-${action.icon}`}
+                className={
+                  action.loading ? "fas fa-fw fa-spinner fa-spin" : `fas fa-fw fa-${action.icon}`
+                }
                 aria-hidden="true"
               ></i>
               {action.label}
@@ -87,8 +89,8 @@ export function ActionList({ actions, secondaryItems = [], ariaLabel }: ActionLi
             data-variant="secondary"
             className={cn(rowBase, "text-text-muted hover:bg-surface hover:text-text")}
           >
-            <span className="flex items-center gap-2">
-              <i className={`fas fa-${item.icon}`} aria-hidden="true"></i>
+            <span className="flex min-w-0 items-center gap-2 leading-tight">
+              <i className={`fas fa-fw fa-${item.icon}`} aria-hidden="true"></i>
               {item.label}
             </span>
             {kbd(item.shortcut)}

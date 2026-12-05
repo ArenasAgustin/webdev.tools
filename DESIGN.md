@@ -96,7 +96,7 @@ components:
     textColor: "{colors.text}"
     borderColor: "{colors.line}"
     rounded: "{rounded.none}"
-    height: 52px
+    height: 44px
     padding: 0 14px
     typography: "{typography.action}"
   action-row-active:
@@ -212,7 +212,7 @@ El punto final del título ("JSON**.**") va en itálica y en `primary`: es la fi
 ## Layout
 
 - **Grilla de 12 columnas** con `gutter` de 24px y margen lateral de 48px (16px en mobile).
-- **Página de herramienta:** título compacto (`title`) en una sola línea arriba; debajo, columna izquierda de 3 columnas (lista de acciones) y columna derecha de 9 con los editores. Desde 1280px los editores A y B van lado a lado; por debajo, A arriba y B abajo. El ancho máximo de la página es 1600px: el espacio es para el código.
+- **Página de herramienta:** título compacto (`title`) en una sola línea arriba; debajo, una columna fija de 17rem (272px) con la lista de acciones y, a la derecha, los editores ocupando el resto del ancho. Los íconos de las acciones tienen ancho fijo para que las etiquetas queden alineadas. Desde 1280px los editores A y B van lado a lado; por debajo, A arriba y B abajo. El ancho máximo de la página es 1600px: el espacio es para el código.
 - **Header:** marca a la izquierda, navegación de herramientas al centro y, a la derecha, idioma y búsqueda (`Ctrl K`). Reemplaza al sidebar oculto detrás de la hamburguesa.
 - **Por debajo de 1024px:** la columna de acciones pasa arriba, como una fila de botones que puede desplazarse en horizontal, y los editores ocupan el ancho completo.
 - **Por debajo de 640px:** la navegación de herramientas se colapsa en el buscador `Ctrl K`.
@@ -236,7 +236,7 @@ No hay sombras ni blur. La profundidad tiene tres niveles, todos sólidos:
 
 ### Lista de acciones
 
-Filas de 52px separadas por `line`: etiqueta a la izquierda y atajo en `label` a la derecha. La fila activa se pinta con `primary` y texto `on-primary` en peso 700. Reemplaza a la grilla de botones de colores del toolbar.
+Filas de 44px separadas por `line`: etiqueta a la izquierda y atajo en `label` a la derecha. La fila activa se pinta con `primary` y texto `on-primary` en peso 700. Reemplaza a la grilla de botones de colores del toolbar.
 
 ### Botones
 

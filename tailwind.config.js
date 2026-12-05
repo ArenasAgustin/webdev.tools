@@ -63,7 +63,7 @@ export default {
         gutter: "24px",
         margin: "48px",
         "margin-mobile": "16px",
-        row: "52px",
+        row: "44px",
         target: "44px",
       },
       transitionDuration: {
