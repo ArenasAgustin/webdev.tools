@@ -48,11 +48,11 @@ export const StatusIndicator = memo(function StatusIndicator({
   withFlex = false,
 }: StatusIndicatorProps) {
   const wrapperClass = withWrapper
-    ? `text-xs h-4 ${withFlex ? "flex items-center gap-1" : ""}`
+    ? `font-mono text-label h-4 ${withFlex ? "flex items-center gap-1" : ""}`
     : "";
 
   const warningNode = useMemo(
-    () => (warning ? <span className="text-amber-400 ml-2 truncate">{warning}</span> : null),
+    () => (warning ? <span className="text-text-muted ml-2 truncate">{warning}</span> : null),
     [warning],
   );
 
@@ -60,7 +60,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     // String error (output errors like "Format failed")
     if (typeof error === "string" && error) {
       return (
-        <span className={`text-red-400 flex items-center gap-1 ${className}`}>
+        <span className={`text-danger flex items-center gap-1 ${className}`}>
           <i className="fas fa-exclamation-circle"></i> {error}
         </span>
       );
@@ -69,7 +69,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     // Empty state
     if (value.trim() === "") {
       return (
-        <span className={`text-gray-400 ${className}`}>
+        <span className={`text-text-subtle ${className}`}>
           {waitingLabel}
           {warningNode}
         </span>
@@ -79,7 +79,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     // Validation: explicitly valid
     if (isValid === true) {
       return (
-        <span className={`text-green-400 flex items-center gap-1 ${className}`}>
+        <span className={`text-primary flex items-center gap-1 ${className}`}>
           <i className="fas fa-check-circle"></i> {validLabel}
           {validExtra}
           {warningNode}
@@ -95,7 +95,7 @@ export const StatusIndicator = memo(function StatusIndicator({
       if (truncateError) {
         return (
           <span
-            className={`text-red-400 flex min-w-0 w-full items-center gap-1 overflow-hidden ${className}`}
+            className={`text-danger flex min-w-0 w-full items-center gap-1 overflow-hidden ${className}`}
           >
             <i className="fas fa-exclamation-circle"></i>
             <span
@@ -110,7 +110,7 @@ export const StatusIndicator = memo(function StatusIndicator({
       }
 
       return (
-        <span className={`text-red-400 flex items-center gap-1 ${className}`}>
+        <span className={`text-danger flex items-center gap-1 ${className}`}>
           <i className="fas fa-exclamation-circle"></i> {errorMessage}
           {warningNode}
         </span>
@@ -121,7 +121,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     return (
       <>
         {showValidLabel && validLabel && (
-          <span className={`text-green-400 flex items-center gap-1 ${className}`}>
+          <span className={`text-primary flex items-center gap-1 ${className}`}>
             <i className="fas fa-check-circle"></i> {validLabel}
           </span>
         )}

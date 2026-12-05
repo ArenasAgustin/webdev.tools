@@ -23,6 +23,14 @@ describe("ShortcutsModal", () => {
     expect(within(row).getByText("M")).toBeInTheDocument();
   });
 
+  it("documents the global search shortcut from the shared map", () => {
+    render(<ShortcutsModal isOpen onClose={vi.fn()} />);
+
+    const row = screen.getByText(i18n.t("shortcuts.search")).parentElement!;
+    expect(within(row).getByText("Ctrl/⌘")).toBeInTheDocument();
+    expect(within(row).getByText("K")).toBeInTheDocument();
+  });
+
   describe("Backspace key label", () => {
     afterEach(async () => {
       await act(() => i18n.changeLanguage("es"));

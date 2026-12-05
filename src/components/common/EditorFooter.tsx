@@ -56,8 +56,8 @@ export const EditorFooter = memo(function EditorFooter(props: EditorFooterProps)
 
   if (props.isProcessing) {
     return (
-      <div className="text-xs h-4 flex items-center gap-1">
-        <span className="text-yellow-400 flex items-center gap-1">
+      <div className="font-mono text-label h-4 flex items-center gap-1">
+        <span className="text-text-muted flex items-center gap-1">
           <i className="fas fa-spinner fa-spin" aria-hidden="true"></i> {t("common.processing")}
         </span>
       </div>

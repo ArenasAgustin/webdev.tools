@@ -1,13 +1,11 @@
 import { type ReactNode, useEffect, useId, useRef, memo } from "react";
 import { useTranslation } from "react-i18next";
-import { getIconColorClass, type IconColorKey } from "@/utils/constants/colors";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 
 interface ModalProps {
   isOpen: boolean;
   title: string;
   icon: string;
-  iconColor?: IconColorKey;
   children: ReactNode;
   footer?: ReactNode;
   onClose: () => void;
@@ -18,14 +16,12 @@ export const Modal = memo(function Modal({
   isOpen,
   title,
   icon,
-  iconColor = "blue-400",
   children,
   footer,
   onClose,
   maxWidth = "max-w-2xl",
 }: ModalProps) {
   const { t } = useTranslation();
-  const iconColorClass = getIconColorClass(iconColor);
   const titleId = useId();
   const focusTrapRef = useFocusTrap(isOpen);
 
@@ -72,7 +68,7 @@ export const Modal = memo(function Modal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50"
+      className="fixed inset-0 bg-overlay/70 flex items-center justify-center z-50"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -80,20 +76,20 @@ export const Modal = memo(function Modal({
     >
       <div
         ref={focusTrapRef}
-        className={`bg-gray-900 border border-white/10 rounded-2xl shadow-2xl ${maxWidth} w-full mx-4 max-h-[80vh] overflow-hidden fade-in`}
+        className={`bg-surface border border-line-strong rounded ${maxWidth} w-full mx-4 max-h-[80vh] overflow-hidden fade-in`}
         onClick={(e) => e.stopPropagation()}
         role="document"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/5">
-          <h3 id={titleId} className="text-lg font-semibold text-white flex items-center gap-2">
-            <i className={`fas fa-${icon} ${iconColorClass}`} aria-hidden="true"></i>
+        <div className="flex items-center justify-between p-4 border-b border-line">
+          <h3 id={titleId} className="font-sans text-heading text-text flex items-center gap-2">
+            <i className={`fas fa-${icon} text-text-subtle`} aria-hidden="true"></i>
             {title}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+            className="inline-flex h-target w-target items-center justify-center rounded transition-colors text-text-muted hover:text-text hover:bg-background"
             aria-label={t("modal.close")}
           >
             <i className="fas fa-times" aria-hidden="true"></i>
@@ -106,7 +102,7 @@ export const Modal = memo(function Modal({
         </div>
 
         {/* Footer */}
-        {footer != null ? <div className="p-4 border-t border-white/10 bg-white/5">{footer}</div> : null}
+        {footer != null ? <div className="p-4 border-t border-line">{footer}</div> : null}
       </div>
     </div>
   );

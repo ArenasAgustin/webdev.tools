@@ -1,15 +1,17 @@
 import { type ReactNode } from "react";
-import { getIconColorClass, type IconColorKey } from "@/utils/constants/colors";
 import { cn } from "@/utils/cn";
 
 interface ContainerProps {
   title: string;
   icon: string;
-  iconColor?: IconColorKey;
   actions?: ReactNode;
+  /** Render the actions below the content as a link row instead of in the header. */
+  actionsBelow?: boolean;
   children: ReactNode;
   footer?: ReactNode;
   variant?: "panel" | "modal";
+  /** `heading` is the default section title; `label` is the mono "A — Input" editor label. */
+  titleStyle?: "heading" | "label";
   className?: string;
 }
 
@@ -20,24 +22,25 @@ interface ContainerProps {
 export function Container({
   title,
   icon,
-  iconColor = "blue-400",
   actions,
+  actionsBelow = false,
   children,
   footer,
   variant = "panel",
+  titleStyle = "heading",
   className = "",
 }: ContainerProps) {
-  const iconColorClass = getIconColorClass(iconColor);
-
   const baseClasses =
-    "rounded-xl p-3 sm:p-4 shadow-2xl transition-all duration-300 border border-white/5 flex flex-col min-w-0 h-full";
+    "rounded p-3 sm:p-4 border border-line flex flex-col min-w-0 h-full";
 
   const variantClasses = {
-    panel: "bg-white/10 backdrop-blur-md min-h-0",
-    modal: "bg-black/50 backdrop-blur-md fixed inset-0 m-4 z-[9999]",
+    panel: "bg-surface min-h-0",
+    modal: "bg-surface fixed inset-0 m-4 z-[9999]",
   };
 
   const containerClass = cn(baseClasses, variantClasses[variant], className);
+  const headerActions = actions != null && !actionsBelow;
+  const belowActions = actions != null && actionsBelow;
 
   return (
     <section
@@ -47,15 +50,21 @@ export function Container({
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-          <i className={`fas fa-${icon} ${iconColorClass}`} aria-hidden="true"></i>
-          {title}
-        </h2>
-        {actions != null ? <div className="flex gap-2">{actions}</div> : null}
+        {titleStyle === "label" ? (
+          <h2 className="font-mono text-label text-text-subtle">{title}</h2>
+        ) : (
+          <h2 className="font-sans text-heading text-text flex items-center gap-2">
+            <i className={`fas fa-${icon} text-text-subtle`} aria-hidden="true"></i>
+            {title}
+          </h2>
+        )}
+        {headerActions ? <div className="flex gap-2">{actions}</div> : null}
       </div>
 
       {/* Content */}
       <div className="flex-1 min-h-0 w-full">{children}</div>
+
+      {belowActions ? <div className="mt-2 flex flex-wrap gap-2">{actions}</div> : null}
 
       {/* Footer */}
       {footer != null ? <div className="mt-2 text-xs h-4">{footer}</div> : null}

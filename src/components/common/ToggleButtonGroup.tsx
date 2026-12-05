@@ -24,22 +24,22 @@ export interface ToggleButtonGroupProps<T extends string | number> {
 interface VariantClasses {
   active: string;
   inactive: string;
-  focus: string;
 }
+
+// Selected state: primary border + surface fill + bold text (state is also exposed through
+// aria-pressed). Focus uses the single global :focus-visible outline.
+const BASE = "min-h-target rounded border transition-colors";
+const ACTIVE = "border-primary bg-surface text-text font-bold";
+const INACTIVE = "border-line-strong text-text-muted hover:text-text hover:bg-surface";
 
 const VARIANT_CLASSES = {
   default: {
-    active:
-      "flex-1 p-2 bg-blue-500/30 border border-blue-500/50 rounded text-white transition-colors",
-    inactive:
-      "flex-1 p-2 bg-white/10 border border-white/20 rounded text-gray-400 hover:text-white transition-colors",
-    focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
+    active: `flex-1 px-md ${BASE} ${ACTIVE}`,
+    inactive: `flex-1 px-md ${BASE} ${INACTIVE}`,
   },
   segmented: {
-    active: "px-4 py-2 rounded-lg font-medium transition-colors bg-cyan-500 text-white",
-    inactive:
-      "px-4 py-2 rounded-lg font-medium transition-colors bg-white/10 text-gray-300 hover:bg-white/20",
-    focus: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+    active: `px-lg ${BASE} ${ACTIVE}`,
+    inactive: `px-lg ${BASE} ${INACTIVE}`,
   },
 } as const satisfies Record<ToggleButtonGroupVariant, VariantClasses>;
 
@@ -64,7 +64,6 @@ export function ToggleButtonGroup<T extends string | number>({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              classes.focus,
               isActive
                 ? (activeClassName ?? classes.active)
                 : (inactiveClassName ?? classes.inactive),

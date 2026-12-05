@@ -69,18 +69,17 @@ export function LanguageSelector() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm",
-          "bg-white/5 text-white/80 transition-all hover:bg-white/10 hover:text-white",
-          "focus:outline-none focus:ring-2 focus:ring-cyan-500/50",
+          "flex min-h-target items-center gap-2 rounded border border-line-strong px-3 text-body",
+          "text-text transition-colors hover:bg-surface",
         )}
         aria-label={t("language.select")}
         aria-expanded={isOpen}
         aria-haspopup="menu"
         aria-controls={isOpen ? menuId : undefined}
       >
-        <span className="font-medium uppercase">{currentLang.label}</span>
+        <span className="font-mono text-label">{currentLang.label}</span>
         <i
-          className={cn("fas fa-chevron-down text-xs transition-transform", isOpen && "rotate-180")}
+          className={cn("fas fa-chevron-down text-label transition-transform", isOpen && "rotate-180")}
           aria-hidden="true"
         />
       </button>
@@ -94,8 +93,8 @@ export function LanguageSelector() {
             aria-label={t("language.select")}
             onKeyDown={handleMenuKeyDown}
             className={cn(
-              "absolute right-0 top-full z-20 mt-2 w-full min-w-[140px] overflow-hidden rounded-xl",
-              "border border-white/10 bg-white/10 shadow-xl backdrop-blur-xl",
+              "absolute right-0 top-full z-20 mt-2 w-full min-w-[140px] overflow-hidden rounded",
+              "border border-line-strong bg-surface",
             )}
           >
             {languages.map((lang, index) => (
@@ -110,16 +109,14 @@ export function LanguageSelector() {
                   tabIndex={-1}
                   onClick={() => handleLanguageChange(lang.code)}
                   className={cn(
-                    "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm",
-                    "transition-colors hover:bg-white/10 focus:bg-white/10 focus:outline-none",
-                    lang.code === currentLang.code
-                      ? "bg-cyan-500/20 text-cyan-200"
-                      : "text-white/80",
+                    "flex min-h-target w-full items-center gap-3 px-4 text-left text-body",
+                    "transition-colors hover:bg-background focus:bg-background",
+                    lang.code === currentLang.code ? "text-text font-bold" : "text-text-muted",
                   )}
                 >
-                  <span className="font-medium uppercase">{lang.label}</span>
+                  <span className="font-mono text-label">{lang.label}</span>
                   {lang.code === currentLang.code && (
-                    <i className="fas fa-check ml-auto text-xs text-cyan-400" aria-hidden="true" />
+                    <i className="fas fa-check ml-auto text-label text-primary" aria-hidden="true" />
                   )}
                 </button>
               </li>

@@ -23,7 +23,7 @@ export function HtmlPlayground() {
     ({ closeExpandedEditor }: { closeExpandedEditor: () => void }) => {
       return (
         <Button
-          variant="cyan"
+          variant="secondary"
           onClick={() => {
             closeExpandedEditor();
             setShowPreview(true);
@@ -45,10 +45,9 @@ export function HtmlPlayground() {
           <Panel
             title={t("html.previewLabel")}
             icon="eye"
-            iconColor="cyan-400"
             actions={
               <Button
-                variant="primary"
+                variant="secondary"
                 onClick={() => setShowPreview(false)}
                 aria-label={t("html.viewResult")}
                 title={t("html.viewResult")}
@@ -66,7 +65,6 @@ export function HtmlPlayground() {
         <Panel
           title={t("html.resultLabel")}
           icon="terminal"
-          iconColor="green-400"
           actions={
             <>
               {props.output && (
@@ -78,7 +76,7 @@ export function HtmlPlayground() {
                 />
               )}
               <Button
-                variant="cyan"
+                variant="secondary"
                 onClick={() => setShowPreview(true)}
                 aria-label={t("html.viewPreview")}
                 title={t("html.viewPreview")}

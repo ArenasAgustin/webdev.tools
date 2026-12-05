@@ -12,7 +12,6 @@ export function getJsonPathTips(): TipItem[] {
       id: "basic-access",
       category: translate(`${TIP_KEYS}.categories.basicAccess`),
       categoryIcon: "bolt",
-      categoryColor: "blue-400",
       items: [
         { code: "$.property", description: translate(`${TIP_KEYS}.items.fromRoot`) },
         { code: "$.users", description: translate(`${TIP_KEYS}.items.usersArray`) },
@@ -23,7 +22,6 @@ export function getJsonPathTips(): TipItem[] {
       id: "arrays",
       category: translate(`${TIP_KEYS}.categories.arrays`),
       categoryIcon: "list",
-      categoryColor: "purple-400",
       items: [
         { code: "$.users[0]", description: translate(`${TIP_KEYS}.items.firstElement`) },
         { code: "$.users[-1:]", description: translate(`${TIP_KEYS}.items.lastElement`) },
@@ -34,7 +32,6 @@ export function getJsonPathTips(): TipItem[] {
       id: "wildcard",
       category: translate(`${TIP_KEYS}.categories.wildcard`),
       categoryIcon: "asterisk",
-      categoryColor: "green-400",
       items: [
         { code: "$.users[*]", description: translate(`${TIP_KEYS}.items.allUsers`) },
         { code: "$.users[*].name", description: translate(`${TIP_KEYS}.items.allNames`) },
@@ -45,7 +42,6 @@ export function getJsonPathTips(): TipItem[] {
       id: "conditionals",
       category: translate(`${TIP_KEYS}.categories.conditionals`),
       categoryIcon: "filter",
-      categoryColor: "orange-400",
       items: [
         { code: "$.users[?(@.age > 25)]", description: translate(`${TIP_KEYS}.items.ageOver25`) },
         { code: "$.users[?(@.active)]", description: translate(`${TIP_KEYS}.items.activeUsers`) },

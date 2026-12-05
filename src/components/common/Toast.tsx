@@ -12,18 +12,18 @@ interface ToastProps {
 
 const variantConfig = {
   success: {
-    bg: "bg-green-500/20 border-green-500/30",
-    text: "text-green-300",
+    bg: "bg-surface border-line-strong",
+    text: "text-success",
     icon: "fa-check-circle",
   },
   error: {
-    bg: "bg-red-500/20 border-red-500/30",
-    text: "text-red-300",
+    bg: "bg-surface border-line-strong",
+    text: "text-danger",
     icon: "fa-exclamation-circle",
   },
   info: {
-    bg: "bg-blue-500/20 border-blue-500/30",
-    text: "text-blue-300",
+    bg: "bg-surface border-line-strong",
+    text: "text-text",
     icon: "fa-info-circle",
   },
 };
@@ -78,23 +78,23 @@ export function Toast({ message, variant, duration, onRemove }: ToastProps) {
   return (
     <div
       className={cn(
-        "w-80 max-w-[calc(100vw-2rem)] transform transition-all duration-300 ease-out",
-        isEntering ? "-translate-x-full opacity-0" : "translate-x-0 opacity-100",
-        isExiting && "-translate-x-full opacity-0",
+        "w-80 max-w-[calc(100vw-2rem)] transform transition-opacity duration-150 ease-out",
+        isEntering ? "opacity-0" : "opacity-100",
+        isExiting && "opacity-0",
       )}
     >
       <div
         className={cn(
-          "flex items-center gap-3 px-4 py-3 rounded border backdrop-blur-sm",
+          "flex items-center gap-3 px-4 py-3 rounded border min-h-target",
           config.bg,
           config.text,
         )}
       >
         <i className={`fas ${config.icon}`} aria-hidden="true" />
-        <span className="text-sm font-medium flex-1 min-w-0 break-all line-clamp-4 overflow-hidden" data-testid="toast-message">{message}</span>
+        <span className="text-body font-bold flex-1 min-w-0 break-all line-clamp-4 overflow-hidden" data-testid="toast-message">{message}</span>
         <button
           onClick={handleClose}
-          className="ml-2 hover:opacity-75 transition-opacity flex-shrink-0"
+          className="ml-2 inline-flex h-target w-target items-center justify-center hover:opacity-75 transition-opacity flex-shrink-0"
           aria-label={t("close_notification")}
         >
           <i className="fas fa-times" aria-hidden="true" />

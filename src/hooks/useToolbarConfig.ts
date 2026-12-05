@@ -13,8 +13,6 @@ export interface UseToolbarConfigParams<M extends string, TFormat, TMinify> {
   modal: { isOpen: boolean; setIsOpen: (open: boolean) => void };
   /** Execute action handler (JS) — prepended before Format */
   handleExecute?: () => void;
-  /** Override default grid class for toolbar layout */
-  gridClassName?: string;
   /** Disables and shows spinner on all transform buttons while an operation is running */
   isProcessing?: boolean;
   /** Handler to open the keyboard shortcuts modal */
@@ -75,7 +73,6 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
   handleClean,
   cleanConfig,
   setCleanConfig,
-  gridClassName = "grid grid-cols-2 lg:grid-cols-5 gap-2",
   isProcessing = false,
   onOpenShortcuts,
   onOpenDiff,
@@ -86,27 +83,33 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
     if (handleExecute) {
       actions.push({
         id: "execute",
+        shortcut: "execute",
         label: t("actions.execute"),
         icon: "play",
-        variant: "orange",
+        variant: "primary",
         onClick: handleExecute,
         disabled: isProcessing,
         loading: isProcessing,
       });
     }
+    // One primary per view: Execute when the playground has it, otherwise Format.
     actions.push({
+      id: "format",
+      shortcut: "format",
       label: t("common.format"),
       icon: "indent",
-      variant: "primary",
+      variant: handleExecute ? "secondary" : "primary",
       onClick: handleFormat,
       disabled: isProcessing,
       loading: isProcessing,
     });
     if (handleMinify) {
       actions.push({
+        id: "minify",
+        shortcut: "minify",
         label: t("common.minify"),
         icon: "compress",
-        variant: "purple",
+        variant: "secondary",
         onClick: handleMinify,
         disabled: isProcessing,
         loading: isProcessing,
@@ -114,9 +117,11 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
     }
     if (handleClean) {
       actions.push({
+        id: "clean",
+        shortcut: "clean",
         label: t("actions.cleanEmpty"),
         icon: "broom",
-        variant: "orange",
+        variant: "secondary",
         onClick: handleClean,
         disabled: isProcessing,
         loading: isProcessing,
@@ -125,7 +130,6 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
     return {
       actions,
       configButtonTitle: t("actions.configure"),
-      gridClassName,
       onOpenShortcuts,
       onOpenDiff,
     };
@@ -135,7 +139,6 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
     handleMinify,
     handleExecute,
     handleClean,
-    gridClassName,
     isProcessing,
     onOpenShortcuts,
     onOpenDiff,

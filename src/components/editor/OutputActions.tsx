@@ -18,7 +18,7 @@ export function OutputActions({
   return (
     <>
       <Button
-        variant="primary"
+        variant="link"
         onClick={onCopyOutput}
         aria-label={t("actions.copyResult")}
         title={t("common.copy")}
@@ -26,7 +26,7 @@ export function OutputActions({
         <i className="fas fa-copy"></i>
       </Button>
       <Button
-        variant="cyan"
+        variant="link"
         onClick={onDownloadOutput}
         aria-label={t("actions.downloadResult")}
         title={t("common.download")}
@@ -35,7 +35,7 @@ export function OutputActions({
       </Button>
       {onUseOutputAsInput && (
         <Button
-          variant="orange"
+          variant="link"
           onClick={onUseOutputAsInput}
           aria-label={t("actions.useOutputAsInput")}
           title={t("actions.useOutputAsInput")}
@@ -44,7 +44,7 @@ export function OutputActions({
         </Button>
       )}
       <Button
-        variant="purple"
+        variant="link"
         onClick={onExpand}
         aria-label={t("actions.expandEditor")}
         title={t("actions.expandEditor")}

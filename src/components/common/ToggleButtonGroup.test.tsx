@@ -2,11 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ToggleButtonGroup } from "./ToggleButtonGroup";
 
-const DEFAULT_ACTIVE =
-  "flex-1 p-2 bg-blue-500/30 border border-blue-500/50 rounded text-white transition-colors";
-const DEFAULT_INACTIVE =
-  "flex-1 p-2 bg-white/10 border border-white/20 rounded text-gray-400 hover:text-white transition-colors";
-
 const options = [
   { value: "a", label: "Alpha" },
   { value: "b", label: "Beta" },
@@ -95,14 +90,13 @@ describe("ToggleButtonGroup", () => {
   });
 
   describe("default variant", () => {
-    it("keeps the legacy blue classes", () => {
+    it("marks the selected option with the primary border and keeps 44px targets", () => {
       render(<ToggleButtonGroup options={options} value="a" onChange={vi.fn()} />);
-      expect(screen.getByRole("button", { name: "Alpha" })).toHaveClass(
-        ...DEFAULT_ACTIVE.split(" "),
-      );
-      expect(screen.getByRole("button", { name: "Beta" })).toHaveClass(
-        ...DEFAULT_INACTIVE.split(" "),
-      );
+      const active = screen.getByRole("button", { name: "Alpha" });
+      const inactive = screen.getByRole("button", { name: "Beta" });
+      expect(active).toHaveClass("border-primary", "min-h-target");
+      expect(inactive).toHaveClass("border-line-strong", "min-h-target");
+      expect(inactive).not.toHaveClass("border-primary");
     });
 
     it("lets activeClassName and inactiveClassName override the variant", () => {
@@ -118,42 +112,33 @@ describe("ToggleButtonGroup", () => {
       const active = screen.getByRole("button", { name: "Alpha" });
       const inactive = screen.getByRole("button", { name: "Beta" });
       expect(active).toHaveClass("x-active");
-      expect(active).not.toHaveClass("bg-blue-500/30");
+      expect(active).not.toHaveClass("border-primary");
       expect(inactive).toHaveClass("x-inactive");
-      expect(inactive).not.toHaveClass("bg-white/10");
+      expect(inactive).not.toHaveClass("border-line-strong");
     });
   });
 
   describe("segmented variant", () => {
-    it("applies cyan segmented classes", () => {
+    it("uses wider padding than the default variant with the same state tokens", () => {
       render(
         <ToggleButtonGroup options={options} value="a" onChange={vi.fn()} variant="segmented" />,
       );
       const active = screen.getByRole("button", { name: "Alpha" });
       const inactive = screen.getByRole("button", { name: "Beta" });
-      expect(active).toHaveClass(
-        "bg-cyan-500",
-        "text-white",
-        "px-4",
-        "py-2",
-        "rounded-lg",
-        "font-medium",
-      );
-      expect(active).not.toHaveClass("bg-blue-500/30");
-      expect(inactive).toHaveClass("bg-white/10", "text-gray-300", "hover:bg-white/20");
-      expect(inactive).not.toHaveClass("bg-cyan-500");
+      expect(active).toHaveClass("px-lg", "border-primary");
+      expect(inactive).toHaveClass("px-lg", "border-line-strong");
     });
   });
 
   describe("focus visibility", () => {
     it.each(["default", "segmented"] as const)(
-      "adds a focus-visible ring in %s variant",
+      "relies on the global focus style (no per-component ring) in %s variant",
       (variant) => {
         render(
           <ToggleButtonGroup options={options} value="a" onChange={vi.fn()} variant={variant} />,
         );
         for (const button of screen.getAllByRole("button")) {
-          expect(button).toHaveClass("focus-visible:ring-2");
+          expect(button.className).not.toMatch(/ring-/);
         }
       },
     );

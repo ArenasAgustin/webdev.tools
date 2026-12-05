@@ -35,7 +35,7 @@ export function InputActions({
         <i className="fas fa-trash"></i>
       </Button>
       <Button
-        variant="success"
+        variant="secondary"
         onClick={onLoadExample}
         aria-label={t("actions.loadExample")}
         title={t("common.example")}
@@ -56,7 +56,7 @@ export function InputActions({
             }}
           />
           <Button
-            variant="primary"
+            variant="secondary"
             onClick={() => fileInputRef.current?.click()}
             aria-label={t("actions.importFile")}
             title={t("common.open")}
@@ -66,7 +66,7 @@ export function InputActions({
         </>
       )}
       <Button
-        variant="cyan"
+        variant="secondary"
         onClick={onDownloadInput}
         aria-label={t("actions.downloadInput")}
         title={t("common.download")}
@@ -75,7 +75,7 @@ export function InputActions({
       </Button>
       {onUseInputAsOutput && (
         <Button
-          variant="orange"
+          variant="secondary"
           onClick={onUseInputAsOutput}
           aria-label={t("actions.useInputAsOutput")}
           title={t("actions.useInputAsOutput")}
@@ -84,7 +84,7 @@ export function InputActions({
         </Button>
       )}
       <Button
-        variant="purple"
+        variant="secondary"
         onClick={onExpand}
         aria-label={t("actions.expandEditor")}
         title={t("actions.expandEditor")}

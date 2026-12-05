@@ -43,4 +43,32 @@ describe("Panel", () => {
 
     expect(queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("renders an output editor panel with the primary top border and actions below", () => {
+    const { getByRole, getByText } = renderWithI18n(
+      <Panel title="B — Salida" icon="terminal" editor="output" actions={<button>Copy</button>}>
+        content
+      </Panel>,
+    );
+
+    const section = getByRole("heading", { name: "B — Salida" }).closest("section")!;
+    expect(section.className).toContain("border-t-primary");
+    expect(section.className).toContain("bg-surface-sunken");
+    // Actions come after the content, not in the header
+    expect(getByText("content").compareDocumentPosition(getByText("Copy"))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  it("renders an input editor panel without the output emphasis", () => {
+    const { getByRole } = renderWithI18n(
+      <Panel title="A — Entrada" icon="code" editor="input">
+        content
+      </Panel>,
+    );
+
+    const section = getByRole("heading", { name: "A — Entrada" }).closest("section")!;
+    expect(section.className).toContain("bg-surface-sunken");
+    expect(section.className).not.toContain("border-t-primary");
+  });
 });

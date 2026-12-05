@@ -45,13 +45,13 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
   // Loading state: first run and currently executing
   if (isFirstRun && isExecuting) {
     return (
-      <Panel title={t("sql.result")} icon="terminal" iconColor="green-400">
+      <Panel title={t("sql.result")} icon="terminal">
         <div
           className="flex h-full min-h-[220px] items-center justify-center"
           data-testid="sql-loading"
         >
-          <div className="flex flex-col items-center gap-3 text-white/70">
-            <i className="fas fa-spinner fa-spin text-2xl text-green-400" aria-hidden="true"></i>
+          <div className="flex flex-col items-center gap-3 text-text-muted">
+            <i className="fas fa-spinner fa-spin text-2xl text-success" aria-hidden="true"></i>
             <span>{t("sql.loading")}</span>
           </div>
         </div>
@@ -65,7 +65,6 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
       <Panel
         title={t("sql.executionError")}
         icon="exclamation-triangle"
-        iconColor="red-400"
         actions={
           <>
             {resetButton}
@@ -89,14 +88,14 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
         }
       >
         <div
-          className="flex h-full min-h-[80px] flex-col gap-2 rounded-lg border border-red-400/30 bg-red-400/10 p-4"
+          className="flex h-full min-h-[80px] flex-col gap-2 rounded border border-danger bg-surface p-4"
           data-testid="sql-error-banner"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-red-400">
+          <div className="flex items-center gap-2 text-sm font-medium text-danger">
             <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
             <span>{t("sql.sqlError")}</span>
           </div>
-          <pre className="whitespace-pre-wrap break-words text-sm text-red-300">{error}</pre>
+          <pre className="whitespace-pre-wrap break-words text-sm text-danger">{error}</pre>
         </div>
       </Panel>
     );
@@ -105,9 +104,9 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
   // Idle state (no output, no error)
   if (!output) {
     return (
-      <Panel title={t("sql.result")} icon="terminal" iconColor="green-400" actions={resetButton}>
+      <Panel title={t("sql.result")} icon="terminal" actions={resetButton}>
         <div className="flex h-full min-h-[220px] items-center justify-center">
-          <div className="flex flex-col items-center gap-2 text-white/40">
+          <div className="flex flex-col items-center gap-2 text-text-muted">
             <i className="fas fa-database text-2xl" aria-hidden="true"></i>
             <span className="text-sm">{t("editor.outputIdle")}</span>
           </div>
@@ -131,7 +130,6 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
     <Panel
       title={t("sql.result")}
       icon="terminal"
-      iconColor="green-400"
       actions={
         <>
           {resetButton}
@@ -157,19 +155,19 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
       {error && (
         // A later statement failed: its error is shown above the rows of the statements that ran before it.
         <div
-          className="flex flex-col gap-1 rounded-md border border-red-400/30 bg-red-400/10 px-3 py-2"
+          className="flex flex-col gap-1 rounded border border-danger bg-surface px-3 py-2"
           data-testid="sql-error-banner"
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-red-400">
+          <div className="flex items-center gap-2 text-sm font-medium text-danger">
             <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
             <span>{t("sql.sqlError")}</span>
           </div>
-          <pre className="whitespace-pre-wrap break-words text-sm text-red-300">{error}</pre>
+          <pre className="whitespace-pre-wrap break-words text-sm text-danger">{error}</pre>
         </div>
       )}
       {isTruncated && (
         <div
-          className="flex items-center gap-2 rounded-md border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-sm text-yellow-300"
+          className="flex items-center gap-2 rounded border border-line-strong bg-surface px-3 py-2 text-sm text-code-literal"
           data-testid="sql-truncation-banner"
         >
           <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
@@ -178,7 +176,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
       )}
       {hasCutValues && (
         <div
-          className="flex items-center gap-2 rounded-md border border-yellow-400/30 bg-yellow-400/10 px-3 py-2 text-sm text-yellow-300"
+          className="flex items-center gap-2 rounded border border-line-strong bg-surface px-3 py-2 text-sm text-code-literal"
           data-testid="sql-values-truncated-banner"
         >
           <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>

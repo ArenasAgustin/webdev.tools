@@ -223,7 +223,6 @@ export function ConfigModal(props: ConfigModalProps) {
       isOpen={props.isOpen}
       title={`${t("modal.configTitle")} ${modeLabel}`}
       icon="cog"
-      iconColor="yellow-400"
       maxWidth="max-w-3xl"
       onClose={handleClose}
       footer={
@@ -234,18 +233,18 @@ export function ConfigModal(props: ConfigModalProps) {
         </div>
       }
     >
-      <div className="space-y-6 text-xs">
+      <div className="space-y-6 text-label">
         {/* Formatear */}
         <Card
           title={`${t("config.format")} ${modeLabel}`}
           icon="indent"
-          className="bg-blue-500/10 border-blue-500/20"
-          headerClassName="text-blue-400"
+          className="bg-surface-sunken"
+          headerClassName="text-text"
         >
           <div className="space-y-3">
             {!sqlProps && (
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.indent")}</label>
+                <label className="block text-text-muted mb-1">{t("config.indent")}</label>
                 <ToggleButtonGroup
                   options={indentOptions}
                   ariaLabel={t("config.indent")}
@@ -257,7 +256,7 @@ export function ConfigModal(props: ConfigModalProps) {
 
             {sqlProps && (
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.indent")}</label>
+                <label className="block text-text-muted mb-1">{t("config.indent")}</label>
                 <ToggleButtonGroup
                   options={indentOptions}
                   ariaLabel={t("config.indent")}
@@ -269,43 +268,39 @@ export function ConfigModal(props: ConfigModalProps) {
 
             {jsonProps && (
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.sortKeys")}</label>
+                <label className="block text-text-muted mb-1">{t("config.sortKeys")}</label>
                 <Checkbox
                   checked={jsonProps.formatConfig.sortKeys}
                   onChange={(checked) => updateFormat({ sortKeys: checked })}
                   label={t("config.enableSort")}
-                  color="blue"
                 />
               </div>
             )}
 
             {htmlProps && (
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.embeddedFormat")}</label>
+                <label className="block text-text-muted mb-1">{t("config.embeddedFormat")}</label>
                 <div className="space-y-2">
                   <Checkbox
                     checked={htmlProps.formatConfig.formatCss}
                     onChange={(checked) => updateFormat({ formatCss: checked })}
                     label={t("config.formatCss")}
-                    color="blue"
                   />
                   <Checkbox
                     checked={htmlProps.formatConfig.formatJs}
                     onChange={(checked) => updateFormat({ formatJs: checked })}
                     label={t("config.formatJs")}
-                    color="blue"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-gray-300 mb-1">{t("config.autoCopy")}</label>
+              <label className="block text-text-muted mb-1">{t("config.autoCopy")}</label>
               <Checkbox
                 checked={(props.formatConfig as { autoCopy?: boolean }).autoCopy ?? false}
                 onChange={(checked) => updateFormat({ autoCopy: checked })}
                 label={t("config.enableAutoCopy")}
-                color="blue"
               />
             </div>
           </div>
@@ -315,12 +310,12 @@ export function ConfigModal(props: ConfigModalProps) {
         {!phpProps && <Card
           title={`${t("config.minify")} ${modeLabel}`}
           icon="compress"
-          className="bg-purple-500/10 border-purple-500/20"
-          headerClassName="text-purple-400"
+          className="bg-surface-sunken"
+          headerClassName="text-text"
         >
           <div className="space-y-3">
             <div>
-              <label className="block text-gray-300 mb-1">{t("config.minifyOptions")}</label>
+              <label className="block text-text-muted mb-1">{t("config.minifyOptions")}</label>
               <div className="space-y-2">
                 {jsCssProps && (
                   <>
@@ -328,13 +323,11 @@ export function ConfigModal(props: ConfigModalProps) {
                       checked={jsCssProps.minifyConfig.removeComments}
                       onChange={(checked) => updateMinify({ removeComments: checked })}
                       label={t("config.removeComments")}
-                      color="purple"
                     />
                     <Checkbox
                       checked={jsCssProps.minifyConfig.removeSpaces}
                       onChange={(checked) => updateMinify({ removeSpaces: checked })}
                       label={t("config.removeSpaces")}
-                      color="purple"
                     />
                   </>
                 )}
@@ -345,25 +338,21 @@ export function ConfigModal(props: ConfigModalProps) {
                       checked={htmlProps.minifyConfig.removeComments}
                       onChange={(checked) => updateMinify({ removeComments: checked })}
                       label={t("config.removeComments")}
-                      color="purple"
                     />
                     <Checkbox
                       checked={htmlProps.minifyConfig.collapseWhitespace}
                       onChange={(checked) => updateMinify({ collapseWhitespace: checked })}
                       label={t("config.collapseWhitespace")}
-                      color="purple"
                     />
                     <Checkbox
                       checked={htmlProps.minifyConfig.minifyCss}
                       onChange={(checked) => updateMinify({ minifyCss: checked })}
                       label={t("config.minifyCss")}
-                      color="purple"
                     />
                     <Checkbox
                       checked={htmlProps.minifyConfig.minifyJs}
                       onChange={(checked) => updateMinify({ minifyJs: checked })}
                       label={t("config.minifyJs")}
-                      color="purple"
                     />
                   </>
                 )}
@@ -374,25 +363,22 @@ export function ConfigModal(props: ConfigModalProps) {
                       checked={jsonProps.minifyConfig.removeSpaces}
                       onChange={(checked) => updateMinify({ removeSpaces: checked })}
                       label={t("config.removeAllSpaces")}
-                      color="purple"
                     />
                     <Checkbox
                       checked={jsonProps.minifyConfig.sortKeys}
                       onChange={(checked) => updateMinify({ sortKeys: checked })}
                       label={t("config.sortKeys")}
-                      color="purple"
                     />
                   </>
                 )}
               </div>
             </div>
             <div>
-              <label className="block text-gray-300 mb-1">{t("config.autoCopyMinify")}</label>
+              <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
               <Checkbox
                 checked={(props as SqlConfigModalProps | JsonConfigModalProps).minifyConfig?.autoCopy ?? false}
                 onChange={(checked) => updateMinify({ autoCopy: checked })}
                 label={t("config.enableAutoCopy")}
-                color="purple"
               />
             </div>
           </div>
@@ -403,12 +389,12 @@ export function ConfigModal(props: ConfigModalProps) {
           <Card
             title={t("config.clean")}
             icon="broom"
-            className="bg-orange-500/10 border-orange-500/20"
-            headerClassName="text-orange-400"
+            className="bg-surface-sunken"
+            headerClassName="text-text"
           >
             <div className="space-y-3">
               <div>
-                <label className="block text-gray-300 mb-2">{t("config.valuesToRemove")}</label>
+                <label className="block text-text-muted mb-2">{t("config.valuesToRemove")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   <Checkbox
                     checked={jsonProps.cleanConfig.removeNull}
@@ -419,8 +405,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.null")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsonProps.cleanConfig.removeUndefined}
@@ -431,8 +416,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.undefined")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsonProps.cleanConfig.removeEmptyString}
@@ -443,8 +427,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyString")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsonProps.cleanConfig.removeEmptyArray}
@@ -455,8 +438,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyArray")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsonProps.cleanConfig.removeEmptyObject}
@@ -467,14 +449,13 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyObject")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                 </div>
               </div>
               <div>
                 {/* Visual heading only: the group is named by its legend */}
-                <p className="block text-gray-300 mb-2" aria-hidden="true">
+                <p className="block text-text-muted mb-2" aria-hidden="true">
                   {t("config.outputFormat")}
                 </p>
                 <RadioGroup
@@ -488,18 +469,16 @@ export function ConfigModal(props: ConfigModalProps) {
                   onChange={(value) =>
                     jsonProps.onCleanConfigChange({ ...jsonProps.cleanConfig, outputFormat: value })
                   }
-                  color="orange"
                 />
               </div>
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.autoCopyMinify")}</label>
+                <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
                 <Checkbox
                   checked={jsonProps.cleanConfig.autoCopy}
                   onChange={(checked) =>
                     jsonProps.onCleanConfigChange({ ...jsonProps.cleanConfig, autoCopy: checked })
                   }
                   label={t("config.enableAutoCopy")}
-                  color="orange"
                 />
               </div>
             </div>
@@ -511,12 +490,12 @@ export function ConfigModal(props: ConfigModalProps) {
           <Card
             title={t("config.clean")}
             icon="broom"
-            className="bg-orange-500/10 border-orange-500/20"
-            headerClassName="text-orange-400"
+            className="bg-surface-sunken"
+            headerClassName="text-text"
           >
             <div className="space-y-3">
               <div>
-                <label className="block text-gray-300 mb-2">{t("config.valuesToRemove")}</label>
+                <label className="block text-text-muted mb-2">{t("config.valuesToRemove")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   <Checkbox
                     checked={jsProps.cleanConfig.removeEmptyString}
@@ -527,8 +506,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyString")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsProps.cleanConfig.removeEmptyArray}
@@ -539,8 +517,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyArray")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsProps.cleanConfig.removeEmptyObject}
@@ -551,8 +528,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyObject")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={jsProps.cleanConfig.removeEmptyFunction}
@@ -563,20 +539,18 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyFunction")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.autoCopyMinify")}</label>
+                <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
                 <Checkbox
                   checked={jsProps.cleanConfig.autoCopy}
                   onChange={(checked) =>
                     jsProps.onCleanConfigChange({ ...jsProps.cleanConfig, autoCopy: checked })
                   }
                   label={t("config.enableAutoCopy")}
-                  color="orange"
                 />
               </div>
             </div>
@@ -588,12 +562,12 @@ export function ConfigModal(props: ConfigModalProps) {
           <Card
             title={t("config.clean")}
             icon="broom"
-            className="bg-orange-500/10 border-orange-500/20"
-            headerClassName="text-orange-400"
+            className="bg-surface-sunken"
+            headerClassName="text-text"
           >
             <div className="space-y-3">
               <div>
-                <label className="block text-gray-300 mb-2">{t("config.rulesToRemove")}</label>
+                <label className="block text-text-muted mb-2">{t("config.rulesToRemove")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   <Checkbox
                     checked={cssProps.cleanConfig.removeEmptyRules}
@@ -604,8 +578,7 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.emptyRules")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                   <Checkbox
                     checked={cssProps.cleanConfig.removeRulesWithOnlyComments}
@@ -616,20 +589,18 @@ export function ConfigModal(props: ConfigModalProps) {
                       })
                     }
                     label={t("config.rulesWithOnlyComments")}
-                    color="orange"
-                    containerClassName="p-2 bg-white/5 rounded"
+                    containerClassName="p-2 border border-line rounded"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.autoCopyMinify")}</label>
+                <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
                 <Checkbox
                   checked={cssProps.cleanConfig.autoCopy}
                   onChange={(checked) =>
                     cssProps.onCleanConfigChange({ ...cssProps.cleanConfig, autoCopy: checked })
                   }
                   label={t("config.enableAutoCopy")}
-                  color="orange"
                 />
               </div>
             </div>
@@ -641,12 +612,12 @@ export function ConfigModal(props: ConfigModalProps) {
           <Card
             title={t("config.clean")}
             icon="broom"
-            className="bg-orange-500/10 border-orange-500/20"
-            headerClassName="text-orange-400"
+            className="bg-surface-sunken"
+            headerClassName="text-text"
           >
             <div className="space-y-3">
               <div>
-                <label className="block text-gray-300 mb-2">{t("config.tagsToRemove")}</label>
+                <label className="block text-text-muted mb-2">{t("config.tagsToRemove")}</label>
                 <Checkbox
                   checked={htmlProps.cleanConfig.removeEmptyTags}
                   onChange={(checked) =>
@@ -656,19 +627,17 @@ export function ConfigModal(props: ConfigModalProps) {
                     })
                   }
                   label={t("config.emptyTags")}
-                  color="orange"
-                  containerClassName="p-2 bg-white/5 rounded"
+                  containerClassName="p-2 border border-line rounded"
                 />
               </div>
               <div>
-                <label className="block text-gray-300 mb-1">{t("config.autoCopyMinify")}</label>
+                <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
                 <Checkbox
                   checked={htmlProps.cleanConfig.autoCopy}
                   onChange={(checked) =>
                     htmlProps.onCleanConfigChange({ ...htmlProps.cleanConfig, autoCopy: checked })
                   }
                   label={t("config.enableAutoCopy")}
-                  color="orange"
                 />
               </div>
             </div>

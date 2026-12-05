@@ -1,9 +1,8 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/utils/cn";
-import { Button } from "@/components/common/Button";
 import { ConfigModal } from "@/components/common/ConfigModal";
 import { ShortcutsModal } from "@/components/common/ShortcutsModal";
+import { ActionList, type ActionListItem } from "@/components/layout/ActionList";
 import type { ModalState } from "@/hooks/useModalState";
 import type { JsonFormatConfig, JsonMinifyConfig, JsonCleanConfig } from "@/types/json";
 import type { JsFormatConfig, JsMinifyConfig, JsCleanConfig } from "@/types/js";
@@ -89,14 +88,8 @@ export interface ToolbarProps {
 export function Toolbar(props: ToolbarProps) {
   const { t } = useTranslation();
   const [openModal, setOpenModal] = useState<"config" | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const toolsPanelId = useId();
   const hasClean = !!props.config?.mode;
   const hasExecute = props.tools.actions.some((action) => action.id === "execute");
-
-  const handleHeaderClick = () => {
-    setIsExpanded((v) => !v);
-  };
 
   const toolsTitle = props.tools.title ?? t("toolbar.title");
   const genericConfig = props.config;
@@ -116,124 +109,45 @@ export function Toolbar(props: ToolbarProps) {
     }
   };
 
-  const gridLayoutClass = "grid grid-cols-1 gap-4 sm:gap-6 items-start";
+  const secondaryItems: ActionListItem[] = [];
+  if (props.tools.onOpenDiff) {
+    secondaryItems.push({
+      id: "diff",
+      label: t("actions.viewDifferences"),
+      icon: "code-compare",
+      onClick: props.tools.onOpenDiff,
+      shortcut: "openDiff",
+    });
+  }
+  if (props.tools.onOpenConfig ?? genericConfig) {
+    const configLabel = props.tools.configButtonTitle ?? t("actions.configure");
+    secondaryItems.push({
+      id: "config",
+      label: configLabel,
+      icon: "cog",
+      onClick: () => setShowGenericConfigState(true),
+      shortcut: "openConfig",
+    });
+  }
+  if (props.tools.onOpenShortcuts) {
+    secondaryItems.push({
+      id: "shortcuts",
+      label: t("actions.viewShortcuts"),
+      icon: "keyboard",
+      onClick: props.tools.onOpenShortcuts,
+      shortcut: "openShortcuts",
+    });
+  }
 
   return (
     <>
-      <section className="mt-2 sm:mt-4 bg-white/5 backdrop-blur-sm rounded-xl p-3 sm:p-4 shadow-xl border border-white/5 z-10 shrink-0">
-        {/* Header row — always visible, acts as mobile toggle tap target */}
-        <div
-          className={cn(
-            "flex items-center justify-between gap-2",
-            isExpanded ? "mb-3" : "mb-0",
-          )}
-          onClick={handleHeaderClick}
-          style={{ cursor: "pointer" }}
-        >
-          <h3 className="text-sm font-semibold text-white flex items-center gap-2">
-            <i className="fas fa-tools text-yellow-400" aria-hidden="true"></i>
-            {toolsTitle}
-          </h3>
-          <div className="flex items-center gap-2">
-            {props.tools.onOpenShortcuts && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  props.tools.onOpenShortcuts?.();
-                }}
-                className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-yellow-300 transition-colors"
-                title={t("toolbar.shortcuts")}
-                aria-label={t("actions.viewShortcuts")}
-              >
-                <i className="fas fa-keyboard" aria-hidden="true"></i>
-              </button>
-            )}
-            {props.tools.onOpenDiff && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  props.tools.onOpenDiff?.();
-                }}
-                className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-purple-300 transition-colors"
-                title={t("actions.viewDifferences")}
-                aria-label={t("actions.viewDifferences")}
-              >
-                <i className="fas fa-code-compare" aria-hidden="true"></i>
-              </button>
-            )}
-            {(props.tools.onOpenConfig ?? genericConfig) && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowGenericConfigState(true);
-                }}
-                className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-yellow-300 transition-colors"
-                title={props.tools.configButtonTitle ?? t("actions.configure")}
-                aria-label={props.tools.configButtonTitle ?? t("actions.configure")}
-              >
-                <i className="fas fa-cog" aria-hidden="true"></i>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsExpanded((v) => !v);
-              }}
-              className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-white transition-colors"
-              aria-label={isExpanded ? t("actions.hideTools") : t("actions.showTools")}
-              aria-expanded={isExpanded}
-              aria-controls={toolsPanelId}
-            >
-              <i
-                className={`fas fa-chevron-${isExpanded ? "down" : "up"}`}
-                aria-hidden="true"
-              ></i>
-            </button>
-          </div>
-        </div>
-
-        {/* Buttons grid — collapsed via max-h-0; inert keeps hidden buttons out of tab order and the a11y tree */}
-        <div
-          id={toolsPanelId}
-          inert={!isExpanded}
-          className={cn(
-            "overflow-hidden transition-all duration-200",
-            isExpanded ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
-          )}
-        >
-          <div className={gridLayoutClass}>
-            <div
-              className={cn(
-                "grid",
-                props.tools.gridClassName ?? "grid-cols-2 sm:grid-cols-3 gap-2",
-              )}
-            >
-              {props.tools.actions.map((action) => (
-                <Button
-                  key={action.id ?? action.label}
-                  variant={action.variant}
-                  size="sm"
-                  onClick={action.onClick}
-                  disabled={action.disabled}
-                  title={action.tooltip ?? action.label}
-                  aria-label={action.tooltip ?? action.label}
-                >
-                  {action.loading ? (
-                    <i className="fas fa-spinner fa-spin mr-1"></i>
-                  ) : (
-                    <i className={`fas fa-${action.icon} mr-1`}></i>
-                  )}
-                  {action.label}
-                </Button>
-              ))}
-            </div>
-            {props.extraContent != null ? <div>{props.extraContent}</div> : null}
-          </div>
-        </div>
+      <section aria-label={toolsTitle} className="min-w-0 shrink-0">
+        <ActionList
+          actions={props.tools.actions}
+          secondaryItems={secondaryItems}
+          ariaLabel={t("toolbar.actionsLabel")}
+        />
+        {props.extraContent != null ? <div className="mt-md">{props.extraContent}</div> : null}
       </section>
 
       {genericConfig?.mode === "json" && (

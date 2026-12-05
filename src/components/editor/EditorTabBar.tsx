@@ -43,7 +43,7 @@ export function EditorTabBar({
     <div
       role="tablist"
       aria-label={t("editor.panelsLabel")}
-      className="flex sm:hidden border-b border-white/10 mb-2"
+      className="flex sm:hidden border-b border-line mb-2"
     >
       <button
         ref={inputRef}
@@ -54,10 +54,10 @@ export function EditorTabBar({
         onClick={() => onTabChange("input")}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex-1 py-2 text-sm font-medium transition-colors",
+          "flex-1 min-h-target text-body transition-colors",
           activeTab === "input"
-            ? "bg-blue-500/20 border-b-2 border-blue-400 text-white"
-            : "text-white/50 hover:text-white/70",
+            ? "border-b-2 border-primary text-text font-bold"
+            : "text-text-muted hover:text-text",
         )}
       >
         {inputLabel ?? t("editor.input")}
@@ -71,10 +71,10 @@ export function EditorTabBar({
         onClick={() => onTabChange("output")}
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex-1 py-2 text-sm font-medium transition-colors",
+          "flex-1 min-h-target text-body transition-colors",
           activeTab === "output"
-            ? "bg-blue-500/20 border-b-2 border-blue-400 text-white"
-            : "text-white/50 hover:text-white/70",
+            ? "border-b-2 border-primary text-text font-bold"
+            : "text-text-muted hover:text-text",
         )}
       >
         {outputLabel ?? t("editor.output")}

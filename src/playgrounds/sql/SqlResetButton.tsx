@@ -15,7 +15,7 @@ export function SqlResetButton({ onReset }: SqlResetButtonProps) {
 
   return (
     <Button
-      variant="orange"
+      variant="danger"
       size="sm"
       onClick={onReset}
       aria-label={t("sql.resetDatabase")}

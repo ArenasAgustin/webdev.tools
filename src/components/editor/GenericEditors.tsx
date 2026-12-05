@@ -24,6 +24,10 @@ interface GenericEditorsProps {
   inputWarning?: string | null;
   language: string;
   inputTitle: string;
+  /** Label above the input editor, e.g. "A — Input"; defaults to inputTitle */
+  inputLabel?: string;
+  /** Label above the output editor, e.g. "B — Output · Format"; defaults to the expanded title */
+  outputLabel?: string;
   inputPlaceholder: string;
   outputPlaceholder?: string;
   /** Hint shown in the empty output panel; defaults to the generic one */
@@ -78,6 +82,8 @@ export const GenericEditors = memo(function GenericEditors({
   inputWarning,
   language,
   inputTitle,
+  inputLabel,
+  outputLabel,
   inputPlaceholder,
   outputPlaceholder: outputPlaceholderProp,
   outputIdleLabel,
@@ -144,7 +150,7 @@ export const GenericEditors = memo(function GenericEditors({
             },
           }
         : {},
-    [onImportFile]
+    [onImportFile],
   );
 
   const inputFooter = (
@@ -190,9 +196,9 @@ export const GenericEditors = memo(function GenericEditors({
 
   const defaultOutputPanel = (
     <Panel
-      title={t("editor.expandedTitle")}
+      title={outputLabel ?? t("editor.expandedTitle")}
       icon="terminal"
-      iconColor="green-400"
+      editor="output"
       actions={output ? outputActions(() => editor.expand("output")) : undefined}
       footer={outputFooter}
     >
@@ -205,9 +211,9 @@ export const GenericEditors = memo(function GenericEditors({
         />
       ) : (
         <div className="flex h-full min-h-[220px] items-center justify-center">
-          <div className="flex flex-col items-center gap-2 text-white/40">
+          <div className="flex flex-col items-center gap-2 text-text-subtle">
             <i className={`${outputIcon ?? "fas fa-terminal"} text-2xl`} aria-hidden="true" />
-            <span className="text-sm">{outputIdleLabel ?? t("editor.outputIdle")}</span>
+            <span className="text-body">{outputIdleLabel ?? t("editor.outputIdle")}</span>
           </div>
         </div>
       )}
@@ -223,7 +229,11 @@ export const GenericEditors = memo(function GenericEditors({
           language={language}
           onClose={diffModal.close}
           actions={
-            <Button variant="primary" onClick={diffModal.close} aria-label={t("editor.closeDiff")}>
+            <Button
+              variant="secondary"
+              onClick={diffModal.close}
+              aria-label={t("editor.closeDiff")}
+            >
               <i className="fas fa-times" aria-hidden="true"></i>
             </Button>
           }
@@ -234,7 +244,6 @@ export const GenericEditors = memo(function GenericEditors({
         <ExpandedEditorModal
           title={inputTitle}
           icon="code"
-          iconColor="blue-400"
           onClose={editor.collapse}
           actions={
             <InputActions
@@ -258,7 +267,6 @@ export const GenericEditors = memo(function GenericEditors({
         <ExpandedEditorModal
           title={t("editor.expandedTitle")}
           icon="terminal"
-          iconColor="green-400"
           onClose={editor.collapse}
           actions={outputActions(editor.collapse)}
           footer={outputFooter}
@@ -276,15 +284,15 @@ export const GenericEditors = memo(function GenericEditors({
       />
 
       {/* The page provides the main landmark */}
-      <div className="grid flex-1 min-h-0 grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2 min-w-0">
+      <div className="grid flex-1 min-h-0 min-w-0 grid-cols-1 gap-md sm:grid-rows-2 xl:grid-cols-2 xl:grid-rows-1">
         <div
           id="panel-input"
           className={cn(activeTab !== "input" && "hidden", "sm:block", "h-full")}
         >
           <Panel
-            title={inputTitle}
+            title={inputLabel ?? inputTitle}
             icon="code"
-            iconColor="blue-400"
+            editor="input"
             actions={
               <InputActions
                 onClearInput={onClearInput}
@@ -306,8 +314,8 @@ export const GenericEditors = memo(function GenericEditors({
                 placeholder={inputPlaceholder}
               />
               {isDragOver && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-blue-500/10 border-2 border-dashed border-blue-400 rounded-lg pointer-events-none transition-all">
-                  <span className="text-blue-300 font-medium text-sm">
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/80 border-2 border-dashed border-primary rounded pointer-events-none">
+                  <span className="text-primary font-bold text-body">
                     {t("editor.dropFileHere")}
                   </span>
                 </div>
