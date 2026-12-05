@@ -1,281 +1,299 @@
-```yaml
-brand:
-  name: webdev.tools
-  personality: Dark, glassmorphic, developer-focused — transparencias sobre negro, acentos neón suaves
-
+---
+version: alpha
+name: webdev.tools — Forest
+description: Estructura editorial suiza sobre un tema oscuro verde bosque. Una acción principal por herramienta, atajos siempre visibles y superficies sólidas para el código.
 colors:
-  background: "#020617"        # slate-950, definido en index.html inline style
-  surface: "rgba(255,255,255,0.05)"   # bg-white/5, paneles y cards
-  surface_elevated: "rgba(255,255,255,0.10)"  # bg-white/10, modales y sidebars
-  text_primary: "#ffffff"
-  text_secondary: "#9ca3af"    # gray-400
-  text_muted: "#6b7280"        # gray-500 # inferido
-  accent: "#22d3ee"            # cyan-400, color dominante de foco e interacción
-  accent_blue: "#60a5fa"       # blue-400, botones primarios y tabs activas
-  border: "rgba(255,255,255,0.10)"    # white/10, borde más común
-  border_subtle: "rgba(255,255,255,0.05)"  # white/5, separadores suaves
-  error: "#f87171"             # red-400
-  success: "#4ade80"           # green-400
-  warning: "#facc15"           # yellow-400
-  overlay: "rgba(0,0,0,0.70)" # bg-black/70, fondo de modales
-  theme_meta: "#0f172a"        # slate-900, color de barra del navegador
-
+  primary: "#d7f36b"
+  on-primary: "#12261e"
+  background: "#12261e"
+  surface: "#1a3329"
+  surface-sunken: "#0d1d17"
+  line: "#2c4a3d"
+  line-strong: "#4a6b5c"
+  text: "#e9f0e4"
+  text-muted: "#b9c9bd"
+  text-subtle: "#8fa898"
+  code: "#d3ddd5"
+  code-key: "{colors.primary}"
+  code-literal: "#f3b36b"
+  success: "#9ee6d0"
+  danger: "#ff8f80"
+  focus: "#7fd4ff"
+  overlay: "#06100c"
 typography:
+  display:
+    fontFamily: Newsreader
+    fontSize: 5.5rem
+    fontWeight: 400
+    lineHeight: 0.9
+    letterSpacing: -0.03em
+  title:
+    fontFamily: Newsreader
+    fontSize: 2.25rem
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: -0.02em
   heading:
-    font: "'Space Grotesk', 'Segoe UI', sans-serif"
-    size: "clamp(1.5rem, 5vw, 3rem)"   # text-4xl sm:text-5xl en homepage # inferido
-    weight: "600"
-    line_height: "1.2"         # inferido de tight heading pattern
-  subheading:
-    font: "'Space Grotesk', 'Segoe UI', sans-serif"
-    size: "1.25rem"            # text-xl
-    weight: "600"
-    line_height: "1.4"
+    fontFamily: Schibsted Grotesk
+    fontSize: 1.25rem
+    fontWeight: 700
+    lineHeight: 1.3
+  action:
+    fontFamily: Schibsted Grotesk
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.2
   body:
-    font: "'Space Grotesk', 'Segoe UI', sans-serif"
-    size: "0.875rem"           # text-sm, dominante en componentes
-    weight: "400"
-    line_height: "1.5"
-  caption:
-    font: "'Space Grotesk', 'Segoe UI', sans-serif"
-    size: "0.75rem"            # text-xs
-  label_uppercase:
-    font: "'Space Grotesk', 'Segoe UI', sans-serif"
-    size: "0.75rem"
-    weight: "500"
-    letter_spacing: "0.2em"    # tracking-[0.2em] a tracking-[0.25em]
+    fontFamily: Schibsted Grotesk
+    fontSize: 0.9375rem
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: Red Hat Mono
+    fontSize: 0.75rem
+    fontWeight: 400
+    lineHeight: 1.4
   code:
-    font: "ui-monospace, SFMono-Regular, Menlo, monospace"   # font-mono de Tailwind
-    size: "0.875rem"
-
+    fontFamily: Red Hat Mono
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.7
+  quote:
+    fontFamily: Newsreader
+    fontSize: 1.0625rem
+    fontWeight: 400
+    lineHeight: 1.4
+rounded:
+  none: 0px
+  sm: 4px
+  full: 9999px
 spacing:
-  base_unit: "4px"             # base de Tailwind (rem-4 = 16px, /4 = 4px)
-  padding_card: "1rem"         # p-4 en cards estándar; p-6 en PlaygroundCard
-  gap_section: "1.5rem"        # gap-6 entre secciones de grilla
-  gap_inline: "0.5rem"         # gap-2, separación entre ícono y texto
-  border_radius_default: "8px"  # rounded-lg
-  border_radius_card: "12px"   # rounded-xl
-  border_radius_modal: "16px"  # rounded-2xl
-  border_radius_full: "9999px" # rounded-full, avatares e indicadores
-  icon_size_sm: "2rem"         # w-8 h-8
-  icon_size_md: "2.25rem"      # w-9 h-9
-  icon_size_lg: "3rem"         # w-12 h-12
-
-breakpoints:
-  mobile: "640px"   # sm — primer punto de quiebre dominante
-  tablet: "768px"   # md
-  desktop: "1024px" # lg
-```
-
+  xs: 4px
+  sm: 8px
+  md: 14px
+  lg: 22px
+  xl: 36px
+  gutter: 24px
+  margin: 48px
+  margin-mobile: 16px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+    height: 44px
+    padding: 0 18px
+    typography: "{typography.action}"
+  button-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.text}"
+    borderColor: "{colors.line-strong}"
+    rounded: "{rounded.sm}"
+    height: 44px
+    padding: 0 16px
+  action-row:
+    backgroundColor: transparent
+    textColor: "{colors.text}"
+    borderColor: "{colors.line}"
+    rounded: "{rounded.none}"
+    height: 52px
+    padding: 0 14px
+    typography: "{typography.action}"
+  action-row-active:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+  editor:
+    backgroundColor: "{colors.surface-sunken}"
+    textColor: "{colors.code}"
+    borderColor: "{colors.line}"
+    rounded: "{rounded.sm}"
+    padding: 18px
+    typography: "{typography.code}"
+  editor-output:
+    borderTopColor: "{colors.primary}"
+    borderTopWidth: 3px
+  nav-link:
+    textColor: "{colors.text-muted}"
+    typography: "{typography.body}"
+  nav-link-active:
+    textColor: "{colors.text}"
+    borderBottomColor: "{colors.primary}"
+    borderBottomWidth: 2px
+  status-valid:
+    textColor: "{colors.primary}"
+    typography: "{typography.label}"
+  status-error:
+    textColor: "{colors.danger}"
+    typography: "{typography.label}"
+  modal:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.line-strong}"
+    rounded: "{rounded.sm}"
+    padding: 22px
 ---
 
-## Brand
+# webdev.tools — Forest
 
-webdev.tools es una herramienta para desarrolladores web. El tono visual es **oscuro, preciso y moderno**: combina un fondo casi negro (`#020617`) con capas semitransparentes que crean profundidad sin ruido.
+Sistema visual de webdev.tools a partir de la versión rediseñada. Combina la **estructura** de una grilla editorial suiza (jerarquía clara, una acción principal, atajos visibles) con un **estilo** oscuro verde bosque, tipografía serif para los títulos y un único acento lima.
 
-**Principios:**
+Referencia visual: diseño 21 ("Hybrid — 04 structure × 12 style") del canvas de exploraciones de UI.
 
-- **Glassmorfismo controlado** — las superficies son `bg-white/5` y `bg-white/10` con `backdrop-blur`, no colores sólidos. Transmite ligereza sin perder legibilidad.
-- **Acentos neón suaves** — cyan (`#22d3ee`) para foco e interacción primaria; azul (`#60a5fa`) para acciones y estados activos. Nunca colores saturados al 100%.
-- **Jerarquía por opacidad** — no por tamaño de fuente. Un borde `white/10` vs `white/5` comunica más o menos énfasis.
-- **Micro-interacciones** — `hover:-translate-y-1`, `transition-all`, blurs decorativos con gradientes. El movimiento es sutil, nunca frenético.
+> Este documento reemplaza al anterior (tema glass, slate y cian). La versión previa queda en el historial de git (`git show aa9d477:DESIGN.md`).
 
----
+## Overview
+
+- **Herramienta antes que marca.** El código es el contenido principal; todo lo demás se retira visualmente.
+- **Una acción principal por herramienta.** Solo una acción se pinta con `primary`. El resto son filas o botones secundarios.
+- **Atajos siempre visibles.** Cada acción muestra su atajo de teclado a la derecha, en `label`.
+- **Superficies sólidas.** Sin glass, sin `backdrop-blur`, sin gradientes. La profundidad se logra con tonos de verde, no con transparencias.
+- **Privado y offline como identidad.** El copy lo recuerda en etiquetas cortas ("runs offline", "nothing leaves your machine").
 
 ## Colors
 
-| Token | Hex / Valor | Uso |
-|-------|-------------|-----|
-| `background` | `#020617` | Fondo base de toda la app |
-| `surface` | `rgba(255,255,255,0.05)` | Cards, PlaygroundCard, paneles neutros |
-| `surface_elevated` | `rgba(255,255,255,0.10)` | Modales, sidebar, header de modal |
-| `text_primary` | `#ffffff` | Títulos, labels activos, íconos activos |
-| `text_secondary` | `#9ca3af` | Body copy, labels de form, subtítulos |
-| `accent` | `#22d3ee` | Focus rings, bordes activos, highlights |
-| `accent_blue` | `#60a5fa` | Tab activa, botón primary, border focus global |
-| `border` | `rgba(255,255,255,0.10)` | Borde estándar de todos los contenedores |
-| `border_subtle` | `rgba(255,255,255,0.05)` | Separadores internos, delineado mínimo |
-| `error` | `#f87171` | Botones danger, mensajes de error, toast error |
-| `success` | `#4ade80` | Confirmaciones, toast success |
-| `warning` | `#facc15` | Advertencias, toolbar highlight |
-| `overlay` | `rgba(0,0,0,0.70)` | Fondo de modales con `backdrop-blur-sm` |
+Un solo matiz (verde bosque) para fondos, líneas y texto, más un acento lima. El color comunica **estado o acción**, nunca decoración.
 
-**Paleta de variantes de botones** (patrón consistente `color-500/20` → texto `color-300`):
+| Token | Valor | Uso |
+|---|---|---|
+| `background` | `#12261e` | Fondo de toda la app |
+| `surface` | `#1a3329` | Modales, menús, popovers |
+| `surface-sunken` | `#0d1d17` | Editores (input y output). El código siempre va sobre el tono más oscuro |
+| `line` | `#2c4a3d` | Bordes y separadores de 1px |
+| `line-strong` | `#4a6b5c` | Bordes de botones secundarios e inputs |
+| `text` | `#e9f0e4` | Texto principal |
+| `text-muted` | `#b9c9bd` | Texto secundario, links de navegación inactivos |
+| `text-subtle` | `#8fa898` | Etiquetas mono, metadata |
+| `primary` | `#d7f36b` | Acción activa, keys del JSON, estado válido, subrayado de navegación |
+| `on-primary` | `#12261e` | Texto sobre `primary` |
+| `code` | `#d3ddd5` | Texto de código |
+| `code-literal` | `#f3b36b` | `true`, `false`, `null` y números en el resaltado |
+| `success` | `#9ee6d0` | Toasts y confirmaciones que no sean "válido" |
+| `danger` | `#ff8f80` | Errores de sintaxis, acciones destructivas |
+| `focus` | `#7fd4ff` | Anillo de foco único para toda la app |
+| `overlay` | `#06100c` | Fondo de modales, al 70% de opacidad |
 
-| Variante | Fondo | Texto | Borde |
-|----------|-------|-------|-------|
-| primary | `blue-500/20` | `blue-300` | `blue-500/30` |
-| danger | `red-500/20` | `red-300` | `red-500/30` |
-| success | `green-500/20` | `green-300` | `green-500/30` |
-| purple | `purple-500/20` | `purple-300` | `purple-500/30` |
-| cyan | `cyan-500/20` | `cyan-300` | `cyan-500/30` |
-| orange | `orange-500/20` | `orange-300` | `orange-500/30` |
+### Contraste (WCAG 2.2)
 
----
+Medido contra `background` / `surface-sunken` / `surface`:
+
+| Token | Contraste | Mínimo |
+|---|---|---|
+| `text` | 13.7 / 15.0 / 11.7 | AA texto normal |
+| `text-muted` | 9.2 / 10.1 / 7.8 | AA texto normal |
+| `text-subtle` | 6.2 / 6.8 / 5.3 | AA texto normal, incluido 12px |
+| `primary` | 12.8 / 14.0 / 10.9 | AA texto normal |
+| `code-literal` | 8.7 / 9.5 / 7.4 | AA texto normal |
+| `danger` | 7.2 / 7.9 / 6.1 | AA texto normal |
+| `on-primary` sobre `primary` | 12.8 | AA texto normal |
+| `line-strong` | 2.7 | Solo bordes decorativos; los controles se identifican además por texto |
+
+`line` (1.6:1) nunca es el único indicador de un control: todo control lleva texto o ícono con contraste AA.
 
 ## Typography
 
-**Fuente única**: `Space Grotesk` (Google Fonts, pesos 400/500/600/700). Fallback: `'Segoe UI', sans-serif`. Código: `font-mono` de Tailwind.
+Tres familias, cada una con un rol fijo:
 
-### Jerarquía
+- **Newsreader** (serif): solo títulos de página y frases destacadas en itálica. Nunca en controles.
+- **Schibsted Grotesk**: interfaz, botones, navegación, cuerpo.
+- **Red Hat Mono**: código, atajos de teclado, etiquetas de metadata (bytes, estado, rutas).
 
-| Nivel | Clase Tailwind | Peso | Uso |
-|-------|---------------|------|-----|
-| H1 | `text-4xl sm:text-5xl` | `font-semibold` | Título de página (homepage hero) |
-| H2 | `text-xl` | `font-semibold` | Título de sección, PlaygroundCard |
-| H3 | `text-lg` | `font-semibold` | Título de panel, modal header |
-| H4 | `text-base` | `font-semibold` | Título de card compacta |
-| Body | `text-sm` | `font-normal` | Contenido estándar, etiquetas |
-| Caption | `text-xs` | `font-normal` | Metadata, timestamps, hints |
-| Label uppercase | `text-xs uppercase tracking-[0.2em]` | `font-medium` | Etiquetas de sección, categorías |
-| Code | `font-mono text-sm` | — | Valores técnicos, snippets, inputs de código |
+| Nivel | Token | Uso |
+|---|---|---|
+| Display | `display` | Título de la home y páginas de marketing. En las herramientas el nombre ("JSON.") usa `title` para dejarle el espacio al código |
+| Title | `title` | Títulos de home, modales grandes |
+| Heading | `heading` | Títulos de sección y de modal |
+| Action | `action` | Filas de acciones y botones |
+| Body | `body` | Texto de interfaz y descripciones |
+| Label | `label` | Atajos, etiquetas "A — Input", tamaños en bytes, estados |
+| Code | `code` | Editores |
+| Quote | `quote` | Tips en itálica |
 
-**Reglas:**
-- Usar `text-sm` como tamaño base de UI, no `text-base`. `text-base` es para párrafos narrativos.
-- `uppercase + tracking-[0.2em]` solo para labels de categoría o encabezados de sección — nunca en body copy.
-- Evitar más de 3 niveles de jerarquía dentro de un mismo componente.
+El punto final del título ("JSON**.**") va en itálica y en `primary`: es la firma visual del sistema.
 
----
+## Layout
 
-## Spacing
+- **Grilla de 12 columnas** con `gutter` de 24px y margen lateral de 48px (16px en mobile).
+- **Página de herramienta:** título compacto (`title`) en una sola línea arriba; debajo, columna izquierda de 3 columnas (lista de acciones) y columna derecha de 9 con los editores. Desde 1280px los editores A y B van lado a lado; por debajo, A arriba y B abajo. El ancho máximo de la página es 1600px: el espacio es para el código.
+- **Header:** marca a la izquierda, navegación de herramientas al centro y, a la derecha, idioma y búsqueda (`Ctrl K`). Reemplaza al sidebar oculto detrás de la hamburguesa.
+- **Por debajo de 1024px:** la columna de acciones pasa arriba, como una fila de botones que puede desplazarse en horizontal, y los editores ocupan el ancho completo.
+- **Por debajo de 640px:** la navegación de herramientas se colapsa en el buscador `Ctrl K`.
 
-El sistema se basa en la escala de Tailwind (unidad base: 4px). Los valores más usados:
+## Elevation & Depth
 
-| Uso | Clase | Valor |
-|-----|-------|-------|
-| Gap inline (ícono + texto) | `gap-2` | 8px |
-| Gap entre campos de form | `gap-3` | 12px |
-| Gap entre cards | `gap-4` | 16px |
-| Gap de sección | `gap-6` | 24px |
-| Padding de card compacta | `p-3 sm:p-4` | 12–16px |
-| Padding de card estándar | `p-4` | 16px |
-| Padding de PlaygroundCard | `p-6` | 24px |
-| Padding de botón sm | `px-2 py-1` | — |
-| Padding de botón md | `px-3 py-2` | — |
-| Padding de input | `px-3 py-2` | — |
+No hay sombras ni blur. La profundidad tiene tres niveles, todos sólidos:
 
-**Lógica**: los espaciados siguen una progresión geométrica ×1.5 (2→3→4→6→8). No usar valores fuera de la escala salvo `py-2.5` (10px) que aparece en inputs especiales.
+1. `surface-sunken`: los editores, el nivel más bajo, donde vive el contenido.
+2. `background`: el lienzo de la app.
+3. `surface`: lo que flota (modales, menús), separado además por un borde `line-strong`.
 
-**Border radius**: de menor a mayor — `rounded` (4px) para botones/inputs → `rounded-lg` (8px) para cards → `rounded-xl` (12px) para panels → `rounded-2xl` (16px) para modales.
+## Shapes
 
----
+- Radio `sm` (4px) para botones, inputs, editores y modales.
+- Radio `none` para filas de acciones y separadores: forman parte de la grilla.
+- Radio `full` solo para indicadores de estado (puntos).
+- Líneas siempre de 1px. La única excepción es el borde superior del editor de output (3px en `primary`), que marca dónde está el resultado.
 
 ## Components
 
-### Button
+### Lista de acciones
 
-```
-base:     rounded transition-all border text-xs/sm font-medium
-sm:       px-2 py-1 text-xs
-md:       px-3 py-2 text-sm
-disabled: opacity-50 cursor-not-allowed
-```
+Filas de 52px separadas por `line`: etiqueta a la izquierda y atajo en `label` a la derecha. La fila activa se pinta con `primary` y texto `on-primary` en peso 700. Reemplaza a la grilla de botones de colores del toolbar.
 
-Variantes: primary / danger / success / purple / cyan / orange (ver tabla en Colors). Siempre llevan borde del mismo color a `/30` de opacidad. Hover sube de `/20` a `/30` en el fondo.
+### Botones
 
-### Card / PlaygroundCard
+- **Primary:** fondo `primary`, texto `on-primary`. Máximo uno por vista.
+- **Secondary:** transparente con borde `line-strong`.
+- **Link:** acciones sobre el resultado (Copy, Download, Compare, Use as input) como links de texto debajo del output.
+- **Danger:** texto `danger` con borde `line-strong`; solo en acciones destructivas como limpiar el input.
 
-```
-base:     rounded-2xl border border-white/10 bg-white/5 p-6
-hover:    hover:-translate-y-1 hover:border-white/20 transition-all
-shadow:   shadow-lg shadow-black/20
-```
+Altura mínima de 44px para cualquier objetivo táctil.
 
-Opcionalmente incluyen blobs decorativos (`bg-cyan-500/20 blur-2xl rounded-full`) posicionados en absolute para dar profundidad visual.
+### Editores
 
-### Modal
+Fondo `surface-sunken`, borde `line`, radio `sm`. Encima, una etiqueta en `label`: "A — Input" o "B — Output · {acción}" a la izquierda, y metadata o estado a la derecha. El output lleva el borde superior de 3px en `primary`.
 
-```
-overlay:    fixed inset-0 bg-black/70 backdrop-blur-sm z-50
-container:  bg-gray-900 border border-white/10 rounded-2xl shadow-2xl max-w-2xl fade-in
-header:     border-b border-white/10 bg-white/5 p-4
-body:       p-4 overflow-y-auto max-h-[calc(80vh-120px)] scrollbar-thin
-footer:     p-4 border-t border-white/10 bg-white/5
-```
+### Navegación
 
-### Input / Textarea
+Links en `text-muted`. El link activo pasa a `text`, peso 700, con subrayado de 2px en `primary` y `aria-current="page"`.
 
-```
-base:   bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono text-sm
-focus:  focus:outline-none focus:ring-1 focus:ring-cyan-400
-```
+### Modales y toasts
 
-Usar `font-mono` solo cuando el valor es técnico (hex, código, URL). Body text usa Space Grotesk.
+Fondo `surface`, borde `line-strong`, overlay `overlay` al 70%. Los toasts van con texto en el color del estado (`success`, `danger`) sobre `surface`, sin fondos de color.
 
-### Checkbox / Radio
+### Foco
 
-```
-input:  w-4 h-4 rounded bg-gray-800 border-gray-600 text-[color]-500 focus:ring-[color]-500
-label:  flex items-center gap-2 cursor-pointer text-gray-400
-```
+Un solo estilo para toda la app: `outline: 2px solid` en `focus` con `outline-offset: 2px`. Resuelve la deuda anterior de usar cian en inputs y azul en el resto.
 
-Colores disponibles: blue, purple, orange, green, cyan. Usar el color del contexto del form.
-
-### Tab Bar
-
-```
-container:  flex border-b border-white/10
-tab:        px-3 py-2 text-sm text-gray-400 transition-colors
-active:     bg-blue-500/20 border-b-2 border-blue-400 text-white
-```
-
-### Toast
-
-```
-base:    w-80 flex items-center gap-3 px-4 py-3 rounded border
-success: bg-green-500/20 border-green-500/30 text-green-300
-error:   bg-red-500/20 border-red-500/30 text-red-300
-info:    bg-blue-500/20 border-blue-500/30 text-blue-300
-```
-
-### Sidebar
-
-```
-base:    fixed inset-y-0 right-0 z-40 w-64 border-l border-white/10
-         bg-gray-900 shadow-2xl shadow-black/30
-closed:  translate-x-full
-open:    translate-x-0
-transition: transition-transform duration-300
-```
-
-### Navegación (nav items)
-
-```
-base:    px-3 py-2 rounded transition-colors text-gray-400 flex items-center gap-2
-hover:   hover:bg-white/5 hover:text-white
-active:  bg-white/10 text-white
-```
-
----
-
-## Do / Don't
+## Do's and Don'ts
 
 ### Do
 
-- **Usar opacity-based colors** — `bg-blue-500/20` en vez de `bg-blue-900`. Mantiene la coherencia oscura.
-- **`backdrop-blur-sm` en capas flotantes** — modales, dropdowns, sidebar. Es parte de la identidad.
-- **`transition-all` en elementos interactivos** — botones, cards, nav items. Sin duración explícita = 200ms de Tailwind.
-- **`focus:ring-cyan-400`** en inputs. El accent cyan es el color de foco estándar; no cambiarlo por contexto.
-- **`text-gray-400` en labels secundarios** — no `text-white/50` que varía con el fondo.
-- **`font-mono`** para valores técnicos dentro de inputs o displays de datos. No para labels.
-- **`rounded-2xl`** en modales y dialogs. **`rounded-xl`** en panels. **`rounded-lg`** en cards compactas.
+- Usar `primary` para exactamente una cosa por vista: la acción activa o el estado válido.
+- Mostrar el atajo de cada acción.
+- Poner el código siempre sobre `surface-sunken`.
+- Usar Red Hat Mono para todo valor técnico (bytes, rutas, atajos).
+- Respetar `prefers-reduced-motion`: las transiciones se limitan a color y opacidad, de 150ms.
 
 ### Don't
 
-- **No usar colores sólidos oscuros** como `bg-gray-800` o `bg-slate-800` para superficies principales. La identidad es semitransparente.
-- **No usar más de 3 acentos cromáticos** en un mismo componente. El sistema soporta multi-color pero un componente individual debe ser monocromático o bicromático.
-- **No mezclar tamaños de border-radius** dentro del mismo componente (ej.: `rounded-xl` en el card y `rounded-2xl` en el header interno).
-- **No `text-white`** en body copy o labels secundarios. Reservar para estados activos y títulos.
-- **No quitar `transition-all`** de elementos interactivos. La suavidad es parte del feel.
-- **No usar `blur-xl`** o superior en backdrop de elementos que no sean modales. Los blurs pesados solo en overlays de pantalla completa.
-- **No `uppercase`** en títulos o botones. Solo en labels de categoría con `tracking-[0.2em]`.
+- No usar glass, `backdrop-blur`, gradientes ni blobs decorativos.
+- No usar varios colores para distinguir acciones. Las variantes `purple`, `cyan` y `orange` del toolbar desaparecen.
+- No usar Newsreader en botones, etiquetas ni código.
+- No usar `uppercase` con tracking amplio: las etiquetas usan la mono en minúsculas o con mayúscula inicial.
+- No usar `line` como único indicador de un control.
 
----
+## Migración desde el sistema anterior
 
-## Deuda de diseño
+| Antes | Ahora |
+|---|---|
+| Fondo `#020617` con gradiente slate/indigo | `background` sólido |
+| `bg-white/5`, `bg-white/10` + `backdrop-blur` | `surface` o `surface-sunken` |
+| Space Grotesk para todo | Newsreader + Schibsted Grotesk + Red Hat Mono |
+| Variantes de botón `primary`, `danger`, `success`, `purple`, `cyan`, `orange` | `primary` (una por vista), `secondary`, `danger` |
+| Sidebar derecho tras hamburguesa | Navegación en el header + búsqueda `Ctrl K` |
+| Foco cian en inputs, azul en el resto | `focus` único |
+| `rounded-lg`, `rounded-xl`, `rounded-2xl` | `sm` (4px) en todo |
 
-- **Inconsistencia en padding de cards**: algunos usan `p-3 sm:p-4`, otros `p-4` fijo, y PlaygroundCard usa `p-6`. Falta un token unificado de `padding_card`.
-- **`bg-gray-900` vs `bg-white/5` mezclados**: el fondo de modales usa `bg-gray-900` (solid) mientras los paneles usan `bg-white/5` (transparente). En contextos de superposición, `bg-gray-900` puede generar inconsistencia visual.
-- **Focus styles duplicados**: hay `focus:ring-cyan-400` en inputs pero `outline: 2px solid #60a5fa` (blue) definido en el CSS global para elementos genéricos. El accent de foco no es uniforme: cyan para inputs explícitos, azul para focus-visible genérico.
-- **Letter spacing variable**: aparece `tracking-[0.2em]` y `tracking-[0.25em]` en distintos componentes para el mismo patrón de label uppercase. Unificar en `0.2em`.
-- **Íconos por CDN**: Font Awesome 6.4.0 se carga desde CDN externo. En una futura versión, bundlearlo o migrar a un icon set tree-shakeable.
+## Deuda de diseño pendiente
+
+- **Íconos por CDN:** Font Awesome sigue cargándose desde un CDN externo. Conviene migrar a un set con tree-shaking.
+- **Modo claro:** el sistema solo define el tema oscuro. Un modo claro requiere su propia paleta y su propio chequeo de contraste.

@@ -1,39 +1,29 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color-scheme: dark;
   }
 
-  /* Estilos de foco visible para accesibilidad (navegación por teclado) */
-  *:focus {
+  html,
+  body {
+    @apply bg-background text-text font-sans text-body;
+  }
+
+  kbd {
+    @apply font-mono text-label text-text-subtle;
+  }
+
+  /* Un solo estilo de foco para toda la app (navegación por teclado) */
+  :focus:not(:focus-visible) {
     outline: none;
   }
 
-  *:focus-visible {
-    outline: 2px solid #60a5fa;
+  :focus-visible {
+    outline: 2px solid theme("colors.focus");
     outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  /* Foco para botones e inputs interactivos */
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible,
-  [tabindex]:focus-visible {
-    outline: 2px solid #60a5fa;
-    outline-offset: 2px;
-  }
-
-  /* Foco para elementos dentro de modales (color cyan para mejor contraste) */
-  [role="dialog"] button:focus-visible {
-    outline-color: #22d3ee;
   }
 }
 
@@ -41,22 +31,18 @@
 @keyframes vt-slide-in {
   from {
     opacity: 0;
-    transform: translateX(10px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
   }
 }
 
 @keyframes vt-slide-out {
   from {
     opacity: 1;
-    transform: translateX(0);
   }
   to {
     opacity: 0;
-    transform: translateX(-10px);
   }
 }
 
@@ -72,5 +58,17 @@
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: color, background-color, border-color, opacity !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
   }
 }

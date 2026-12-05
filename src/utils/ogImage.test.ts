@@ -89,7 +89,15 @@ describe("buildOgImageTree", () => {
     expect(root.props.style).toMatchObject({
       width: 1200,
       height: 630,
-      backgroundColor: "#020617",
+      backgroundColor: "#12261e",
     });
+  });
+
+  it("does not use the legacy palette, gradients or Space Grotesk", () => {
+    const serialized = JSON.stringify(buildOgImageTree(cards[0]));
+
+    expect(serialized).not.toContain("#020617");
+    expect(serialized).not.toContain("Space Grotesk");
+    expect(serialized).not.toContain("gradient");
   });
 });

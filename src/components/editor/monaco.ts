@@ -39,8 +39,17 @@ export interface MonacoDiffEditor {
   dispose(): void;
 }
 
+export interface MonacoThemeData {
+  base: "vs" | "vs-dark" | "hc-black" | "hc-light";
+  inherit: boolean;
+  rules: { token: string; foreground?: string; fontStyle?: string }[];
+  colors: Record<string, string>;
+}
+
 export interface MonacoApi {
   editor: {
+    defineTheme(name: string, data: MonacoThemeData): void;
+    remeasureFonts?(): void;
     create(container: HTMLElement, options: Record<string, unknown>): MonacoCodeEditor;
     createDiffEditor(container: HTMLElement, options: Record<string, unknown>): MonacoDiffEditor;
     createModel(value: string, language?: string): MonacoModel;

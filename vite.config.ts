@@ -137,18 +137,6 @@ export default defineConfig(({ mode }) => ({
               cacheableResponse: { statuses: [200] },
             },
           },
-          {
-            // The stylesheet comes from a CSS @import (no-cors): same opaque-response
-            // problem as Monaco above, same fix. Google Fonts sends CORS headers.
-            urlPattern: /fonts\.googleapis\.com|fonts\.gstatic\.com/,
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "google-fonts-v2",
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [200] },
-              fetchOptions: { mode: "cors", credentials: "omit" },
-            },
-          },
         ],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/(api|_)/],

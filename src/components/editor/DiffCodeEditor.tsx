@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EditorLoadError } from "./EditorLoadError";
+import { ensureForestTheme, FOREST_THEME_NAME, EDITOR_FONT_FAMILY } from "./forestTheme";
 import { isCancelation, loadMonaco, type MonacoApi, type MonacoDiffEditor } from "./monaco";
 import { CodeEditorLoader } from "./CodeEditorLoader";
 
@@ -11,10 +12,12 @@ interface DiffCodeEditorProps {
 }
 
 const DIFF_EDITOR_OPTIONS = {
-  theme: "vs-dark",
+  theme: FOREST_THEME_NAME,
   readOnly: true,
   minimap: { enabled: false },
-  fontSize: 12,
+  fontSize: 13,
+  lineHeight: 22,
+  fontFamily: EDITOR_FONT_FAMILY,
   lineNumbers: "on",
   scrollBeyondLastLine: false,
   automaticLayout: true,
@@ -57,6 +60,7 @@ export const DiffCodeEditor = memo(function DiffCodeEditor({
       .then((monaco) => {
         if (!active) return;
         const initial = latestRef.current;
+        ensureForestTheme(monaco);
         editor = monaco.editor.createDiffEditor(container, {
           ...DIFF_EDITOR_OPTIONS,
           originalAriaLabel: initial.originalAriaLabel,
@@ -117,7 +121,7 @@ export const DiffCodeEditor = memo(function DiffCodeEditor({
   }, [originalAriaLabel, modifiedAriaLabel, isReady]);
 
   return (
-    <div className="relative w-full h-full min-w-0 rounded-lg overflow-hidden border border-white/10">
+    <div className="relative w-full h-full min-w-0 rounded overflow-hidden border border-line">
       {loadFailed && <EditorLoadError />}
       {!isReady && !loadFailed && (
         <div className="absolute inset-0">

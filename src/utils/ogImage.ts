@@ -4,7 +4,7 @@ import { BASE_TITLE, type PlaygroundMetaSource, type TranslateFn } from "@/utils
 /**
  * Open Graph image template rendered at build time by scripts/og-images.mjs (satori + resvg).
  * Pure data: returns a satori-compatible element tree, so it is testable without a renderer.
- * Colors follow DESIGN.md (background #020617, cyan/blue accents, white text).
+ * Colors and fonts follow DESIGN.md (Forest: background #12261e, lime primary, Newsreader titles).
  */
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
@@ -30,16 +30,24 @@ export interface OgCard {
   footer: string;
 }
 
-const COLORS = {
-  background: "#020617",
-  textPrimary: "#ffffff",
-  textSecondary: "#cbd5e1",
-  textMuted: "#94a3b8",
-  accent: "#22d3ee",
-  accentBlue: "#60a5fa",
-  border: "rgba(255,255,255,0.12)",
-  surface: "rgba(255,255,255,0.06)",
+export const OG_COLORS = {
+  background: "#12261e",
+  surface: "#1a3329",
+  line: "#2c4a3d",
+  textPrimary: "#e9f0e4",
+  textSecondary: "#b9c9bd",
+  textMuted: "#8fa898",
+  primary: "#d7f36b",
+  onPrimary: "#12261e",
 };
+
+export const OG_FONTS = {
+  serif: "Newsreader",
+  sans: "Schibsted Grotesk",
+  mono: "Red Hat Mono",
+} as const;
+
+const COLORS = OG_COLORS;
 
 const SITE_HOST = new URL(SITE_URL).host;
 
@@ -78,7 +86,7 @@ function brandRow(): OgNode {
       width: 20,
       height: 20,
       borderRadius: 9999,
-      backgroundImage: `linear-gradient(135deg, ${COLORS.accent}, ${COLORS.accentBlue})`,
+      backgroundColor: COLORS.primary,
     }),
     div({ fontSize: 32, fontWeight: 700, color: COLORS.textPrimary }, BASE_TITLE),
   ]);
@@ -93,8 +101,9 @@ function chipList(chips: string[]): OgNode {
           fontSize: 19,
           color: COLORS.textSecondary,
           padding: "6px 14px",
-          borderRadius: 9999,
-          border: `1px solid ${COLORS.border}`,
+          borderRadius: 4,
+          fontFamily: OG_FONTS.mono,
+          border: `1px solid ${COLORS.line}`,
           backgroundColor: COLORS.surface,
         },
         chip,
@@ -110,15 +119,19 @@ export function buildOgImageTree(card: OgCard): OgNode {
     div(
       {
         fontSize: 22,
-        fontWeight: 500,
-        letterSpacing: 6,
-        textTransform: "uppercase",
-        color: COLORS.accent,
+        fontFamily: OG_FONTS.mono,
+        color: COLORS.primary,
       },
       card.eyebrow,
     ),
     div(
-      { fontSize: isHome ? 72 : 96, fontWeight: 700, lineHeight: 1.05, color: COLORS.textPrimary },
+      {
+        fontSize: isHome ? 72 : 96,
+        fontFamily: OG_FONTS.serif,
+        fontWeight: 400,
+        lineHeight: 1.05,
+        color: COLORS.textPrimary,
+      },
       card.title,
     ),
     div(
@@ -133,10 +146,9 @@ export function buildOgImageTree(card: OgCard): OgNode {
       div({
         width: 120,
         height: 6,
-        borderRadius: 9999,
-        backgroundImage: `linear-gradient(90deg, ${COLORS.accent}, ${COLORS.accentBlue})`,
+        backgroundColor: COLORS.primary,
       }),
-      div({ fontSize: 24, color: COLORS.textMuted }, card.footer),
+      div({ fontSize: 24, fontFamily: OG_FONTS.mono, color: COLORS.textMuted }, card.footer),
     ]),
   ]);
 
@@ -150,9 +162,7 @@ export function buildOgImageTree(card: OgCard): OgNode {
       boxSizing: "border-box",
       padding: "64px 72px",
       backgroundColor: COLORS.background,
-      backgroundImage:
-        "radial-gradient(circle at 88% 8%, rgba(34,211,238,0.22), transparent 45%), radial-gradient(circle at 0% 100%, rgba(217,70,239,0.14), transparent 50%)",
-      fontFamily: "Space Grotesk",
+      fontFamily: OG_FONTS.sans,
       color: COLORS.textPrimary,
     },
     [brandRow(), body, footer],

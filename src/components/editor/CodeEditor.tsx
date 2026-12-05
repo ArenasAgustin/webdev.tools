@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EditorLoadError } from "./EditorLoadError";
+import { ensureForestTheme, FOREST_THEME_NAME, EDITOR_FONT_FAMILY } from "./forestTheme";
 import { isCancelation, loadMonaco, type MonacoApi, type MonacoCodeEditor } from "./monaco";
 
 interface CodeEditorProps {
@@ -12,9 +13,11 @@ interface CodeEditorProps {
 }
 
 const EDITOR_OPTIONS = {
-  theme: "vs-dark",
+  theme: FOREST_THEME_NAME,
   minimap: { enabled: false },
-  fontSize: 12,
+  fontSize: 13,
+  lineHeight: 22,
+  fontFamily: EDITOR_FONT_FAMILY,
   lineNumbers: "on",
   scrollBeyondLastLine: false,
   automaticLayout: true,
@@ -64,6 +67,7 @@ export const CodeEditor = memo(function CodeEditor({
         if (!active) return;
         const initial = latestRef.current;
         const model = monaco.editor.createModel(initial.value, initial.language);
+        ensureForestTheme(monaco);
         editor = monaco.editor.create(container, {
           ...EDITOR_OPTIONS,
           model,
@@ -130,10 +134,10 @@ export const CodeEditor = memo(function CodeEditor({
   }, [readOnly, ariaLabel, isReady]);
 
   return (
-    <div className="relative w-full h-full min-w-0 rounded-lg overflow-hidden border border-white/10">
+    <div className="relative w-full h-full min-w-0 rounded overflow-hidden border border-line">
       {loadFailed && <EditorLoadError />}
       {!isReady && !loadFailed && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-white text-xs">
+        <div className="absolute inset-0 flex items-center justify-center bg-surface-sunken text-text text-xs">
           {placeholder ?? t("editor.loading")}
         </div>
       )}
