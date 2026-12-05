@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { EditorTabBar } from "@/components/editor/EditorTabBar";
-import { PlaygroundSidebar } from "@/components/layout/PlaygroundSidebar";
+import { AppHeader } from "@/components/layout/AppHeader";
 import { ColorsPlayground } from "@/playgrounds/colors/ColorsPlayground";
 
 vi.mock("@/hooks/useToast", () => ({
@@ -17,13 +17,15 @@ describe("accessible names follow the UI language", () => {
     expect(screen.getByRole("tab", { name: "Entrada" })).toBeInTheDocument();
   });
 
-  it("sidebar GitHub link", () => {
+  it("app header links, nav and search", () => {
     render(
       <MemoryRouter>
-        <PlaygroundSidebar currentPlaygroundId="json" isOpen onClose={vi.fn()} />
+        <AppHeader />
       </MemoryRouter>,
     );
     expect(screen.getByRole("link", { name: "Repositorio en GitHub" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Herramientas" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" })).toBeInTheDocument();
   });
 
   it("color picker sliders", () => {

@@ -22,7 +22,8 @@ afterEach(() => {
 // Initialize i18next for tests with Spanish locale (pins tests to es)
 // Guard: with shared module cache (no resetModules), i18n is the same singleton
 // across all test files — skip re-init if already initialized
-if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
+if (!i18n.isInitialized)
+  void i18n.use(initReactI18next).init({
   resources: {
     es: {
       translation: {
@@ -46,14 +47,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "common.import": "Importar",
         "common.export": "Exportar",
 
-        // Sidebar
-        "sidebar.title": "WebDev Tools",
-        "sidebar.home": "Inicio",
-        "sidebar.playgrounds": "Playgrounds",
-        "sidebar.navigation": "Panel de navegación",
-        "sidebar.closeSidebar": "Cerrar panel",
-        "sidebar.availablePlaygrounds": "Playgrounds disponibles",
-
         // Actions
         "actions.clearInput": "Limpiar entrada",
         "actions.loadExample": "Cargar ejemplo",
@@ -67,8 +60,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "actions.viewDifferences": "Ver diferencias input/output",
         "actions.viewShortcuts": "Ver atajos de teclado",
         "actions.configure": "Configurar herramientas",
-        "actions.showTools": "Mostrar herramientas",
-        "actions.hideTools": "Ocultar herramientas",
         "actions.execute": "Ejecutar",
         "actions.cleanEmpty": "Limpiar vacíos",
 
@@ -160,13 +151,14 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "editor.closeDiff": "Cerrar",
         "editor.expandedTitle": "Resultado",
         "editor.codeEditorLabel": "Editor de código",
-        "editor.tabFocusHint": "Presioná Ctrl+M (Ctrl+Shift+M en macOS) para alternar si Tab indenta o mueve el foco.",
+          "editor.tabFocusHint":
+            "Presioná Ctrl+M (Ctrl+Shift+M en macOS) para alternar si Tab indenta o mueve el foco.",
         "editor.diffOriginalLabel": "Código original (solo lectura)",
         "editor.diffModifiedLabel": "Código resultante (solo lectura)",
 
         // Notifications / Toast
-        "notifications": "Notificaciones",
-        "close_notification": "Cerrar notificación",
+          notifications: "Notificaciones",
+          close_notification: "Cerrar notificación",
 
         // Stats
         "stats.smaller": "más pequeño",
@@ -176,12 +168,14 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         // Home
         "home.tagline": "Herramientas para desarrolladores web",
         "home.headline": "Formateá, validá y transformá tu código al instante.",
-        "home.description": "Herramientas optimizadas para JSON, JavaScript, HTML y CSS. Sin instalación, 100% en el navegador.",
+          "home.description":
+            "Herramientas optimizadas para JSON, JavaScript, HTML y CSS. Sin instalación, 100% en el navegador.",
 
         // Error
         "error.title": "Error en {{name}}",
         "error.titleDefault": "Algo salió mal",
-        "error.message": "Ocurrió un error inesperado. Podés intentar recargar el playground o volver al inicio.",
+          "error.message":
+            "Ocurrió un error inesperado. Podés intentar recargar el playground o volver al inicio.",
         "error.retry": "Reintentar",
         "error.backToHome": "Inicio",
 
@@ -270,9 +264,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         // Card / Page
         "card.playground": "Playground",
         "page.playground": "Playground",
-        "page.closeSidebarOverlay": "Cerrar overlay del panel",
-        "page.openSidebar": "Abrir panel",
-
         // Offline / Install
         "offline.message": "Sin conexión — las herramientas siguen funcionando localmente",
         "install.title": "Instalar webdev.tools",
@@ -305,14 +296,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "common.import": "Import",
         "common.export": "Export",
 
-        // Sidebar
-        "sidebar.title": "WebDev Tools",
-        "sidebar.home": "Home",
-        "sidebar.playgrounds": "Playgrounds",
-        "sidebar.navigation": "Navigation panel",
-        "sidebar.closeSidebar": "Close panel",
-        "sidebar.availablePlaygrounds": "Available playgrounds",
-
         // Actions
         "actions.clearInput": "Clear input",
         "actions.loadExample": "Load example",
@@ -326,8 +309,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "actions.viewDifferences": "View input/output differences",
         "actions.viewShortcuts": "View keyboard shortcuts",
         "actions.configure": "Configure tools",
-        "actions.showTools": "Show tools",
-        "actions.hideTools": "Hide tools",
         "actions.execute": "Execute",
         "actions.cleanEmpty": "Clean empty",
 
@@ -419,13 +400,14 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         "editor.closeDiff": "Close",
         "editor.expandedTitle": "Result",
         "editor.codeEditorLabel": "Code editor",
-        "editor.tabFocusHint": "Press Ctrl+M (Ctrl+Shift+M on macOS) to toggle whether Tab indents or moves focus.",
+          "editor.tabFocusHint":
+            "Press Ctrl+M (Ctrl+Shift+M on macOS) to toggle whether Tab indents or moves focus.",
         "editor.diffOriginalLabel": "Original code (read-only)",
         "editor.diffModifiedLabel": "Result code (read-only)",
 
         // Notifications / Toast
-        "notifications": "Notifications",
-        "close_notification": "Close notification",
+          notifications: "Notifications",
+          close_notification: "Close notification",
 
         // Stats
         "stats.smaller": "smaller",
@@ -435,12 +417,14 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         // Home
         "home.tagline": "Web developer tools",
         "home.headline": "Format, validate and transform your code instantly.",
-        "home.description": "Optimized tools for JSON, JavaScript, HTML and CSS. No installation, 100% in the browser.",
+          "home.description":
+            "Optimized tools for JSON, JavaScript, HTML and CSS. No installation, 100% in the browser.",
 
         // Error
         "error.title": "Error in {{name}}",
         "error.titleDefault": "Something went wrong",
-        "error.message": "An unexpected error occurred. You can try reloading the playground or return to the home page.",
+          "error.message":
+            "An unexpected error occurred. You can try reloading the playground or return to the home page.",
         "error.retry": "Retry",
         "error.backToHome": "Home",
 
@@ -529,9 +513,6 @@ if (!i18n.isInitialized) void i18n.use(initReactI18next).init({
         // Card / Page
         "card.playground": "Playground",
         "page.playground": "Playground",
-        "page.closeSidebarOverlay": "Close sidebar overlay",
-        "page.openSidebar": "Open sidebar",
-
         // Offline / Install
         "offline.message": "No connection — tools continue working locally",
         "install.title": "Install webdev.tools",

@@ -93,7 +93,6 @@ interface PlaygroundToolbarBase<M extends string, TFormat, TMinify> {
   setFormatConfig: (config: TFormat) => void;
   minifyConfig: TMinify;
   setMinifyConfig: (config: TMinify) => void;
-  gridClassName?: string;
   /** Disables and shows spinner on all transform buttons while an operation is running */
   isProcessing?: boolean;
   /** Handler to open the keyboard shortcuts modal */
@@ -148,7 +147,6 @@ export function usePlaygroundToolbar<
   setFormatConfig,
   minifyConfig,
   setMinifyConfig,
-  gridClassName,
   isProcessing,
   onOpenShortcuts,
   onOpenDiff,
@@ -184,7 +182,6 @@ export function usePlaygroundToolbar<
     minifyConfig,
     setMinifyConfig,
     modal: configModal,
-    gridClassName,
     isProcessing,
     onOpenShortcuts,
     onOpenDiff,
