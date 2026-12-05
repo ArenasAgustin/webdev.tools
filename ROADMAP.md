@@ -47,7 +47,17 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 
 ## En progreso
 
-_(vacío)_
+### Rediseño Forest (DESIGN.md) — implementado, pendiente de commit y verificación visual
+
+- [x] Tokens Forest (Tailwind, Monaco, OG images) con tests de sincronía y guard anti estilos legacy (`noLegacyStyles.test.ts`)
+- [x] Fuentes autoalojadas (Newsreader, Schibsted Grotesk, Red Hat Mono); se elimina Space Grotesk
+- [x] Header con navegación de herramientas, idioma y búsqueda `Ctrl K` (diálogo mínimo de búsqueda de herramientas); reemplaza al sidebar
+- [x] Lista de acciones con atajos visibles y una sola acción `primary` por vista
+- [x] Editores con etiquetas "A — Input" / "B — Output · acción"
+- [ ] Paleta de comandos completa (`Ctrl K`): diferida, hoy solo busca herramientas
+- [ ] Deuda: Font Awesome sigue cargándose como bundle global desde `main.tsx`; migrar a un set con tree-shaking
+- [ ] Deuda: modo claro (el sistema solo define el tema oscuro)
+- Nota: los playgrounds sin botón de ejecución explícito (url, base64, colors) no tienen acción `primary`.
 
 ---
 

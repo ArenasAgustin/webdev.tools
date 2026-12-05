@@ -224,23 +224,23 @@ export function Base64Playground() {
 
       {/* Options */}
       <div className="flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-gray-300 has-[:disabled]:opacity-50">
+        <label className="flex items-center gap-2 text-text-muted has-[:disabled]:opacity-50">
           <input
             type="checkbox"
             checked={options.urlSafe}
             onChange={(e) => handleOptionChange("urlSafe", e.target.checked)}
             disabled={optionsDisabled}
-            className="w-4 h-4 rounded bg-white/10 border-white/20"
+            className="w-4 h-4 rounded bg-surface border-line-strong"
           />
           {t("base64.urlSafe")}
         </label>
-        <label className="flex items-center gap-2 text-gray-300 has-[:disabled]:opacity-50">
+        <label className="flex items-center gap-2 text-text-muted has-[:disabled]:opacity-50">
           <input
             type="checkbox"
             checked={options.padding}
             onChange={(e) => handleOptionChange("padding", e.target.checked)}
             disabled={optionsDisabled}
-            className="w-4 h-4 rounded bg-white/10 border-white/20"
+            className="w-4 h-4 rounded bg-surface border-line-strong"
           />
           {t("base64.padding")}
         </label>
@@ -249,7 +249,7 @@ export function Base64Playground() {
       {/* Input */}
       {inputMode === "text" ? (
         <div className="flex flex-col gap-2">
-          <label htmlFor="base64-input" className="text-gray-300 font-medium">
+          <label htmlFor="base64-input" className="text-text-muted font-medium">
             {t("base64.inputLabel")}
           </label>
           <textarea
@@ -263,11 +263,11 @@ export function Base64Playground() {
             }
             aria-invalid={!result.ok}
             aria-describedby={!result.ok ? "base64-error" : undefined}
-            className="w-full h-32 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono resize-none focus:outline-none focus:ring-1 focus:ring-cyan-400"
+            className="w-full h-32 bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono resize-none"
             spellCheck={false}
           />
           {inputNotSaved && storageAvailable && (
-            <p role="status" className="text-yellow-300 text-sm">
+            <p role="status" className="text-code-literal text-sm">
               {t("base64.inputNotSaved")}
             </p>
           )}
@@ -300,12 +300,12 @@ export function Base64Playground() {
               tabIndex: 0,
               "aria-label": t("base64.fileDropLabel"),
             })}
-            className="w-full h-32 border-2 border-dashed border-white/20 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-cyan-400 transition-colors focus:outline-none focus:ring-1 focus:ring-cyan-400"
+            className="w-full h-32 border-2 border-dashed border-line-strong rounded flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors"
           >
             {fileState ? (
               <div className="text-center">
-                <p className="text-white font-medium">{fileState.file.name}</p>
-                <p className="text-gray-400 text-sm">
+                <p className="text-text font-medium">{fileState.file.name}</p>
+                <p className="text-text-subtle text-sm">
                   {formatBytes(fileState.file.size)}
                 </p>
                 <button
@@ -314,15 +314,15 @@ export function Base64Playground() {
                     e.stopPropagation();
                     handleChangeFile();
                   }}
-                  className="text-cyan-400 text-sm mt-2 hover:underline"
+                  className="text-primary text-sm mt-2 hover:underline"
                 >
                   {t("base64.changeFile")}
                 </button>
               </div>
             ) : (
               <>
-                <i className="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
-                <p className="text-gray-400">{t("base64.dropFileHere")}</p>
+                <i className="fas fa-cloud-upload-alt text-3xl text-text-subtle mb-2"></i>
+                <p className="text-text-subtle">{t("base64.dropFileHere")}</p>
               </>
             )}
           </div>
@@ -330,7 +330,7 @@ export function Base64Playground() {
       )}
 
       {!result.ok && (
-        <p id="base64-error" role="alert" className="text-red-400 text-sm">
+        <p id="base64-error" role="alert" className="text-danger text-sm">
           {t(ERROR_KEYS[result.code], { max: MAX_FILE_MB })}
         </p>
       )}
@@ -338,14 +338,14 @@ export function Base64Playground() {
       {/* Output */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-gray-300 font-medium">{t("base64.outputLabel")}</span>
+          <span className="text-text-muted font-medium">{t("base64.outputLabel")}</span>
           <div className="flex gap-2">
             {inputMode === "text" && (
               <button
                 type="button"
                 onClick={handleSwap}
                 disabled={!canSwap}
-                className="px-3 py-1 bg-white/10 hover:bg-white/20 text-gray-300 rounded-lg text-sm transition-colors disabled:opacity-50"
+                className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors disabled:opacity-50"
               >
                 <i className="fas fa-exchange-alt mr-1"></i>
                 {t("base64.swap")}
@@ -355,7 +355,7 @@ export function Base64Playground() {
               type="button"
               onClick={handleCopy}
               disabled={!result.ok || !result.value}
-              className="px-3 py-1 bg-white/10 hover:bg-white/20 text-gray-300 rounded-lg text-sm transition-colors disabled:opacity-50"
+              className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors disabled:opacity-50"
             >
               <i className="fas fa-copy mr-1"></i>
               {t("base64.copy")}
@@ -363,7 +363,7 @@ export function Base64Playground() {
             <button
               type="button"
               onClick={handleClear}
-              className="px-3 py-1 bg-white/10 hover:bg-white/20 text-gray-300 rounded-lg text-sm transition-colors"
+              className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors"
             >
               <i className="fas fa-eraser mr-1"></i>
               {t("base64.clear")}
@@ -375,13 +375,13 @@ export function Base64Playground() {
           readOnly
           aria-label={t("base64.outputLabel")}
           placeholder={t("base64.outputPlaceholder")}
-          className="w-full h-32 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono resize-none focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          className="w-full h-32 bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono resize-none"
           spellCheck={false}
         />
       </div>
 
       {clipboardError && (
-        <p role="alert" className="text-red-400 text-sm">
+        <p role="alert" className="text-danger text-sm">
           {t("base64.copyError")}
         </p>
       )}

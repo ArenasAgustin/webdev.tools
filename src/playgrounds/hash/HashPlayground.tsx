@@ -178,7 +178,7 @@ export function HashPlayground() {
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={t("hash.inputPlaceholder")}
             aria-label={t("hash.inputLabel")}
-            className="w-full h-32 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono resize-none focus:outline-none focus:ring-1 focus:ring-cyan-400"
+            className="w-full h-32 bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono resize-none"
             spellCheck={false}
           />
         ) : (
@@ -211,27 +211,27 @@ export function HashPlayground() {
                 tabIndex: 0,
                 "aria-label": t("hash.fileDropLabel"),
               })}
-              className="w-full h-32 border-2 border-dashed border-white/20 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-cyan-400 transition-colors focus:outline-none focus:ring-1 focus:ring-cyan-400"
+              className="w-full h-32 border-2 border-dashed border-line-strong rounded flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors"
             >
               {fileInput ? (
                 <div className="text-center">
-                  <p className="text-white font-medium">{fileInput.name}</p>
-                  <p className="text-gray-400 text-sm">{formatBytes(fileInput.size)}</p>
+                  <p className="text-text font-medium">{fileInput.name}</p>
+                  <p className="text-text-subtle text-sm">{formatBytes(fileInput.size)}</p>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setFileInput(null);
                     }}
-                    className="text-cyan-400 text-sm mt-2 hover:underline"
+                    className="text-primary text-sm mt-2 hover:underline"
                   >
                     {t("hash.changeFile")}
                   </button>
                 </div>
               ) : (
                 <>
-                  <i className="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
-                  <p className="text-gray-400">{t("hash.dropFileHere")}</p>
+                  <i className="fas fa-cloud-upload-alt text-3xl text-text-subtle mb-2"></i>
+                  <p className="text-text-subtle">{t("hash.dropFileHere")}</p>
                 </>
               )}
             </div>
@@ -240,12 +240,12 @@ export function HashPlayground() {
 
         {/* Options */}
         <div className="flex flex-wrap items-center gap-4">
-          <label className="flex items-center gap-2 text-gray-300">
+          <label className="flex items-center gap-2 text-text-muted">
             <input
               type="checkbox"
               checked={outputCase === "uppercase"}
               onChange={(e) => setOutputCase(e.target.checked ? "uppercase" : "lowercase")}
-              className="w-4 h-4 rounded bg-white/10 border-white/20"
+              className="w-4 h-4 rounded bg-surface border-line-strong"
             />
             {t("hash.uppercase")}
           </label>
@@ -254,7 +254,7 @@ export function HashPlayground() {
             type="button"
             onClick={processInput}
             disabled={isProcessing}
-            className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg font-medium transition-colors disabled:opacity-50"
+            className="px-4 py-2 bg-primary text-on-primary hover:opacity-90 min-h-target rounded font-medium transition-colors disabled:opacity-50"
           >
             {isProcessing ? (
               <i className="fas fa-spinner fa-spin mr-2"></i>
@@ -268,13 +268,13 @@ export function HashPlayground() {
 
       {/* Shown after Generate on empty input, until text is typed or a file picked */}
       {emptyAttempt && (inputMode === "text" ? !textInput : !fileInput) && (
-        <p role="status" className="text-gray-400 text-sm">
+        <p role="status" className="text-text-subtle text-sm">
           {t(inputMode === "text" ? "hash.emptyInput" : "hash.emptyFile")}
         </p>
       )}
 
       {hashError && (
-        <p role="alert" className="text-red-400 text-sm">
+        <p role="alert" className="text-danger text-sm">
           {t("hash.generateError")}
         </p>
       )}
@@ -283,22 +283,22 @@ export function HashPlayground() {
       <div aria-live="polite" className="empty:-mt-4">
         {results.length > 0 && (
           <div className="flex flex-col gap-2">
-            <h3 className="text-white font-medium">{t("hash.results")}</h3>
+            <h3 className="text-text font-medium">{t("hash.results")}</h3>
             {results.map((result) => (
               <div
                 key={result.algorithm}
-                className="flex items-center justify-between gap-3 bg-white/5 rounded-lg px-4 py-3"
+                className="flex items-center justify-between gap-3 bg-surface rounded px-4 py-3"
               >
-                <span className="text-xs font-mono text-gray-400 uppercase w-16 shrink-0">
+                <span className="text-xs font-mono text-text-subtle w-16 shrink-0">
                   {result.algorithm}
                 </span>
-                <code className="text-sm text-white font-mono flex-1 min-w-0 break-all text-right select-all">
+                <code className="text-sm text-text font-mono flex-1 min-w-0 break-all text-right select-all">
                   {result.hash}
                 </code>
                 <button
                   type="button"
                   onClick={() => copyToClipboard(result.hash)}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-text-subtle hover:text-text transition-colors"
                   title={t("hash.copyHash", { algorithm: result.algorithm })}
                   aria-label={t("hash.copyHash", { algorithm: result.algorithm })}
                 >
@@ -312,14 +312,14 @@ export function HashPlayground() {
 
       {/* Clipboard error feedback */}
       {clipboardError && (
-        <p role="alert" className="text-red-400 text-sm">
+        <p role="alert" className="text-danger text-sm">
           {t("hash.copyError")}
         </p>
       )}
 
       {/* Compare Section */}
-      <div className="flex flex-col gap-2 mt-4 p-4 bg-white/5 rounded-lg">
-        <h3 className="text-white font-medium">{t("hash.compareTitle")}</h3>
+      <div className="flex flex-col gap-2 mt-4 p-4 bg-surface rounded">
+        <h3 className="text-text font-medium">{t("hash.compareTitle")}</h3>
         <div className="flex gap-2">
           <input
             type="text"
@@ -327,30 +327,30 @@ export function HashPlayground() {
             onChange={(e) => setCompareValue(e.target.value)}
             placeholder={t("hash.comparePlaceholder")}
             aria-label={t("hash.compareLabel")}
-            className="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:ring-1 focus:ring-cyan-400"
+            className="flex-1 bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono text-sm"
           />
           <button
             type="button"
             onClick={handleCompare}
-            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-colors"
+            className="px-4 py-2 border border-line-strong hover:bg-surface text-text rounded font-medium transition-colors"
           >
             {t("hash.compareAction")}
           </button>
         </div>
         {compareHint === "emptyValue" && !compareValue.trim() && (
-          <p role="status" className="text-gray-400 text-sm">
+          <p role="status" className="text-text-subtle text-sm">
             {t("hash.compareEmpty")}
           </p>
         )}
         {compareHint === "noHashes" && compareValue.trim() && results.length === 0 && (
-          <p role="status" className="text-gray-400 text-sm">
+          <p role="status" className="text-text-subtle text-sm">
             {t("hash.compareNeedsHashes")}
           </p>
         )}
         {compareResult !== null && (
           <p
             role="status"
-            className={`text-sm font-medium ${compareResult ? "text-green-400" : "text-red-400"}`}
+            className={`text-sm font-medium ${compareResult ? "text-success" : "text-danger"}`}
           >
             {compareResult ? `✅ ${t("hash.matchSuccess")}` : `❌ ${t("hash.matchFail")}`}
           </p>

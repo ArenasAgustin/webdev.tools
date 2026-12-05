@@ -58,10 +58,10 @@ export function HtmlPreview({ source }: { source: string }) {
         title={t("html.previewLabel")}
         srcDoc={debouncedSource}
         sandbox="allow-scripts"
-        className="h-full min-h-[150px] w-full rounded-lg border border-white/10 bg-white"
+        className="h-full min-h-[150px] w-full rounded border border-line bg-white"
       />
-      <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/80">
-        <div className="mb-1 font-medium text-cyan-300">{t("html.domInspection")}</div>
+      <div className="rounded border border-line bg-surface px-3 py-2 text-xs text-text-muted">
+        <div className="mb-1 font-medium text-primary">{t("html.domInspection")}</div>
         {domInspection ? (
           <span data-testid="dom-inspection-summary">
             {domInspection.summary}
@@ -69,7 +69,7 @@ export function HtmlPreview({ source }: { source: string }) {
               ` · ${t("html.moreTags", { count: domInspection.hiddenTags })}`}
           </span>
         ) : (
-          <span className="text-gray-400">{t("html.noElements")}</span>
+          <span className="text-text-subtle">{t("html.noElements")}</span>
         )}
       </div>
     </div>
