@@ -6,6 +6,7 @@ import { EditorFooter } from "@/components/common/EditorFooter";
 import type { OutputPanelProps } from "../engines/types";
 import { CELL_CAP, ROW_CAP } from "@/services/sql/worker.types";
 import { SqlResetButton } from "./SqlResetButton";
+import { Icon } from "@/components/common/Icon";
 
 export interface SqlOutputPanelProps extends OutputPanelProps {
   actions?: {
@@ -51,7 +52,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
           data-testid="sql-loading"
         >
           <div className="flex flex-col items-center gap-3 text-text-muted">
-            <i className="fas fa-spinner fa-spin text-2xl text-success" aria-hidden="true"></i>
+            <Icon name="spinner" className="text-2xl text-success" spin />
             <span>{t("sql.loading")}</span>
           </div>
         </div>
@@ -64,7 +65,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
     return (
       <Panel
         title={t("sql.executionError")}
-        icon="exclamation-triangle"
+        icon="warning"
         actions={
           <>
             {resetButton}
@@ -92,7 +93,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
           data-testid="sql-error-banner"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-danger">
-            <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            <Icon name="warning" />
             <span>{t("sql.sqlError")}</span>
           </div>
           <pre className="whitespace-pre-wrap break-words text-sm text-danger">{error}</pre>
@@ -107,7 +108,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
       <Panel title={t("sql.result")} icon="terminal" actions={resetButton}>
         <div className="flex h-full min-h-[220px] items-center justify-center">
           <div className="flex flex-col items-center gap-2 text-text-muted">
-            <i className="fas fa-database text-2xl" aria-hidden="true"></i>
+            <Icon name="database" className="text-2xl" />
             <span className="text-sm">{t("editor.outputIdle")}</span>
           </div>
         </div>
@@ -159,7 +160,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
           data-testid="sql-error-banner"
         >
           <div className="flex items-center gap-2 text-sm font-medium text-danger">
-            <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
+            <Icon name="warning" />
             <span>{t("sql.sqlError")}</span>
           </div>
           <pre className="whitespace-pre-wrap break-words text-sm text-danger">{error}</pre>
@@ -170,7 +171,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
           className="flex items-center gap-2 rounded border border-line-strong bg-surface px-3 py-2 text-sm text-code-literal"
           data-testid="sql-truncation-banner"
         >
-          <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <Icon name="warning" />
           <span>{t("sql.truncated", { count: ROW_CAP })}</span>
         </div>
       )}
@@ -179,7 +180,7 @@ export function SqlOutputPanel(props: SqlOutputPanelProps) {
           className="flex items-center gap-2 rounded border border-line-strong bg-surface px-3 py-2 text-sm text-code-literal"
           data-testid="sql-values-truncated-banner"
         >
-          <i className="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <Icon name="warning" />
           <span>{t("sql.valuesTruncated", { count: CELL_CAP })}</span>
         </div>
       )}

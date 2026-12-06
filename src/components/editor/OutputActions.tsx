@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/common/Button";
+import { Icon } from "@/components/common/Icon";
 
 interface OutputActionsProps {
   onCopyOutput: () => void;
@@ -23,7 +24,7 @@ export function OutputActions({
         aria-label={t("actions.copyResult")}
         title={t("common.copy")}
       >
-        <i className="fas fa-copy"></i>
+        <Icon name="copy" />
       </Button>
       <Button
         variant="link"
@@ -31,7 +32,7 @@ export function OutputActions({
         aria-label={t("actions.downloadResult")}
         title={t("common.download")}
       >
-        <i className="fas fa-download"></i>
+        <Icon name="download" />
       </Button>
       {onUseOutputAsInput && (
         <Button
@@ -40,7 +41,7 @@ export function OutputActions({
           aria-label={t("actions.useOutputAsInput")}
           title={t("actions.useOutputAsInput")}
         >
-          <i className="fas fa-arrow-left" aria-hidden="true"></i>
+          <Icon name="arrow-left" />
         </Button>
       )}
       <Button
@@ -49,7 +50,7 @@ export function OutputActions({
         aria-label={t("actions.expandEditor")}
         title={t("actions.expandEditor")}
       >
-        <i className="fas fa-expand" aria-hidden="true"></i>
+        <Icon name="expand" />
       </Button>
     </>
   );

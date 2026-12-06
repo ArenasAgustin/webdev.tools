@@ -22,7 +22,7 @@ describe("phpPlaygroundConfig", () => {
   });
 
   it("has icon", () => {
-    expect(phpPlaygroundConfig.icon).toBe("fab fa-php");
+    expect(phpPlaygroundConfig.icon).toBe("lang-php");
   });
 });
 

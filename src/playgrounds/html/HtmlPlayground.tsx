@@ -9,6 +9,7 @@ import { OutputActions } from "@/components/editor/OutputActions";
 import { Button } from "@/components/common/Button";
 import { EditorFooter } from "@/components/common/EditorFooter";
 import { HtmlPreview } from "./HtmlPreview";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * HTML Playground - Uses GenericPlayground with custom output panel
@@ -31,7 +32,7 @@ export function HtmlPlayground() {
           aria-label={t("html.viewPreview")}
           title={t("html.viewPreview")}
         >
-          <i className="fas fa-eye"></i>
+          <Icon name="eye" />
         </Button>
       );
     },
@@ -52,7 +53,7 @@ export function HtmlPlayground() {
                 aria-label={t("html.viewResult")}
                 title={t("html.viewResult")}
               >
-                <i className="fas fa-terminal"></i>
+                <Icon name="terminal" />
               </Button>
             }
           >
@@ -81,7 +82,7 @@ export function HtmlPlayground() {
                 aria-label={t("html.viewPreview")}
                 title={t("html.viewPreview")}
               >
-                <i className="fas fa-eye"></i>
+                <Icon name="eye" />
               </Button>
             </>
           }

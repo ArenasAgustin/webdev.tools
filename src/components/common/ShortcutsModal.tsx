@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Modal } from "./Modal";
 import { localizedShortcutKeys, type ShortcutId } from "@/utils/shortcuts";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface ShortcutRowProps {
   keys: readonly string[];
@@ -25,10 +26,10 @@ function ShortcutRow({ keys, description }: ShortcutRowProps) {
   );
 }
 
-function SectionTitle({ icon, children }: { icon: string; children: string }) {
+function SectionTitle({ icon, children }: { icon: IconName; children: string }) {
   return (
     <h4 className="font-mono text-label text-text-subtle mb-3 flex items-center gap-2">
-      <i className={`fas fa-${icon}`} aria-hidden="true"></i> {children}
+      <Icon name={icon} /> {children}
     </h4>
   );
 }
@@ -51,7 +52,13 @@ export function ShortcutsModal({
     <ShortcutRow keys={localizedShortcutKeys(id, t)} description={label} />
   );
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t("shortcuts.title")} icon="keyboard" maxWidth="max-w-lg">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t("shortcuts.title")}
+      icon="keyboard"
+      maxWidth="max-w-lg"
+    >
       <div className="space-y-5">
         <section>
           <SectionTitle icon="tools">{t("shortcuts.transform")}</SectionTitle>
@@ -72,7 +79,7 @@ export function ShortcutsModal({
         </section>
 
         <section>
-          <SectionTitle icon="sliders-h">{t("shortcuts.interface")}</SectionTitle>
+          <SectionTitle icon="sliders">{t("shortcuts.interface")}</SectionTitle>
           <div>
             {row("search", t("shortcuts.search"))}
             {row("openConfig", t("shortcuts.openConfig"))}

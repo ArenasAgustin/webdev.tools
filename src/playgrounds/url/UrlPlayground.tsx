@@ -20,6 +20,7 @@ import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { useToast } from "@/hooks/useToast";
 import { STORAGE_KEYS, removeItem } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 type UrlResult = { ok: true; value: string } | { ok: false; code: UrlErrorCode };
 
@@ -200,7 +201,7 @@ export function UrlPlayground() {
               disabled={!canUseOutput}
               className={ACTION_BUTTON_CLASS}
             >
-              <i className="fas fa-copy mr-1"></i>
+              <Icon name="copy" className="mr-1" />
               {t("url.copy")}
             </button>
             <button
@@ -209,11 +210,11 @@ export function UrlPlayground() {
               disabled={!canUseOutput}
               className={ACTION_BUTTON_CLASS}
             >
-              <i className="fas fa-exchange-alt mr-1"></i>
+              <Icon name="swap" className="mr-1" />
               {t("url.swap")}
             </button>
             <button type="button" onClick={handleClear} className={ACTION_BUTTON_CLASS}>
-              <i className="fas fa-eraser mr-1"></i>
+              <Icon name="clean" className="mr-1" />
               {t("url.clear")}
             </button>
           </div>

@@ -9,6 +9,7 @@ import { getPlaygroundMeta } from "@/utils/routeMeta";
 import { useIdleCallback } from "@/hooks/useIdleCallback";
 import { getLocalizedString } from "@/types/playground";
 import { NotFound } from "@/pages/NotFound";
+import { Icon } from "@/components/common/Icon";
 
 export function PlaygroundPage() {
   const { playgroundId } = useParams();
@@ -58,10 +59,7 @@ function PlaygroundView({ playground }: { playground: PlaygroundRegistryItem }) 
         <div className="flex flex-wrap items-baseline gap-x-md gap-y-xs">
           <p className="sr-only">{t("page.playground")}</p>
           <h1 className="flex items-center gap-3 font-serif text-title text-text">
-            <i
-              className={`${playground.icon} text-heading text-text-subtle`}
-              aria-hidden="true"
-            ></i>
+            <Icon name={playground.icon} className="text-heading text-text-subtle" />
             <span>
               {name}
               <span className="italic text-primary" aria-hidden="true">

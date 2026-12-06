@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
 import { formatShortcut, SHORTCUT_KEYS, type ShortcutId } from "@/utils/shortcuts";
 import type { ToolbarAction } from "@/types/toolbar";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 export interface ActionListItem {
   id: string;
   label: string;
-  /** FontAwesome icon name without the "fa-" prefix */
-  icon: string;
+  icon: IconName;
   onClick: () => void;
   shortcut?: ShortcutId;
   tooltip?: string;
@@ -63,12 +63,11 @@ export function ActionList({ actions, secondaryItems = [], ariaLabel }: ActionLi
             )}
           >
             <span className="flex min-w-0 items-center gap-2 leading-tight">
-              <i
-                className={
-                  action.loading ? "fas fa-fw fa-spinner fa-spin" : `fas fa-fw fa-${action.icon}`
-                }
-                aria-hidden="true"
-              ></i>
+              <Icon
+                name={action.loading ? "spinner" : action.icon}
+                spin={action.loading}
+                className="w-4"
+              />
               {action.label}
             </span>
             {kbd(action.shortcut)}
@@ -90,7 +89,7 @@ export function ActionList({ actions, secondaryItems = [], ariaLabel }: ActionLi
             className={cn(rowBase, "text-text-muted hover:bg-surface hover:text-text")}
           >
             <span className="flex min-w-0 items-center gap-2 leading-tight">
-              <i className={`fas fa-fw fa-${item.icon}`} aria-hidden="true"></i>
+              <Icon name={item.icon} className="w-4" />
               {item.label}
             </span>
             {kbd(item.shortcut)}

@@ -13,6 +13,7 @@ import {
 import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { STORAGE_KEYS } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 export function PasswordPlayground() {
   const { t } = useTranslation();
@@ -99,7 +100,7 @@ export function PasswordPlayground() {
             className="shrink-0 p-3 border border-line-strong hover:bg-surface text-text-muted rounded transition-colors"
             aria-label={showPassword ? t("password.hidePassword") : t("password.showPassword")}
           >
-            <i className={`fas ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
+            <Icon name={showPassword ? "eye-off" : "eye"} />
           </button>
           <button
             type="button"
@@ -107,7 +108,7 @@ export function PasswordPlayground() {
             disabled={!canGenerate}
             className="grow sm:grow-0 px-4 py-3 bg-primary text-on-primary hover:opacity-90 min-h-target rounded font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <i className="fas fa-sync-alt mr-2"></i>
+            <Icon name="refresh" className="mr-2" />
             {t("password.generate")}
           </button>
           <button
@@ -115,11 +116,13 @@ export function PasswordPlayground() {
             onClick={handleCopy}
             disabled={!password}
             className={`shrink-0 p-3 rounded transition-colors ${
-              copied ? "bg-success text-on-primary" : "border border-line-strong hover:bg-surface text-text-muted"
+              copied
+                ? "bg-success text-on-primary"
+                : "border border-line-strong hover:bg-surface text-text-muted"
             }`}
             aria-label={copied ? t("password.copied") : t("password.copyPassword")}
           >
-            <i className={`fas ${copied ? "fa-check" : "fa-copy"}`}></i>
+            <Icon name={copied ? "check" : "copy"} />
           </button>
         </div>
       </div>

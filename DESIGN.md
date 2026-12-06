@@ -259,6 +259,16 @@ Links en `text-muted`. El link activo pasa a `text`, peso 700, con subrayado de 
 
 Fondo `surface`, borde `line-strong`, overlay `overlay` al 70%. Los toasts van con texto en el color del estado (`success`, `danger`) sobre `surface`, sin fondos de color.
 
+### Íconos
+
+Todos los íconos viven en el repo como SVG (`src/components/common/icons/`) y se muestran con el componente `Icon` (`src/components/common/Icon.tsx`). No hay dependencia de una librería de íconos.
+
+- **Estilo único:** grilla de 24, trazo `currentColor` de 1.75, extremos y uniones redondeados, sin relleno.
+- **Origen:** la mayoría viene de [lucide](https://lucide.dev) (licencia ISC, aviso en `LICENSE-lucide.txt`); las marcas de lenguaje (JS, PHP, HTML, CSS) y GitHub están dibujadas en el mismo estilo, en `customPaths.ts`.
+- **Tamaño y color:** heredan el tamaño (`1em`) y el color del texto que los rodea, así que se ajustan con utilidades de texto.
+- **Accesibilidad:** son decorativos por defecto (`aria-hidden`); con `label` pasan a tener nombre accesible.
+- No se usan clases de Font Awesome: un test de guarda lo impide.
+
 ### Foco
 
 Un solo estilo para toda la app: `outline: 2px solid` en `focus` con `outline-offset: 2px`. Resuelve la deuda anterior de usar cian en inputs y azul en el resto.
@@ -295,5 +305,4 @@ Un solo estilo para toda la app: `outline: 2px solid` en `focus` con `outline-of
 
 ## Deuda de diseño pendiente
 
-- **Íconos por CDN:** Font Awesome sigue cargándose desde un CDN externo. Conviene migrar a un set con tree-shaking.
 - **Modo claro:** el sistema solo define el tema oscuro. Un modo claro requiere su propia paleta y su propio chequeo de contraste.

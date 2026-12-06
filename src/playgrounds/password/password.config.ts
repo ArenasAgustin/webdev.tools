@@ -3,7 +3,7 @@ import type { PlaygroundConfig } from "@/types/playground";
 export const passwordConfig: PlaygroundConfig = {
   id: "password",
   name: { es: "Password Generator", en: "Password Generator" },
-  icon: "fas fa-key",
+  icon: "key",
   description: {
     es: "Generar contraseñas seguras con opciones personalizables",
     en: "Generate secure passwords with customizable options",

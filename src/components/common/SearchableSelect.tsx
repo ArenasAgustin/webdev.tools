@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { cn } from "@/utils/cn";
+import { Icon } from "@/components/common/Icon";
 
 interface SearchableSelectProps {
   value: string;
@@ -143,9 +144,9 @@ export function SearchableSelect({
         <span id={valueId} className="flex-1 text-left truncate">
           {value}
         </span>
-        <i
-          className={cn("fas fa-chevron-down text-label transition-transform duration-150", open && "rotate-180")}
-          aria-hidden="true"
+        <Icon
+          name="chevron-down"
+          className={cn("text-label transition-transform duration-150", open && "rotate-180")}
         />
       </button>
 

@@ -79,7 +79,7 @@ echo $user->greet() . "\\n";`,
 export const phpPlaygroundConfig: PlaygroundConfig = {
   id: "php",
   name: "PHP 7.4 tools",
-  icon: "fab fa-php",
+  icon: "lang-php",
   description: {
     es: "Ejecutar y probar código PHP 7.4",
     en: "Run and test PHP 7.4 code",

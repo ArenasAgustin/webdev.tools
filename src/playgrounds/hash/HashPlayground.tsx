@@ -13,6 +13,7 @@ import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { STORAGE_KEYS, removeItem } from "@/services/storage";
 import { formatBytes } from "@/utils/formatBytes";
+import { Icon } from "@/components/common/Icon";
 
 interface HashSource {
   mode: InputMode;
@@ -230,7 +231,7 @@ export function HashPlayground() {
                 </div>
               ) : (
                 <>
-                  <i className="fas fa-cloud-upload-alt text-3xl text-text-subtle mb-2"></i>
+                  <Icon name="upload" className="text-3xl text-text-subtle mb-2" />
                   <p className="text-text-subtle">{t("hash.dropFileHere")}</p>
                 </>
               )}
@@ -257,9 +258,9 @@ export function HashPlayground() {
             className="px-4 py-2 bg-primary text-on-primary hover:opacity-90 min-h-target rounded font-medium transition-colors disabled:opacity-50"
           >
             {isProcessing ? (
-              <i className="fas fa-spinner fa-spin mr-2"></i>
+              <Icon name="spinner" className="mr-2" spin />
             ) : (
-              <i className="fas fa-cog mr-2"></i>
+              <Icon name="settings" className="mr-2" />
             )}
             {t("hash.generate")}
           </button>
@@ -302,7 +303,7 @@ export function HashPlayground() {
                   title={t("hash.copyHash", { algorithm: result.algorithm })}
                   aria-label={t("hash.copyHash", { algorithm: result.algorithm })}
                 >
-                  <i className="fas fa-copy"></i>
+                  <Icon name="copy" />
                 </button>
               </div>
             ))}

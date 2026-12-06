@@ -7,6 +7,7 @@ import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { useToast } from "@/hooks/useToast";
 import { STORAGE_KEYS } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 // Every format row with no value, shown while the text input holds no valid color.
 const EMPTY_FORMATS = Object.fromEntries(
@@ -132,7 +133,7 @@ export function ColorsPlayground() {
                 title={t("colors.copy", { format })}
                 aria-label={t("colors.copy", { format })}
               >
-                <i className="fas fa-copy"></i>
+                <Icon name="copy" />
               </button>
             </div>
           ))}

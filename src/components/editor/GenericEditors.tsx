@@ -12,6 +12,7 @@ import { EditorTabBar } from "@/components/editor/EditorTabBar";
 import { useTextStats } from "@/hooks/useTextStats";
 import { useExpandedEditor, type UseExpandedEditorReturn } from "@/hooks/useExpandedEditor";
 import { cn } from "@/utils/cn";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface GenericEditorsProps {
   input: string;
@@ -53,8 +54,8 @@ interface GenericEditorsProps {
   onImportFile?: (file: File) => void;
   /** Accepted file extensions for the hidden file input (e.g. ".json" or ".js,.ts") */
   acceptExtensions?: string;
-  /** FontAwesome icon class for the idle output state (e.g. "fab fa-php") */
-  outputIcon?: string;
+  /** Icon for the idle output state (e.g. "lang-php") */
+  outputIcon?: IconName;
   /**
    * When true, the output is the result of executing code (not a size
    * transformation), so the input/output size comparison percentage is hidden.
@@ -212,7 +213,7 @@ export const GenericEditors = memo(function GenericEditors({
       ) : (
         <div className="flex h-full min-h-[220px] items-center justify-center">
           <div className="flex flex-col items-center gap-2 text-text-subtle">
-            <i className={`${outputIcon ?? "fas fa-terminal"} text-2xl`} aria-hidden="true" />
+            <Icon name={outputIcon ?? "terminal"} className="text-2xl" />
             <span className="text-body">{outputIdleLabel ?? t("editor.outputIdle")}</span>
           </div>
         </div>
@@ -234,7 +235,7 @@ export const GenericEditors = memo(function GenericEditors({
               onClick={diffModal.close}
               aria-label={t("editor.closeDiff")}
             >
-              <i className="fas fa-times" aria-hidden="true"></i>
+              <Icon name="close" />
             </Button>
           }
         />

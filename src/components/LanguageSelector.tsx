@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/utils/cn";
+import { Icon } from "@/components/common/Icon";
 
 const languages = [
   { code: "es", label: "ES" },
@@ -22,7 +23,8 @@ export function LanguageSelector() {
   // resolvedLanguage is the translation in use: "en" for a regional en-US and for
   // an untranslated fr-FR (English fallback), where i18n.language keeps the raw tag.
   const currentLang =
-    languages.find((lang) => lang.code === (i18n.resolvedLanguage ?? i18n.language)) ?? languages[1];
+    languages.find((lang) => lang.code === (i18n.resolvedLanguage ?? i18n.language)) ??
+    languages[1];
   const currentIndex = languages.indexOf(currentLang);
 
   // Focus the checked item when the menu opens (a language change closes it).
@@ -78,9 +80,9 @@ export function LanguageSelector() {
         aria-controls={isOpen ? menuId : undefined}
       >
         <span className="font-mono text-label">{currentLang.label}</span>
-        <i
-          className={cn("fas fa-chevron-down text-label transition-transform", isOpen && "rotate-180")}
-          aria-hidden="true"
+        <Icon
+          name="chevron-down"
+          className={cn("text-label transition-transform", isOpen && "rotate-180")}
         />
       </button>
 
@@ -116,7 +118,7 @@ export function LanguageSelector() {
                 >
                   <span className="font-mono text-label">{lang.label}</span>
                   {lang.code === currentLang.code && (
-                    <i className="fas fa-check ml-auto text-label text-primary" aria-hidden="true" />
+                    <Icon name="check" className="ml-auto text-label text-primary" />
                   )}
                 </button>
               </li>

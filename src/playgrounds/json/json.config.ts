@@ -3,7 +3,7 @@ import type { PlaygroundConfig } from "@/types/playground";
 export const jsonPlaygroundConfig: PlaygroundConfig = {
   id: "json",
   name: "JSON Tools",
-  icon: "fas fa-database",
+  icon: "braces",
   description: {
     es: "Formatear, minificar y filtrar JSON",
     en: "Format, minify and filter JSON",

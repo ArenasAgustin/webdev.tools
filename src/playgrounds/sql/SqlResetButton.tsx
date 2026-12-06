@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/common/Button";
+import { Icon } from "@/components/common/Icon";
 
 interface SqlResetButtonProps {
   onReset?: () => void;
@@ -21,7 +22,7 @@ export function SqlResetButton({ onReset }: SqlResetButtonProps) {
       aria-label={t("sql.resetDatabase")}
       title={t("sql.resetDatabase")}
     >
-      <i className="fas fa-database" aria-hidden="true"></i>
+      <Icon name="database" />
     </Button>
   );
 }

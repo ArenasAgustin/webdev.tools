@@ -1,4 +1,5 @@
 import i18next from "i18next";
+import type { IconName } from "@/components/common/Icon";
 
 /**
  * Base types for playground architecture
@@ -10,7 +11,7 @@ export type LocalizedString = string | Record<string, string>;
 export interface PlaygroundConfig {
   id: string;
   name: LocalizedString;
-  icon: string;
+  icon: IconName;
   description: LocalizedString;
   language: string;
   example: string;
@@ -20,7 +21,7 @@ export interface PlaygroundConfig {
 export interface PlaygroundFeature {
   id: string;
   name: string;
-  icon: string;
+  icon: IconName;
   action: () => void;
 }
 

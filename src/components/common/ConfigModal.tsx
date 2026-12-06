@@ -46,6 +46,7 @@ import {
   saveSqlToolsConfig,
   removeSqlToolsConfig,
 } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 interface JsonConfigModalProps {
   isOpen: boolean;
@@ -162,12 +163,15 @@ export function ConfigModal(props: ConfigModalProps) {
   };
   const updateMinify = (patch: Record<string, unknown>) => {
     if (props.mode === "php") return;
-    const updated = { ...(props as SqlConfigModalProps | JsonConfigModalProps).minifyConfig, ...patch };
-    if (props.mode === "js") (props).onMinifyConfigChange(updated as JsMinifyConfig);
-    else if (props.mode === "html") (props).onMinifyConfigChange(updated as HtmlMinifyConfig);
-    else if (props.mode === "css") (props).onMinifyConfigChange(updated as CssMinifyConfig);
-    else if (props.mode === "sql") (props).onMinifyConfigChange(updated);
-    else (props).onMinifyConfigChange(updated as JsonMinifyConfig);
+    const updated = {
+      ...(props as SqlConfigModalProps | JsonConfigModalProps).minifyConfig,
+      ...patch,
+    };
+    if (props.mode === "js") props.onMinifyConfigChange(updated as JsMinifyConfig);
+    else if (props.mode === "html") props.onMinifyConfigChange(updated as HtmlMinifyConfig);
+    else if (props.mode === "css") props.onMinifyConfigChange(updated as CssMinifyConfig);
+    else if (props.mode === "sql") props.onMinifyConfigChange(updated);
+    else props.onMinifyConfigChange(updated as JsonMinifyConfig);
   };
 
   const handleReset = () => {
@@ -203,17 +207,33 @@ export function ConfigModal(props: ConfigModalProps) {
 
   const handleClose = () => {
     if (props.mode === "js") {
-      saveJsToolsConfig({ format: props.formatConfig, minify: props.minifyConfig, clean: props.cleanConfig });
+      saveJsToolsConfig({
+        format: props.formatConfig,
+        minify: props.minifyConfig,
+        clean: props.cleanConfig,
+      });
     } else if (props.mode === "html") {
-      saveHtmlToolsConfig({ format: props.formatConfig, minify: props.minifyConfig, clean: props.cleanConfig });
+      saveHtmlToolsConfig({
+        format: props.formatConfig,
+        minify: props.minifyConfig,
+        clean: props.cleanConfig,
+      });
     } else if (props.mode === "css") {
-      saveCssToolsConfig({ format: props.formatConfig, minify: props.minifyConfig, clean: props.cleanConfig });
+      saveCssToolsConfig({
+        format: props.formatConfig,
+        minify: props.minifyConfig,
+        clean: props.cleanConfig,
+      });
     } else if (props.mode === "php") {
       savePhpToolsConfig({ format: props.formatConfig });
     } else if (props.mode === "sql") {
       saveSqlToolsConfig({ format: props.formatConfig, minify: props.minifyConfig });
     } else {
-      saveJsonToolsConfig({ format: props.formatConfig, minify: props.minifyConfig, clean: props.cleanConfig });
+      saveJsonToolsConfig({
+        format: props.formatConfig,
+        minify: props.minifyConfig,
+        clean: props.cleanConfig,
+      });
     }
     props.onClose();
   };
@@ -222,13 +242,13 @@ export function ConfigModal(props: ConfigModalProps) {
     <Modal
       isOpen={props.isOpen}
       title={`${t("modal.configTitle")} ${modeLabel}`}
-      icon="cog"
+      icon="settings"
       maxWidth="max-w-3xl"
       onClose={handleClose}
       footer={
         <div className="flex justify-end gap-2">
           <Button onClick={handleReset}>
-            <i className="fas fa-undo"></i> {t("common.reset")}
+            <Icon name="undo" /> {t("common.reset")}
           </Button>
         </div>
       }
@@ -307,88 +327,93 @@ export function ConfigModal(props: ConfigModalProps) {
         </Card>
 
         {/* Minificar — PHP no tiene minify */}
-        {!phpProps && <Card
-          title={`${t("config.minify")} ${modeLabel}`}
-          icon="compress"
-          className="bg-surface-sunken"
-          headerClassName="text-text"
-        >
-          <div className="space-y-3">
-            <div>
-              <label className="block text-text-muted mb-1">{t("config.minifyOptions")}</label>
-              <div className="space-y-2">
-                {jsCssProps && (
-                  <>
-                    <Checkbox
-                      checked={jsCssProps.minifyConfig.removeComments}
-                      onChange={(checked) => updateMinify({ removeComments: checked })}
-                      label={t("config.removeComments")}
-                    />
-                    <Checkbox
-                      checked={jsCssProps.minifyConfig.removeSpaces}
-                      onChange={(checked) => updateMinify({ removeSpaces: checked })}
-                      label={t("config.removeSpaces")}
-                    />
-                  </>
-                )}
+        {!phpProps && (
+          <Card
+            title={`${t("config.minify")} ${modeLabel}`}
+            icon="minimize"
+            className="bg-surface-sunken"
+            headerClassName="text-text"
+          >
+            <div className="space-y-3">
+              <div>
+                <label className="block text-text-muted mb-1">{t("config.minifyOptions")}</label>
+                <div className="space-y-2">
+                  {jsCssProps && (
+                    <>
+                      <Checkbox
+                        checked={jsCssProps.minifyConfig.removeComments}
+                        onChange={(checked) => updateMinify({ removeComments: checked })}
+                        label={t("config.removeComments")}
+                      />
+                      <Checkbox
+                        checked={jsCssProps.minifyConfig.removeSpaces}
+                        onChange={(checked) => updateMinify({ removeSpaces: checked })}
+                        label={t("config.removeSpaces")}
+                      />
+                    </>
+                  )}
 
-                {htmlProps && (
-                  <>
-                    <Checkbox
-                      checked={htmlProps.minifyConfig.removeComments}
-                      onChange={(checked) => updateMinify({ removeComments: checked })}
-                      label={t("config.removeComments")}
-                    />
-                    <Checkbox
-                      checked={htmlProps.minifyConfig.collapseWhitespace}
-                      onChange={(checked) => updateMinify({ collapseWhitespace: checked })}
-                      label={t("config.collapseWhitespace")}
-                    />
-                    <Checkbox
-                      checked={htmlProps.minifyConfig.minifyCss}
-                      onChange={(checked) => updateMinify({ minifyCss: checked })}
-                      label={t("config.minifyCss")}
-                    />
-                    <Checkbox
-                      checked={htmlProps.minifyConfig.minifyJs}
-                      onChange={(checked) => updateMinify({ minifyJs: checked })}
-                      label={t("config.minifyJs")}
-                    />
-                  </>
-                )}
+                  {htmlProps && (
+                    <>
+                      <Checkbox
+                        checked={htmlProps.minifyConfig.removeComments}
+                        onChange={(checked) => updateMinify({ removeComments: checked })}
+                        label={t("config.removeComments")}
+                      />
+                      <Checkbox
+                        checked={htmlProps.minifyConfig.collapseWhitespace}
+                        onChange={(checked) => updateMinify({ collapseWhitespace: checked })}
+                        label={t("config.collapseWhitespace")}
+                      />
+                      <Checkbox
+                        checked={htmlProps.minifyConfig.minifyCss}
+                        onChange={(checked) => updateMinify({ minifyCss: checked })}
+                        label={t("config.minifyCss")}
+                      />
+                      <Checkbox
+                        checked={htmlProps.minifyConfig.minifyJs}
+                        onChange={(checked) => updateMinify({ minifyJs: checked })}
+                        label={t("config.minifyJs")}
+                      />
+                    </>
+                  )}
 
-                {jsonProps && (
-                  <>
-                    <Checkbox
-                      checked={jsonProps.minifyConfig.removeSpaces}
-                      onChange={(checked) => updateMinify({ removeSpaces: checked })}
-                      label={t("config.removeAllSpaces")}
-                    />
-                    <Checkbox
-                      checked={jsonProps.minifyConfig.sortKeys}
-                      onChange={(checked) => updateMinify({ sortKeys: checked })}
-                      label={t("config.sortKeys")}
-                    />
-                  </>
-                )}
+                  {jsonProps && (
+                    <>
+                      <Checkbox
+                        checked={jsonProps.minifyConfig.removeSpaces}
+                        onChange={(checked) => updateMinify({ removeSpaces: checked })}
+                        label={t("config.removeAllSpaces")}
+                      />
+                      <Checkbox
+                        checked={jsonProps.minifyConfig.sortKeys}
+                        onChange={(checked) => updateMinify({ sortKeys: checked })}
+                        label={t("config.sortKeys")}
+                      />
+                    </>
+                  )}
+                </div>
+              </div>
+              <div>
+                <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
+                <Checkbox
+                  checked={
+                    (props as SqlConfigModalProps | JsonConfigModalProps).minifyConfig?.autoCopy ??
+                    false
+                  }
+                  onChange={(checked) => updateMinify({ autoCopy: checked })}
+                  label={t("config.enableAutoCopy")}
+                />
               </div>
             </div>
-            <div>
-              <label className="block text-text-muted mb-1">{t("config.autoCopyMinify")}</label>
-              <Checkbox
-                checked={(props as SqlConfigModalProps | JsonConfigModalProps).minifyConfig?.autoCopy ?? false}
-                onChange={(checked) => updateMinify({ autoCopy: checked })}
-                label={t("config.enableAutoCopy")}
-              />
-            </div>
-          </div>
-        </Card>}
+          </Card>
+        )}
 
         {/* Limpiar vacíos - JSON */}
         {jsonProps && (
           <Card
             title={t("config.clean")}
-            icon="broom"
+            icon="clean"
             className="bg-surface-sunken"
             headerClassName="text-text"
           >
@@ -489,7 +514,7 @@ export function ConfigModal(props: ConfigModalProps) {
         {jsProps && (
           <Card
             title={t("config.clean")}
-            icon="broom"
+            icon="clean"
             className="bg-surface-sunken"
             headerClassName="text-text"
           >
@@ -561,7 +586,7 @@ export function ConfigModal(props: ConfigModalProps) {
         {cssProps && (
           <Card
             title={t("config.clean")}
-            icon="broom"
+            icon="clean"
             className="bg-surface-sunken"
             headerClassName="text-text"
           >
@@ -611,7 +636,7 @@ export function ConfigModal(props: ConfigModalProps) {
         {htmlProps && (
           <Card
             title={t("config.clean")}
-            icon="broom"
+            icon="clean"
             className="bg-surface-sunken"
             headerClassName="text-text"
           >

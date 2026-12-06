@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { getMissingPlaygroundMeta } from "@/utils/routeMeta";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * Not-found page. Every URL is served the same SPA HTML with status 200, so this
@@ -28,7 +29,7 @@ export function NotFound() {
           to="/"
           className="mt-lg inline-flex min-h-target items-center gap-2 rounded border border-line-strong px-4 font-sans text-action text-text transition-colors hover:bg-surface"
         >
-          <i className="fas fa-arrow-left" aria-hidden="true"></i>
+          <Icon name="arrow-left" />
           {t("notFound.backHome")}
         </Link>
       </main>

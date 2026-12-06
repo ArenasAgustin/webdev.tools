@@ -2,6 +2,7 @@ import { Modal } from "./Modal";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { JsonPathHistoryItem } from "@/hooks/useJsonPathHistory";
+import { Icon } from "@/components/common/Icon";
 
 interface JsonPathHistoryModalProps {
   isOpen: boolean;
@@ -59,7 +60,7 @@ export const JsonPathHistoryModal = memo(function JsonPathHistoryModal({
                 title={t("json.reuseFilter")}
                 aria-label={t("json.reuseFilter")}
               >
-                <i className="fas fa-chevron-right" aria-hidden="true"></i>
+                <Icon name="chevron-right" />
               </button>
               <button
                 type="button"
@@ -68,7 +69,7 @@ export const JsonPathHistoryModal = memo(function JsonPathHistoryModal({
                 title={t("json.deleteFilter")}
                 aria-label={t("json.deleteFilter")}
               >
-                <i className="fas fa-trash" aria-hidden="true"></i>
+                <Icon name="trash" />
               </button>
             </div>
           </div>
@@ -90,7 +91,7 @@ export const JsonPathHistoryModal = memo(function JsonPathHistoryModal({
             onClick={onClearAll}
             className="px-4 py-2 bg-surface hover:bg-line text-danger rounded transition-colors border border-danger text-xs"
           >
-            <i className="fas fa-trash-alt mr-1"></i> {t("json.clearHistory")}
+            <Icon name="trash" className="mr-1" /> {t("json.clearHistory")}
           </button>
         </div>
       }

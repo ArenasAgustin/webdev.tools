@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useServiceWorkerUpdate } from "@/hooks/useServiceWorkerUpdate";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * Non-blocking "new version available" notice with a Reload button.
@@ -19,7 +20,7 @@ export function UpdatePromptBanner() {
       className="shrink-0 flex justify-center bg-background border-t border-line px-2 py-2 sm:px-4"
     >
       <div className="flex max-w-full items-center gap-3 bg-surface border border-line-strong rounded px-4 py-2 animate-fade-in">
-        <i className="fas fa-rotate text-text-subtle" aria-hidden="true" />
+        <Icon name="refresh" className="text-text-subtle" />
         <span className="text-body text-text">{t("update.message")}</span>
         <button
           type="button"
@@ -34,7 +35,7 @@ export function UpdatePromptBanner() {
           aria-label={t("update.dismiss")}
           className="inline-flex h-target w-target items-center justify-center text-text-muted hover:text-text transition-colors"
         >
-          <i className="fas fa-times text-xs" aria-hidden="true" />
+          <Icon name="close" className="text-xs" />
         </button>
       </div>
     </div>

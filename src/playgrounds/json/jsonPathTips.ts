@@ -11,7 +11,7 @@ export function getJsonPathTips(): TipItem[] {
     {
       id: "basic-access",
       category: translate(`${TIP_KEYS}.categories.basicAccess`),
-      categoryIcon: "bolt",
+      categoryIcon: "zap",
       items: [
         { code: "$.property", description: translate(`${TIP_KEYS}.items.fromRoot`) },
         { code: "$.users", description: translate(`${TIP_KEYS}.items.usersArray`) },

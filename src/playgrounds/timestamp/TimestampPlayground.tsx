@@ -16,6 +16,7 @@ import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { SearchableSelect } from "@/components/common/SearchableSelect";
 import { usePersistedState } from "@/hooks/usePersistedState";
 import { STORAGE_KEYS } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 const ALL_TIMEZONES: string[] = withUtc(
   typeof Intl.supportedValuesOf === "function"
@@ -40,7 +41,6 @@ const UNIT_KEYS: Record<UnixUnit, string> = {
   seconds: "timestamp.unitSeconds",
   milliseconds: "timestamp.unitMilliseconds",
 };
-
 
 /** How often the relative time is refreshed while a result is shown, in ms. */
 const RELATIVE_TICK_MS = 1000;
@@ -86,8 +86,7 @@ export function TimestampPlayground() {
   }, [convertedInput]);
 
   const result = useMemo<TimestampResult | null>(
-    () =>
-      convertedInput === null ? null : convertTimestamp(convertedInput, timezone, lang, now),
+    () => (convertedInput === null ? null : convertTimestamp(convertedInput, timezone, lang, now)),
     [convertedInput, timezone, lang, now],
   );
 
@@ -183,7 +182,7 @@ export function TimestampPlayground() {
             onClick={handleConvert}
             className="px-4 py-2 bg-primary text-on-primary hover:opacity-90 min-h-target rounded font-medium transition-colors"
           >
-            <i className="fas fa-exchange-alt mr-2"></i>
+            <Icon name="swap" className="mr-2" />
             {t("timestamp.convert")}
           </button>
           <button
@@ -191,7 +190,7 @@ export function TimestampPlayground() {
             onClick={handleNow}
             className="px-4 py-2 border border-line-strong hover:bg-surface text-text rounded font-medium transition-colors"
           >
-            <i className="fas fa-clock mr-2"></i>
+            <Icon name="clock" className="mr-2" />
             {t("timestamp.now")}
           </button>
           <button
@@ -199,7 +198,7 @@ export function TimestampPlayground() {
             onClick={handleClear}
             className="px-4 py-2 border border-line-strong hover:bg-surface text-text-muted rounded font-medium transition-colors"
           >
-            <i className="fas fa-trash-alt mr-2"></i>
+            <Icon name="trash" className="mr-2" />
             {t("common.clear")}
           </button>
         </div>
@@ -207,10 +206,7 @@ export function TimestampPlayground() {
 
       {/* Error Message */}
       {error && (
-        <div
-          role="alert"
-          className="p-3 bg-surface border border-danger rounded text-danger"
-        >
+        <div role="alert" className="p-3 bg-surface border border-danger rounded text-danger">
           {error}
         </div>
       )}
@@ -246,7 +242,7 @@ export function TimestampPlayground() {
                 title={t("common.copy")}
                 aria-label={`${t("common.copy")} ${label}`}
               >
-                <i className="fas fa-copy"></i>
+                <Icon name="copy" />
               </button>
             </div>
           ))}

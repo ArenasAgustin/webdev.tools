@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * Install prompt for PWA installation.
@@ -20,7 +21,7 @@ export function InstallPromptBanner() {
       className="shrink-0 flex justify-center bg-background border-t border-line px-2 py-2 sm:px-4"
     >
       <div className="flex max-w-full items-center gap-3 bg-surface border border-line-strong rounded px-4 py-2 animate-fade-in">
-        <i className="fas fa-download text-text-subtle" aria-hidden="true" />
+        <Icon name="download" className="text-text-subtle" />
         <span className="text-body text-text">{t("install.title")}</span>
         <button
           type="button"
@@ -35,7 +36,7 @@ export function InstallPromptBanner() {
           aria-label={t("install.dismiss")}
           className="inline-flex h-target w-target items-center justify-center text-text-muted hover:text-text transition-colors"
         >
-          <i className="fas fa-times text-xs" aria-hidden="true" />
+          <Icon name="close" className="text-xs" />
         </button>
       </div>
     </div>

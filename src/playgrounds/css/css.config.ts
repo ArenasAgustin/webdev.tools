@@ -3,7 +3,7 @@ import type { PlaygroundConfig } from "@/types/playground";
 export const cssPlaygroundConfig: PlaygroundConfig = {
   id: "css",
   name: "CSS tools",
-  icon: "fab fa-css3-alt",
+  icon: "lang-css",
   description: {
     es: "Formatear y minificar CSS",
     en: "Format and minify CSS",

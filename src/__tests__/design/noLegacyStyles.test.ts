@@ -12,16 +12,12 @@ const FORBIDDEN: { name: string; pattern: RegExp }[] = [
   },
   { name: "rounded-lg/xl/2xl/3xl/md", pattern: /\brounded-(?:lg|xl|2xl|3xl|md)\b/ },
   { name: "Space Grotesk", pattern: /space[- ]grotesk/i },
+  { name: "Font Awesome classes (use <Icon />)", pattern: /\bfa[bsr]? fa-[a-z]|["'`]fa-[a-z]/ },
   { name: "wide-tracking uppercase labels", pattern: /\btracking-(?:wide|wider|widest|\[)/ },
 ];
 
 const SOURCES = import.meta.glob<string>(
-  [
-    "/src/**/*.{ts,tsx,css}",
-    "!/src/**/*.test.{ts,tsx}",
-    "!/src/**/__tests__/**",
-    "!/src/test/**",
-  ],
+  ["/src/**/*.{ts,tsx,css}", "!/src/**/*.test.{ts,tsx}", "!/src/**/__tests__/**", "!/src/test/**"],
   { query: "?raw", import: "default", eager: true },
 );
 
@@ -33,8 +29,7 @@ describe("Forest design guard (REQ-39)", () => {
   });
 
   it.each(FORBIDDEN)("no source file uses $name", ({ pattern }) => {
-    const offenders = files
-      .filter((file) => pattern.test(SOURCES[file]));
+    const offenders = files.filter((file) => pattern.test(SOURCES[file]));
 
     expect(offenders).toEqual([]);
   });

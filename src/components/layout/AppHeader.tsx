@@ -7,6 +7,7 @@ import { ToolNav } from "@/components/layout/ToolNav";
 import { useToolSearchShortcut } from "@/hooks/useToolSearchShortcut";
 import { playgroundRegistry } from "@/playgrounds/registry";
 import { getLocalizedString } from "@/types/playground";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * Global header: brand, tool navigation (hidden below 640px), language toggle and the
@@ -68,7 +69,7 @@ export function AppHeader() {
               aria-label={t("sidebar.githubRepository")}
               className="inline-flex h-target w-target items-center justify-center text-text-muted transition-colors hover:text-text"
             >
-              <i className="fab fa-github" aria-hidden="true"></i>
+              <Icon name="github" />
             </a>
             <button
               type="button"
@@ -78,7 +79,7 @@ export function AppHeader() {
               aria-haspopup="dialog"
               className="inline-flex min-h-target items-center gap-2 rounded border border-line-strong px-3 font-sans text-action text-text transition-colors hover:bg-surface"
             >
-              <i className="fas fa-magnifying-glass" aria-hidden="true"></i>
+              <Icon name="search" />
               <span>{t("search.button")}</span>
               <kbd aria-hidden="true">Ctrl K</kbd>
             </button>

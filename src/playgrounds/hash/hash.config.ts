@@ -3,7 +3,7 @@ import type { PlaygroundConfig } from "@/types/playground";
 export const hashConfig: PlaygroundConfig = {
   id: "hash",
   name: { es: "Hash Generator", en: "Hash Generator" },
-  icon: "fas fa-hashtag",
+  icon: "hash",
   description: {
     es: "Generar hashes SHA-1, SHA-256 y SHA-512 desde texto o archivos",
     en: "Generate SHA-1, SHA-256 and SHA-512 hashes from text or files",

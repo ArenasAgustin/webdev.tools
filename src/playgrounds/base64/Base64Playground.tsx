@@ -20,6 +20,7 @@ import { MAX_INPUT_BYTES } from "@/utils/constants/limits";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { STORAGE_KEYS, isAvailable as isStorageAvailable } from "@/services/storage";
 import { formatBytes } from "@/utils/formatBytes";
+import { Icon } from "@/components/common/Icon";
 
 type FileState = { file: File; bytes: Uint8Array } | null;
 
@@ -61,10 +62,7 @@ export function Base64Playground() {
     STORAGE_KEYS.BASE64_OPTIONS,
     defaultBase64Options,
   );
-  const options = useMemo(
-    () => ({ ...defaultBase64Options, ...storedOptions }),
-    [storedOptions],
-  );
+  const options = useMemo(() => ({ ...defaultBase64Options, ...storedOptions }), [storedOptions]);
   const [fileState, setFileState] = useState<FileState>(null);
   const [fileError, setFileError] = useState<FileErrorCode | null>(null);
   const latestFileRef = useRef<File | null>(null);
@@ -87,9 +85,7 @@ export function Base64Playground() {
     }
     try {
       const value =
-        effectiveMode === "encode"
-          ? encodeText(deferredInput, options)
-          : decodeText(deferredInput);
+        effectiveMode === "encode" ? encodeText(deferredInput, options) : decodeText(deferredInput);
       return { ok: true, value };
     } catch (error) {
       if (error instanceof Base64Error) {
@@ -305,9 +301,7 @@ export function Base64Playground() {
             {fileState ? (
               <div className="text-center">
                 <p className="text-text font-medium">{fileState.file.name}</p>
-                <p className="text-text-subtle text-sm">
-                  {formatBytes(fileState.file.size)}
-                </p>
+                <p className="text-text-subtle text-sm">{formatBytes(fileState.file.size)}</p>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -321,7 +315,7 @@ export function Base64Playground() {
               </div>
             ) : (
               <>
-                <i className="fas fa-cloud-upload-alt text-3xl text-text-subtle mb-2"></i>
+                <Icon name="upload" className="text-3xl text-text-subtle mb-2" />
                 <p className="text-text-subtle">{t("base64.dropFileHere")}</p>
               </>
             )}
@@ -347,7 +341,7 @@ export function Base64Playground() {
                 disabled={!canSwap}
                 className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors disabled:opacity-50"
               >
-                <i className="fas fa-exchange-alt mr-1"></i>
+                <Icon name="swap" className="mr-1" />
                 {t("base64.swap")}
               </button>
             )}
@@ -357,7 +351,7 @@ export function Base64Playground() {
               disabled={!result.ok || !result.value}
               className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors disabled:opacity-50"
             >
-              <i className="fas fa-copy mr-1"></i>
+              <Icon name="copy" className="mr-1" />
               {t("base64.copy")}
             </button>
             <button
@@ -365,7 +359,7 @@ export function Base64Playground() {
               onClick={handleClear}
               className="px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors"
             >
-              <i className="fas fa-eraser mr-1"></i>
+              <Icon name="clean" className="mr-1" />
               {t("base64.clear")}
             </button>
           </div>

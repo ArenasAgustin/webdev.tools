@@ -1,9 +1,10 @@
 import { type ReactNode } from "react";
 import { cn } from "@/utils/cn";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface ContainerProps {
   title: string;
-  icon: string;
+  icon: IconName;
   actions?: ReactNode;
   /** Render the actions below the content as a link row instead of in the header. */
   actionsBelow?: boolean;
@@ -30,8 +31,7 @@ export function Container({
   titleStyle = "heading",
   className = "",
 }: ContainerProps) {
-  const baseClasses =
-    "rounded p-3 sm:p-4 border border-line flex flex-col min-w-0 h-full";
+  const baseClasses = "rounded p-3 sm:p-4 border border-line flex flex-col min-w-0 h-full";
 
   const variantClasses = {
     panel: "bg-surface min-h-0",
@@ -54,7 +54,7 @@ export function Container({
           <h2 className="font-mono text-label text-text-subtle">{title}</h2>
         ) : (
           <h2 className="font-sans text-heading text-text flex items-center gap-2">
-            <i className={`fas fa-${icon} text-text-subtle`} aria-hidden="true"></i>
+            <Icon name={icon} className="text-text-subtle" />
             {title}
           </h2>
         )}

@@ -4,9 +4,23 @@ import { ActionList } from "./ActionList";
 import type { ToolbarAction } from "@/types/toolbar";
 
 const actions: ToolbarAction[] = [
-  { id: "execute", shortcut: "execute", label: "Ejecutar", icon: "play", variant: "primary", onClick: vi.fn() },
-  { id: "format", shortcut: "format", label: "Formatear", icon: "indent", variant: "secondary", onClick: vi.fn() },
-  { id: "plain", label: "Sin atajo", icon: "star", variant: "secondary", onClick: vi.fn() },
+  {
+    id: "execute",
+    shortcut: "execute",
+    label: "Ejecutar",
+    icon: "play",
+    variant: "primary",
+    onClick: vi.fn(),
+  },
+  {
+    id: "format",
+    shortcut: "format",
+    label: "Formatear",
+    icon: "indent",
+    variant: "secondary",
+    onClick: vi.fn(),
+  },
+  { id: "plain", label: "Sin atajo", icon: "zap", variant: "secondary", onClick: vi.fn() },
 ];
 
 describe("ActionList", () => {
@@ -44,7 +58,7 @@ describe("ActionList", () => {
         ariaLabel="Acciones"
         actions={[
           { label: "Go", icon: "play", variant: "primary", onClick },
-          { label: "Off", icon: "ban", variant: "secondary", onClick, disabled: true },
+          { label: "Off", icon: "close", variant: "secondary", onClick, disabled: true },
         ]}
       />,
     );
@@ -58,12 +72,14 @@ describe("ActionList", () => {
     render(
       <ActionList
         ariaLabel="Acciones"
-        actions={[{ label: "Wait", icon: "play", variant: "primary", onClick: vi.fn(), loading: true }]}
+        actions={[
+          { label: "Wait", icon: "play", variant: "primary", onClick: vi.fn(), loading: true },
+        ]}
       />,
     );
     const button = screen.getByRole("button", { name: "Wait" });
     expect(button).toHaveAttribute("aria-busy", "true");
-    expect(button.querySelector(".fa-spinner")).not.toBeNull();
+    expect(button.querySelector(".animate-spin")).not.toBeNull();
   });
 
   it("renders secondary items after the actions", () => {
@@ -72,7 +88,9 @@ describe("ActionList", () => {
       <ActionList
         ariaLabel="Acciones"
         actions={actions}
-        secondaryItems={[{ id: "cfg", label: "Configurar", icon: "cog", onClick, shortcut: "openConfig" }]}
+        secondaryItems={[
+          { id: "cfg", label: "Configurar", icon: "settings", onClick, shortcut: "openConfig" },
+        ]}
       />,
     );
     const config = screen.getByRole("button", { name: "Configurar" });

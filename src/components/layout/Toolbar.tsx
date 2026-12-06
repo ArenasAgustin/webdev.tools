@@ -124,7 +124,7 @@ export function Toolbar(props: ToolbarProps) {
     secondaryItems.push({
       id: "config",
       label: configLabel,
-      icon: "cog",
+      icon: "settings",
       onClick: () => setShowGenericConfigState(true),
       shortcut: "openConfig",
     });

@@ -4,6 +4,7 @@
  */
 
 import type { ShortcutId } from "@/utils/shortcuts";
+import type { IconName } from "@/components/common/Icon";
 
 /**
  * Available button variants for toolbar actions. Exactly one `primary` per view; `danger` only for destructive actions.
@@ -14,9 +15,9 @@ export type ToolbarButtonVariant = "primary" | "secondary" | "danger";
 export type ToolbarActionHandler = () => void;
 
 /**
- * Icon identifier (FontAwesome icon name without 'fa-' prefix)
+ * Icon identifier (see the Icon component)
  */
-export type ToolbarIconName = string;
+export type ToolbarIconName = IconName;
 
 /**
  * Generic toolbar action model

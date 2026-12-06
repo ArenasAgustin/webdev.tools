@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next";
 import { Modal } from "@/components/common/Modal";
 import { cn } from "@/utils/cn";
 import { filterTools, type ToolSearchItem } from "@/utils/filterTools";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 export interface ToolSearchDialogItem extends ToolSearchItem {
-  /** FontAwesome class string, e.g. "fas fa-code" */
-  icon?: string;
+  icon?: IconName;
 }
 
 interface ToolSearchDialogProps {
@@ -79,7 +79,7 @@ export function ToolSearchDialog({ isOpen, onClose, items, onSelect }: ToolSearc
       isOpen={isOpen}
       onClose={onClose}
       title={t("search.dialogTitle")}
-      icon="magnifying-glass"
+      icon="search"
       maxWidth="max-w-lg"
     >
       <label htmlFor={`${listboxId}-input`} className="sr-only">
@@ -127,7 +127,7 @@ export function ToolSearchDialog({ isOpen, onClose, items, onSelect }: ToolSearc
                 isActive ? "bg-primary font-bold text-on-primary" : "text-text",
               )}
             >
-              {item.icon ? <i className={item.icon} aria-hidden="true"></i> : null}
+              {item.icon ? <Icon name={item.icon} className="w-4" /> : null}
               {item.name}
             </li>
           );

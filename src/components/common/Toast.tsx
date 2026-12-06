@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ToastVariant } from "@/context/toast.context";
 import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
+import { Icon } from "@/components/common/Icon";
 
 interface ToastProps {
   message: string;
@@ -14,17 +15,17 @@ const variantConfig = {
   success: {
     bg: "bg-surface border-line-strong",
     text: "text-success",
-    icon: "fa-check-circle",
+    icon: "check-circle" as const,
   },
   error: {
     bg: "bg-surface border-line-strong",
     text: "text-danger",
-    icon: "fa-exclamation-circle",
+    icon: "error" as const,
   },
   info: {
     bg: "bg-surface border-line-strong",
     text: "text-text",
-    icon: "fa-info-circle",
+    icon: "info" as const,
   },
 };
 
@@ -90,14 +91,19 @@ export function Toast({ message, variant, duration, onRemove }: ToastProps) {
           config.text,
         )}
       >
-        <i className={`fas ${config.icon}`} aria-hidden="true" />
-        <span className="text-body font-bold flex-1 min-w-0 break-all line-clamp-4 overflow-hidden" data-testid="toast-message">{message}</span>
+        <Icon name={config.icon} />
+        <span
+          className="text-body font-bold flex-1 min-w-0 break-all line-clamp-4 overflow-hidden"
+          data-testid="toast-message"
+        >
+          {message}
+        </span>
         <button
           onClick={handleClose}
           className="ml-2 inline-flex h-target w-target items-center justify-center hover:opacity-75 transition-opacity flex-shrink-0"
           aria-label={t("close_notification")}
         >
-          <i className="fas fa-times" aria-hidden="true" />
+          <Icon name="close" />
         </button>
       </div>
     </div>

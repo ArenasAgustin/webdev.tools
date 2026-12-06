@@ -48,7 +48,6 @@
     "@babel/types": "7.29.0",
     "@eslint-react/eslint-plugin": "^5.8.16",
     "@eslint/js": "10.0.1",
-    "@fortawesome/fontawesome-free": "^7.2.0",
     "@php-wasm/web": "3.1.66",
     "@resvg/resvg-js": "^2.6.2",
     "@testing-library/jest-dom": "6.9.1",

@@ -1,4 +1,5 @@
 import { type ReactNode, memo, useMemo } from "react";
+import { Icon } from "@/components/common/Icon";
 
 interface StatusIndicatorProps {
   /** The text value (input or output) — used to detect the empty state */
@@ -61,7 +62,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     if (typeof error === "string" && error) {
       return (
         <span className={`text-danger flex items-center gap-1 ${className}`}>
-          <i className="fas fa-exclamation-circle"></i> {error}
+          <Icon name="error" /> {error}
         </span>
       );
     }
@@ -80,7 +81,7 @@ export const StatusIndicator = memo(function StatusIndicator({
     if (isValid === true) {
       return (
         <span className={`text-primary flex items-center gap-1 ${className}`}>
-          <i className="fas fa-check-circle"></i> {validLabel}
+          <Icon name="check-circle" /> {validLabel}
           {validExtra}
           {warningNode}
         </span>
@@ -97,7 +98,7 @@ export const StatusIndicator = memo(function StatusIndicator({
           <span
             className={`text-danger flex min-w-0 w-full items-center gap-1 overflow-hidden ${className}`}
           >
-            <i className="fas fa-exclamation-circle"></i>
+            <Icon name="error" />
             <span
               className="block min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap"
               title={errorMessage}
@@ -111,7 +112,7 @@ export const StatusIndicator = memo(function StatusIndicator({
 
       return (
         <span className={`text-danger flex items-center gap-1 ${className}`}>
-          <i className="fas fa-exclamation-circle"></i> {errorMessage}
+          <Icon name="error" /> {errorMessage}
           {warningNode}
         </span>
       );
@@ -122,7 +123,7 @@ export const StatusIndicator = memo(function StatusIndicator({
       <>
         {showValidLabel && validLabel && (
           <span className={`text-primary flex items-center gap-1 ${className}`}>
-            <i className="fas fa-check-circle"></i> {validLabel}
+            <Icon name="check-circle" /> {validLabel}
           </span>
         )}
         {validExtra}

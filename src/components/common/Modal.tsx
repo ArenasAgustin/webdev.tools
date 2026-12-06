@@ -1,11 +1,12 @@
 import { type ReactNode, useEffect, useId, useRef, memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface ModalProps {
   isOpen: boolean;
   title: string;
-  icon: string;
+  icon: IconName;
   children: ReactNode;
   footer?: ReactNode;
   onClose: () => void;
@@ -83,7 +84,7 @@ export const Modal = memo(function Modal({
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-line">
           <h3 id={titleId} className="font-sans text-heading text-text flex items-center gap-2">
-            <i className={`fas fa-${icon} text-text-subtle`} aria-hidden="true"></i>
+            <Icon name={icon} className="text-text-subtle" />
             {title}
           </h3>
           <button
@@ -92,7 +93,7 @@ export const Modal = memo(function Modal({
             className="inline-flex h-target w-target items-center justify-center rounded transition-colors text-text-muted hover:text-text hover:bg-background"
             aria-label={t("modal.close")}
           >
-            <i className="fas fa-times" aria-hidden="true"></i>
+            <Icon name="close" />
           </button>
         </div>
 

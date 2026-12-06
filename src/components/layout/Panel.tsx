@@ -1,10 +1,11 @@
 import { type ReactNode } from "react";
 import { Container } from "@/components/common/Container";
 import { cn } from "@/utils/cn";
+import type { IconName } from "@/components/common/Icon";
 
 interface PanelProps {
   title: string;
-  icon: string;
+  icon: IconName;
   actions?: ReactNode;
   children: ReactNode;
   footer?: ReactNode;

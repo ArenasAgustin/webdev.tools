@@ -7,6 +7,7 @@ import { JsonPathHistoryModal } from "@/components/common/JsonPathHistoryModal";
 import { Button } from "@/components/common/Button";
 import { getJsonPathTips, getJsonPathQuickExamples } from "./jsonPathTips";
 import { useJsonPathHistory } from "@/hooks/useJsonPathHistory";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * JSON Playground - Uses GenericPlayground with JSONPath features
@@ -35,7 +36,7 @@ export function JsonPlayground() {
       return (
         <div>
           <h4 className="text-sm font-semibold text-text mb-3 flex items-center gap-2">
-            <i className="fas fa-filter text-primary"></i> {t("json.filterTitle")}
+            <Icon name="filter" className="text-primary" /> {t("json.filterTitle")}
             <div className="ml-auto flex gap-2">
               <button
                 type="button"
@@ -44,7 +45,7 @@ export function JsonPlayground() {
                 title={t("json.filterHistory")}
                 aria-label={t("json.filterHistory")}
               >
-                <i className="fas fa-history" aria-hidden="true"></i>
+                <Icon name="history" />
               </button>
               <button
                 type="button"
@@ -53,7 +54,7 @@ export function JsonPlayground() {
                 title={t("json.filterTips")}
                 aria-label={t("json.filterTips")}
               >
-                <i className="fas fa-question-circle" aria-hidden="true"></i>
+                <Icon name="help" />
               </button>
             </div>
           </h4>
@@ -76,7 +77,7 @@ export function JsonPlayground() {
               aria-label={t("json.applyFilter")}
               title={t("json.applyFilter")}
             >
-              <i className="fas fa-search" aria-hidden="true"></i>
+              <Icon name="search" />
             </Button>
           </div>
         </div>

@@ -2,10 +2,11 @@ import { LazyCodeEditor } from "@/components/editor/LazyCodeEditor";
 import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "@/components/common/Container";
+import type { IconName } from "@/components/common/Icon";
 
 interface ExpandedEditorModalProps {
   title: string;
-  icon: string;
+  icon: IconName;
   actions?: ReactNode;
   footer?: ReactNode;
   value: string;
@@ -41,13 +42,7 @@ export function ExpandedEditorModal({
   }, [onClose]);
 
   return (
-    <Container
-      title={title}
-      icon={icon}
-      actions={actions}
-      footer={footer}
-      variant="modal"
-    >
+    <Container title={title} icon={icon} actions={actions} footer={footer} variant="modal">
       <LazyCodeEditor
         value={value}
         language={language}

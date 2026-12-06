@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { PlaygroundConfig } from "@/types/playground";
 import { getLocalizedString } from "@/types/playground";
+import { Icon } from "@/components/common/Icon";
 
 interface PlaygroundCardProps {
   playground: PlaygroundConfig;
@@ -16,7 +17,7 @@ export function PlaygroundCard({ playground }: PlaygroundCardProps) {
       <div className="relative">
         <div className="flex items-center gap-4">
           <div className="flex h-12 w-12 items-center justify-center rounded border border-line text-primary">
-            <i className={`${playground.icon} text-xl`}></i>
+            <Icon name={playground.icon} className="text-xl" />
           </div>
           <div>
             <p className="font-mono text-label text-text-subtle">{t("card.playground")}</p>
