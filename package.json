@@ -14,11 +14,11 @@
     "format:write": "prettier . --write",
     "prepare": "husky",
     "preview": "vite preview",
-    "test": "NODE_OPTIONS='--max-old-space-size=4096' vitest",
-    "test:run": "NODE_OPTIONS='--max-old-space-size=4096' vitest run",
-    "test:ui": "NODE_OPTIONS='--max-old-space-size=4096' vitest --ui",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
-    "test:coverage:run": "NODE_OPTIONS='--max-old-space-size=4096' vitest run --coverage",
+    "test:coverage:run": "vitest run --coverage",
     "verify:arch": "node scripts/verify-architecture.js"
   },
   "dependencies": {

@@ -50,3 +50,6 @@ overrides:
   vite@>=6 <6.4.6: 6.4.6
   ws@>=8 <8.21.0: ^8.21.0
   zod@>=4 <4.6.6: ^4.6.6
+# Heap for every pnpm script (vitest needs more than the default). Set here instead of
+# inline NODE_OPTIONS=... in package.json scripts, which fails on Windows shells.
+nodeOptions: --max-old-space-size=4096
