@@ -56,8 +56,10 @@ export function getOgCards(playgrounds: PlaygroundMetaSource[], t: TranslateFn):
   const home: OgCard = {
     slug: "home",
     eyebrow: t("home.tagline"),
-    title: BASE_TITLE,
-    description: t("home.headline"),
+    // The brand row already shows the site name and the chips list the tools,
+    // so the home card leads with the headline and skips the description.
+    title: t("home.headline"),
+    description: "",
     chips: playgrounds.map((playground) => playground.name),
     footer: SITE_HOST,
   };
@@ -126,7 +128,7 @@ export function buildOgImageTree(card: OgCard): OgNode {
     ),
     div(
       {
-        fontSize: isHome ? 72 : 96,
+        fontSize: isHome ? 64 : 96,
         fontFamily: OG_FONTS.serif,
         fontWeight: 400,
         lineHeight: 1.05,
@@ -134,10 +136,14 @@ export function buildOgImageTree(card: OgCard): OgNode {
       },
       card.title,
     ),
-    div(
-      { fontSize: isHome ? 30 : 38, lineHeight: 1.35, color: COLORS.textSecondary, maxWidth: 980 },
-      card.description,
-    ),
+    ...(card.description
+      ? [
+          div(
+            { fontSize: 38, lineHeight: 1.35, color: COLORS.textSecondary, maxWidth: 980 },
+            card.description,
+          ),
+        ]
+      : []),
   ]);
 
   const footer = div({ display: "flex", flexDirection: "column", gap: 24 }, [

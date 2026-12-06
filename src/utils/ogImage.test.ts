@@ -42,8 +42,8 @@ describe("getOgCards", () => {
 
     expect(home).toMatchObject({
       eyebrow: "<home.tagline>",
-      title: "webdev.tools",
-      description: "<home.headline>",
+      title: "<home.headline>",
+      description: "",
       chips: ["JSON Tools", "CSS Tools"],
       footer: "arenas-webtools.vercel.app",
     });
@@ -69,8 +69,16 @@ describe("buildOgImageTree", () => {
   it.each(cards)("renders the brand, title and description of $slug", (card) => {
     const content = texts(buildOgImageTree(card));
 
-    expect(content).toEqual(expect.arrayContaining(["webdev.tools", card.title, card.description]));
+    const expected = ["webdev.tools", card.title, card.description].filter(Boolean);
+    expect(content).toEqual(expect.arrayContaining(expected));
     expect(content).toContain(card.footer);
+  });
+
+  it("does not repeat the site name or render an empty description on the home card", () => {
+    const content = texts(buildOgImageTree(cards[0]));
+
+    expect(content.filter((text) => text === "webdev.tools")).toHaveLength(1);
+    expect(content).not.toContain("");
   });
 
   it("renders the home chips", () => {
