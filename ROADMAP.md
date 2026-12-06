@@ -23,6 +23,7 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 - [x] Migración de linting a `@eslint-react/eslint-plugin` + ESLint 10 — reglas type-aware para React 19 (reemplaza `eslint-plugin-react`); cascada typescript-eslint 8.61 y react-hooks 7.1
 - [x] Previews sociales por ruta — imágenes Open Graph 1200×630 generadas en build (satori + resvg) y HTML prerenderizado por playground con title, description, canonical, OG/Twitter y JSON-LD
 - [x] SEO básico — `robots.txt` y `sitemap.xml` generados en build; rutas desconocidas muestran una página 404 con `noindex` en lugar de redirigir al inicio
+- [x] Scripts de test multiplataforma — el heap de Node se define en `nodeOptions` de `pnpm-workspace.yaml` en lugar de `NODE_OPTIONS=...` inline, que fallaba en Windows
 
 ### Playgrounds
 
@@ -43,25 +44,29 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 - [x] Config modal para PHP y SQL (indentSize, tabWidth, autoCopy)
 - [x] Ocultar botón config cuando el playground no tiene modal (`hasConfigModal` en engine)
 
----
-
-## En progreso
-
-### Rediseño Forest (DESIGN.md) — implementado, pendiente de commit y verificación visual
+### Rediseño Forest (DESIGN.md) — PR #84
 
 - [x] Tokens Forest (Tailwind, Monaco, OG images) con tests de sincronía y guard anti estilos legacy (`noLegacyStyles.test.ts`)
 - [x] Fuentes autoalojadas (Newsreader, Schibsted Grotesk, Red Hat Mono); se elimina Space Grotesk
 - [x] Header con navegación de herramientas, idioma y búsqueda `Ctrl K` (diálogo mínimo de búsqueda de herramientas); reemplaza al sidebar
 - [x] Lista de acciones con atajos visibles y una sola acción `primary` por vista
 - [x] Editores con etiquetas "A — Input" / "B — Output · acción"
-- [ ] Paleta de comandos completa (`Ctrl K`): diferida, hoy solo busca herramientas
 - [x] Íconos: Font Awesome reemplazado por SVG propios en `src/components/common/icons/` (base lucide, ISC, más marcas de lenguaje dibujadas en el mismo estilo), mostrados con el componente `Icon`; sin dependencia de librería de íconos
-- [ ] Deuda: modo claro (el sistema solo define el tema oscuro)
+- [x] Favicon, íconos PWA y apple touch icon con la identidad Forest
 - Nota: los playgrounds sin botón de ejecución explícito (url, base64, colors) no tienen acción `primary`.
 
 ---
 
+## En progreso
+
+Nada por ahora.
+
+---
+
 ## Próximo
+
+- [ ] Paleta de comandos completa (`Ctrl K`): hoy solo busca herramientas (diferida del rediseño Forest)
+- [ ] Modo claro: el sistema de diseño solo define el tema oscuro (deuda del rediseño Forest)
 
 - [x] Base64 encoder/decoder
 - [x] URL encoder/decoder
