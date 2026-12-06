@@ -2,12 +2,11 @@ import { LazyCodeEditor } from "@/components/editor/LazyCodeEditor";
 import { type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "@/components/common/Container";
-import type { IconColorKey } from "@/utils/constants/colors";
+import type { IconName } from "@/components/common/Icon";
 
 interface ExpandedEditorModalProps {
   title: string;
-  icon: string;
-  iconColor?: IconColorKey;
+  icon: IconName;
   actions?: ReactNode;
   footer?: ReactNode;
   value: string;
@@ -20,7 +19,6 @@ interface ExpandedEditorModalProps {
 export function ExpandedEditorModal({
   title,
   icon,
-  iconColor = "blue-400",
   actions,
   footer,
   value,
@@ -44,14 +42,7 @@ export function ExpandedEditorModal({
   }, [onClose]);
 
   return (
-    <Container
-      title={title}
-      icon={icon}
-      iconColor={iconColor}
-      actions={actions}
-      footer={footer}
-      variant="modal"
-    >
+    <Container title={title} icon={icon} actions={actions} footer={footer} variant="modal">
       <LazyCodeEditor
         value={value}
         language={language}

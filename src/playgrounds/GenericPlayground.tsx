@@ -42,6 +42,15 @@ function hasCleanConfigEngine(engine: PlaygroundEngine): engine is PlaygroundEng
   return engine.features.includes("clean") && engine.cleanConfig !== undefined;
 }
 
+type LastAction = "format" | "minify" | "clean" | "execute";
+
+const LAST_ACTION_LABEL_KEYS: Record<LastAction, string> = {
+  format: "common.format",
+  minify: "common.minify",
+  clean: "actions.cleanEmpty",
+  execute: "actions.execute",
+};
+
 /** Stable no-op used only as a compiler-satisfying fallback; never runs at runtime. */
 const noop = (): void => {
   /* intentionally empty */
@@ -124,11 +133,15 @@ export function GenericPlayground({
     setOutputFromExecution(false);
   }
 
+  // Last transform the user ran; names the output editor ("B — Output · Format").
+  const [lastAction, setLastAction] = useState<LastAction | null>(null);
+
   const trackOutput = useCallback(
-    (handler: (() => void) | undefined, fromExecution: boolean) =>
+    (handler: (() => void) | undefined, fromExecution: boolean, action: LastAction) =>
       handler
         ? () => {
             setOutputFromExecution(fromExecution);
+            setLastAction(action);
             handler();
           }
         : undefined,
@@ -136,19 +149,19 @@ export function GenericPlayground({
   );
 
   const trackedExecute = useMemo(
-    () => trackOutput(actions.handleExecute, true),
+    () => trackOutput(actions.handleExecute, true, "execute"),
     [trackOutput, actions.handleExecute],
   );
   const trackedFormat = useMemo(
-    () => trackOutput(actions.handleFormat, false) ?? actions.handleFormat,
+    () => trackOutput(actions.handleFormat, false, "format") ?? actions.handleFormat,
     [trackOutput, actions.handleFormat],
   );
   const trackedMinify = useMemo(
-    () => trackOutput(actions.handleMinify, false),
+    () => trackOutput(actions.handleMinify, false, "minify"),
     [trackOutput, actions.handleMinify],
   );
   const trackedClean = useMemo(
-    () => trackOutput(actions.handleClean, false),
+    () => trackOutput(actions.handleClean, false, "clean"),
     [trackOutput, actions.handleClean],
   );
 
@@ -182,7 +195,6 @@ export function GenericPlayground({
         setMinifyConfig: ctx.setMinifyConfig,
         cleanConfig,
         setCleanConfig: setCleanConfig as (config: unknown) => void,
-        gridClassName: "grid grid-cols-2 sm:grid-cols-4 gap-2",
         isProcessing: actions.isProcessing,
         onOpenShortcuts: overlays.shortcuts.open,
         onOpenDiff: overlays.diff.open,
@@ -199,7 +211,6 @@ export function GenericPlayground({
         setFormatConfig: ctx.setFormatConfig,
         minifyConfig: ctx.minifyConfig,
         setMinifyConfig: ctx.setMinifyConfig,
-        gridClassName: "grid grid-cols-2 sm:grid-cols-4 gap-2",
         isProcessing: actions.isProcessing,
         onOpenShortcuts: overlays.shortcuts.open,
         onOpenDiff: overlays.diff.open,
@@ -232,6 +243,12 @@ export function GenericPlayground({
             inputWarning={ctx.inputWarning}
             language={engine.editorLanguage}
             inputTitle={engine.fileConfig.language}
+            inputLabel={t("editor.labelInput")}
+            outputLabel={
+              lastAction
+                ? t("editor.labelOutput", { action: t(LAST_ACTION_LABEL_KEYS[lastAction]) })
+                : t("editor.labelOutputIdle")
+            }
             inputPlaceholder={t("editor.inputPlaceholder", { language: engine.fileConfig.language })}
             waitingLabel={t("editor.waitingLabel", { language: engine.fileConfig.language })}
             validLabel={t("editor.validLabel", { language: engine.fileConfig.language })}

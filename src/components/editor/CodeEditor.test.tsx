@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createFakeLoader, createFakeMonaco, type FakeMonaco } from "@/test/fakeMonaco";
 import { CodeEditor } from "./CodeEditor";
+import { __resetForestThemeForTests } from "./forestTheme";
 
 let fake: FakeMonaco;
 let fakeLoader: ReturnType<typeof createFakeLoader>;
@@ -32,6 +33,7 @@ function SuspendableEditor({ suspended }: { suspended: boolean }) {
 
 describe("CodeEditor", () => {
   beforeEach(() => {
+    __resetForestThemeForTests();
     fake = createFakeMonaco();
     fakeLoader = createFakeLoader(fake.monaco);
   });
@@ -39,6 +41,28 @@ describe("CodeEditor", () => {
   const loadMonaco = async () => {
     await act(async () => fakeLoader.resolve());
   };
+
+  it("applies the Forest theme and Red Hat Mono, defining the theme before creating the editor", async () => {
+    const calls: string[] = [];
+    const defineTheme = vi.fn(() => calls.push("defineTheme"));
+    const create = fake.monaco.editor.create;
+    fake.monaco.editor.defineTheme = defineTheme;
+    fake.monaco.editor.create = ((...args: Parameters<typeof create>) => {
+      calls.push("create");
+      return create(...args);
+    });
+
+    render(<CodeEditor value="a" language="json" />);
+    await loadMonaco();
+
+    expect(calls).toEqual(["defineTheme", "create"]);
+    expect(defineTheme).toHaveBeenCalledWith("webdev-forest", expect.anything());
+    const options = fake.editors.at(-1)?.options;
+    expect(options?.theme).toBe("webdev-forest");
+    expect(options?.fontFamily).toContain("Red Hat Mono");
+    expect(options?.fontSize).toBe(13);
+    expect(options?.lineHeight).toBe(22);
+  });
 
   it("passes an accessible name with the Tab focus hint to Monaco", async () => {
     render(<CodeEditor value="" language="json" />);

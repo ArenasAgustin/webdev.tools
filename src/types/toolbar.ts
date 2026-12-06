@@ -3,18 +3,21 @@
  * Generic model for toolbar actions across all playgrounds
  */
 
+import type { ShortcutId } from "@/utils/shortcuts";
+import type { IconName } from "@/components/common/Icon";
+
 /**
- * Available button variants for toolbar actions
+ * Available button variants for toolbar actions. Exactly one `primary` per view; `danger` only for destructive actions.
  */
-export type ToolbarButtonVariant = "primary" | "danger" | "success" | "purple" | "cyan" | "orange";
+export type ToolbarButtonVariant = "primary" | "secondary" | "danger";
 
 /** Canonical click handler signature for toolbar actions */
 export type ToolbarActionHandler = () => void;
 
 /**
- * Icon identifier (FontAwesome icon name without 'fa-' prefix)
+ * Icon identifier (see the Icon component)
  */
-export type ToolbarIconName = string;
+export type ToolbarIconName = IconName;
 
 /**
  * Generic toolbar action model
@@ -23,6 +26,8 @@ export type ToolbarIconName = string;
 export interface ToolbarAction {
   /** Unique identifier for the action (optional, defaults to label) */
   id?: string;
+  /** Keyboard shortcut shown next to the action (id into SHORTCUT_KEYS) */
+  shortcut?: ShortcutId;
   /** Display label for the button */
   label: string;
   /** Icon name (FontAwesome, e.g., "play", "indent", "trash") */
@@ -51,8 +56,6 @@ export interface ToolbarConfig {
   onOpenConfig?: ToolbarActionHandler;
   /** Title for the config button */
   configButtonTitle?: string;
-  /** Custom grid classes for layout */
-  gridClassName?: string;
   /** Optional handler to open the keyboard shortcuts modal */
   onOpenShortcuts?: ToolbarActionHandler;
   /** Optional handler to open the diff viewer modal */

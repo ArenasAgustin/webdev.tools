@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useInstallPrompt } from "@/hooks/useInstallPrompt";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * Install prompt for PWA installation.
@@ -17,15 +18,15 @@ export function InstallPromptBanner() {
     <div
       role="complementary"
       aria-label={t("install.title")}
-      className="shrink-0 flex justify-center bg-slate-950 px-2 py-2 sm:px-4"
+      className="shrink-0 flex justify-center bg-background border-t border-line px-2 py-2 sm:px-4"
     >
-      <div className="flex max-w-full items-center gap-3 bg-white/10 border border-white/5 rounded-2xl px-4 py-2 animate-fade-in">
-        <i className="fas fa-download text-blue-400" aria-hidden="true" />
-        <span className="text-sm text-white/90">{t("install.title")}</span>
+      <div className="flex max-w-full items-center gap-3 bg-surface border border-line-strong rounded px-4 py-2 animate-fade-in">
+        <Icon name="download" className="text-text-subtle" />
+        <span className="text-body text-text">{t("install.title")}</span>
         <button
           type="button"
           onClick={install}
-          className="px-3 py-1 text-xs rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/30 transition-colors"
+          className="inline-flex min-h-target items-center px-md text-body rounded border border-line-strong text-text hover:bg-background transition-colors"
         >
           {t("install.action")}
         </button>
@@ -33,9 +34,9 @@ export function InstallPromptBanner() {
           type="button"
           onClick={dismiss}
           aria-label={t("install.dismiss")}
-          className="p-1 text-gray-500 hover:text-gray-300 transition-colors"
+          className="inline-flex h-target w-target items-center justify-center text-text-muted hover:text-text transition-colors"
         >
-          <i className="fas fa-times text-xs" aria-hidden="true" />
+          <Icon name="close" className="text-xs" />
         </button>
       </div>
     </div>

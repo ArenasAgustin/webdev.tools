@@ -7,6 +7,7 @@ import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { useToast } from "@/hooks/useToast";
 import { STORAGE_KEYS } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 // Every format row with no value, shown while the text input holds no valid color.
 const EMPTY_FORMATS = Object.fromEntries(
@@ -93,7 +94,7 @@ export function ColorsPlayground() {
           type="text"
           value={input}
           onChange={(e) => handleInputChange(e.target.value)}
-          className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono text-center focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          className="w-full bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono text-center"
           placeholder={t("colors.placeholder")}
           aria-label={t("colors.inputLabel")}
           spellCheck={false}
@@ -101,13 +102,13 @@ export function ColorsPlayground() {
           aria-describedby={isInvalid ? "colors-input-error" : undefined}
         />
         {isInvalid && (
-          <p id="colors-input-error" role="alert" className="text-red-400 text-sm">
+          <p id="colors-input-error" role="alert" className="text-danger text-sm">
             {t("colors.invalidColor")}
           </p>
         )}
         {/* Preview swatch */}
         <div
-          className="w-full h-16 rounded-xl border border-white/20 shadow-lg"
+          className="w-full h-16 rounded border border-line-strong"
           style={{ backgroundColor: color }}
         />
       </div>
@@ -118,21 +119,21 @@ export function ColorsPlayground() {
           (Object.entries(displayFormats) as [string, string][]).map(([format, value]) => (
             <div
               key={format}
-              className="flex items-center justify-between bg-white/5 rounded-lg px-4 py-3"
+              className="flex items-center justify-between bg-surface rounded px-4 py-3"
             >
-              <span className="text-xs font-mono text-gray-400 uppercase w-14">{format}</span>
-              <code className="text-sm text-white font-mono flex-1 text-right select-all">
+              <span className="text-xs font-mono text-text-subtle w-14">{format}</span>
+              <code className="text-sm text-text font-mono flex-1 text-right select-all">
                 {value || "—"}
               </code>
               <button
                 type="button"
                 onClick={() => copyToClipboard(value)}
                 disabled={!value}
-                className="ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-gray-400 hover:text-white transition-colors disabled:opacity-40 disabled:pointer-events-none"
+                className="ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-text-subtle hover:text-text transition-colors disabled:opacity-40 disabled:pointer-events-none"
                 title={t("colors.copy", { format })}
                 aria-label={t("colors.copy", { format })}
               >
-                <i className="fas fa-copy"></i>
+                <Icon name="copy" />
               </button>
             </div>
           ))}

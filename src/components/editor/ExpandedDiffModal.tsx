@@ -36,7 +36,6 @@ export function ExpandedDiffModal({
     <Container
       title={t("editor.diffTitle")}
       icon="code-compare"
-      iconColor="purple-400"
       actions={actions}
       variant="modal"
     >

@@ -33,12 +33,12 @@ export const Stats = memo(function Stats({
   const isSmaller = hasComparison && bytes < comparisonBytes;
 
   const percentageColor =
-    percentage > 0 ? "text-green-400" : percentage < 0 ? "text-red-400" : "text-gray-400";
+    percentage > 0 ? "text-success" : percentage < 0 ? "text-danger" : "text-text-subtle";
 
   const percentageLabel = isSmaller ? t("stats.smaller") : t("stats.larger");
 
   return (
-    <span className="text-gray-400" data-testid={dataTestId}>
+    <span className="text-text-subtle" data-testid={dataTestId}>
       {leadingSeparator ? "· " : ""}
       {t("stats.summary", {
         lines: t("stats.lines", { count: lines }),

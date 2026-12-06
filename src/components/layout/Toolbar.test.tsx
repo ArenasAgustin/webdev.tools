@@ -9,40 +9,48 @@ const tools: ToolbarConfig = {
   ],
 };
 
-function getToggle() {
-  return screen.getByRole("button", { name: /herramientas/i });
-}
-
-describe("Toolbar tools toggle", () => {
-  it("exposes aria-expanded that flips on click", () => {
+describe("Toolbar", () => {
+  it("renders the actions as a labelled list with no collapse toggle", () => {
     render(<Toolbar variant="generic" tools={tools} />);
-    const toggle = getToggle();
 
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("list", { name: "Acciones" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Format" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { expanded: false })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { expanded: true })).not.toBeInTheDocument();
   });
 
-  it("points aria-controls at the tools panel", () => {
-    render(<Toolbar variant="generic" tools={tools} />);
-    const toggle = getToggle();
-    const panelId = toggle.getAttribute("aria-controls");
-
-    expect(panelId).toBeTruthy();
-    const panel = document.getElementById(panelId!);
-    expect(panel).not.toBeNull();
-    expect(panel).toContainElement(screen.getByRole("button", { name: "Format", hidden: true }));
+  it("runs the action handler on click", () => {
+    const onClick = vi.fn();
+    render(
+      <Toolbar
+        variant="generic"
+        tools={{ actions: [{ label: "Run", icon: "play", variant: "primary", onClick }] }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Run" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it("makes the collapsed panel inert and the expanded panel interactive", () => {
-    render(<Toolbar variant="generic" tools={tools} />);
-    const toggle = getToggle();
-    const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+  it("adds shortcuts and diff rows when their handlers are provided", () => {
+    const onOpenShortcuts = vi.fn();
+    const onOpenDiff = vi.fn();
+    render(<Toolbar variant="generic" tools={{ ...tools, onOpenShortcuts, onOpenDiff }} />);
 
-    expect(panel).toHaveAttribute("inert");
-    fireEvent.click(toggle);
-    expect(panel).not.toHaveAttribute("inert");
+    fireEvent.click(screen.getByRole("button", { name: "Ver atajos de teclado" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver diferencias input/output" }));
+    expect(onOpenShortcuts).toHaveBeenCalledTimes(1);
+    expect(onOpenDiff).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the config handler from the configuration row", () => {
+    const onOpenConfig = vi.fn();
+    render(<Toolbar variant="generic" tools={{ ...tools, onOpenConfig }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Configurar herramientas" }));
+    expect(onOpenConfig).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders extra content after the actions", () => {
+    render(<Toolbar variant="generic" tools={tools} extraContent={<p>extra</p>} />);
+    expect(screen.getByText("extra")).toBeInTheDocument();
   });
 });

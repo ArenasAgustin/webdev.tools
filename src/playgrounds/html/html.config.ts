@@ -69,7 +69,7 @@ const HTML_EXAMPLE = {
 export const htmlPlaygroundConfig: PlaygroundConfig = {
   id: "html",
   name: "HTML tools",
-  icon: "fab fa-html5",
+  icon: "lang-html",
   description: {
     es: "Formatear y minificar HTML",
     en: "Format and minify HTML",

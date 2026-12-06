@@ -13,20 +13,20 @@ import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import { DIST, ROOT, loadSiteData } from "./lib/site-data.mjs";
 
-const FONT_WEIGHTS = [400, 500, 700];
+const FONT_FILES = [
+  { name: "Newsreader", pkg: "newsreader", file: "newsreader-latin-400-normal.woff", weight: 400 },
+  { name: "Schibsted Grotesk", pkg: "schibsted-grotesk", file: "schibsted-grotesk-latin-400-normal.woff", weight: 400 },
+  { name: "Schibsted Grotesk", pkg: "schibsted-grotesk", file: "schibsted-grotesk-latin-700-normal.woff", weight: 700 },
+  { name: "Red Hat Mono", pkg: "red-hat-mono", file: "red-hat-mono-latin-400-normal.woff", weight: 400 },
+];
 
 async function loadFonts() {
   return Promise.all(
-    FONT_WEIGHTS.map(async (weight) => ({
-      name: "Space Grotesk",
+    FONT_FILES.map(async ({ name, pkg, file, weight }) => ({
+      name,
       weight,
       style: "normal",
-      data: await readFile(
-        path.join(
-          ROOT,
-          `node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-${weight}-normal.woff`,
-        ),
-      ),
+      data: await readFile(path.join(ROOT, "node_modules/@fontsource", pkg, "files", file)),
     })),
   );
 }

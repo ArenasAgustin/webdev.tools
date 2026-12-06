@@ -7,6 +7,7 @@ import { JsonPathHistoryModal } from "@/components/common/JsonPathHistoryModal";
 import { Button } from "@/components/common/Button";
 import { getJsonPathTips, getJsonPathQuickExamples } from "./jsonPathTips";
 import { useJsonPathHistory } from "@/hooks/useJsonPathHistory";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * JSON Playground - Uses GenericPlayground with JSONPath features
@@ -34,26 +35,26 @@ export function JsonPlayground() {
     ({ actions }: { actions: { handleApplyJsonPath?: () => void } }) => {
       return (
         <div>
-          <h4 className="text-sm font-semibold text-white mb-3 flex items-center gap-2">
-            <i className="fas fa-filter text-cyan-400"></i> {t("json.filterTitle")}
+          <h4 className="text-sm font-semibold text-text mb-3 flex items-center gap-2">
+            <Icon name="filter" className="text-primary" /> {t("json.filterTitle")}
             <div className="ml-auto flex gap-2">
               <button
                 type="button"
                 onClick={handleShowHistory}
-                className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center justify-center w-6 h-6 text-text-muted hover:text-primary transition-colors"
                 title={t("json.filterHistory")}
                 aria-label={t("json.filterHistory")}
               >
-                <i className="fas fa-history" aria-hidden="true"></i>
+                <Icon name="history" />
               </button>
               <button
                 type="button"
                 onClick={handleShowTips}
-                className="inline-flex items-center justify-center w-6 h-6 text-gray-300 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center justify-center w-6 h-6 text-text-muted hover:text-primary transition-colors"
                 title={t("json.filterTips")}
                 aria-label={t("json.filterTips")}
               >
-                <i className="fas fa-question-circle" aria-hidden="true"></i>
+                <Icon name="help" />
               </button>
             </div>
           </h4>
@@ -66,17 +67,17 @@ export function JsonPlayground() {
                 if (e.key === "Enter") actions.handleApplyJsonPath?.();
               }}
               aria-label={t("json.filterExpression")}
-              className="flex-1 px-3 py-2 bg-gray-900/50 text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-cyan-400 text-xs border border-white/10"
+              className="flex-1 px-3 py-2 bg-surface-sunken text-text rounded text-xs border border-line"
               placeholder={t("json.filterPlaceholder")}
             />
             <Button
-              variant="cyan"
+              variant="secondary"
               size="md"
               onClick={actions.handleApplyJsonPath}
               aria-label={t("json.applyFilter")}
               title={t("json.applyFilter")}
             >
-              <i className="fas fa-search" aria-hidden="true"></i>
+              <Icon name="search" />
             </Button>
           </div>
         </div>
@@ -92,7 +93,6 @@ export function JsonPlayground() {
         isOpen={jsonPathModal === "tips"}
         title={t("json.tipsTitle")}
         icon="lightbulb"
-        iconColor="yellow-400"
         tips={getJsonPathTips()}
         quickExamples={getJsonPathQuickExamples()}
         onClose={handleCloseJsonPathModal}

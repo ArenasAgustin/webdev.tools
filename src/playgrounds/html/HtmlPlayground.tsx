@@ -9,6 +9,7 @@ import { OutputActions } from "@/components/editor/OutputActions";
 import { Button } from "@/components/common/Button";
 import { EditorFooter } from "@/components/common/EditorFooter";
 import { HtmlPreview } from "./HtmlPreview";
+import { Icon } from "@/components/common/Icon";
 
 /**
  * HTML Playground - Uses GenericPlayground with custom output panel
@@ -23,7 +24,7 @@ export function HtmlPlayground() {
     ({ closeExpandedEditor }: { closeExpandedEditor: () => void }) => {
       return (
         <Button
-          variant="cyan"
+          variant="secondary"
           onClick={() => {
             closeExpandedEditor();
             setShowPreview(true);
@@ -31,7 +32,7 @@ export function HtmlPlayground() {
           aria-label={t("html.viewPreview")}
           title={t("html.viewPreview")}
         >
-          <i className="fas fa-eye"></i>
+          <Icon name="eye" />
         </Button>
       );
     },
@@ -45,15 +46,14 @@ export function HtmlPlayground() {
           <Panel
             title={t("html.previewLabel")}
             icon="eye"
-            iconColor="cyan-400"
             actions={
               <Button
-                variant="primary"
+                variant="secondary"
                 onClick={() => setShowPreview(false)}
                 aria-label={t("html.viewResult")}
                 title={t("html.viewResult")}
               >
-                <i className="fas fa-terminal"></i>
+                <Icon name="terminal" />
               </Button>
             }
           >
@@ -66,7 +66,6 @@ export function HtmlPlayground() {
         <Panel
           title={t("html.resultLabel")}
           icon="terminal"
-          iconColor="green-400"
           actions={
             <>
               {props.output && (
@@ -78,12 +77,12 @@ export function HtmlPlayground() {
                 />
               )}
               <Button
-                variant="cyan"
+                variant="secondary"
                 onClick={() => setShowPreview(true)}
                 aria-label={t("html.viewPreview")}
                 title={t("html.viewPreview")}
               >
-                <i className="fas fa-eye"></i>
+                <Icon name="eye" />
               </Button>
             </>
           }

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { PlaygroundConfig } from "@/types/playground";
 import { getLocalizedString } from "@/types/playground";
+import { Icon } from "@/components/common/Icon";
 
 interface PlaygroundCardProps {
   playground: PlaygroundConfig;
@@ -12,24 +13,20 @@ export function PlaygroundCard({ playground }: PlaygroundCardProps) {
   const description = getLocalizedString(playground.description);
 
   return (
-    <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:-translate-y-1 hover:border-white/20">
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition group-hover:opacity-100">
-        <div className="absolute -left-10 top-4 h-28 w-28 rounded-full bg-cyan-500/20 blur-2xl"></div>
-        <div className="absolute -right-6 bottom-0 h-20 w-20 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
-      </div>
+    <div className="group relative h-full overflow-hidden rounded border border-line bg-surface p-6 transition-colors hover:border-primary">
       <div className="relative">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-cyan-200">
-            <i className={`${playground.icon} text-xl`}></i>
+          <div className="flex h-12 w-12 items-center justify-center rounded border border-line text-primary">
+            <Icon name={playground.icon} className="text-xl" />
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan-200/70">{t("card.playground")}</p>
-            <h3 className="text-xl font-semibold text-white">{name}</h3>
+            <p className="font-mono text-label text-text-subtle">{t("card.playground")}</p>
+            <h3 className="text-heading text-text">{name}</h3>
           </div>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-white/70">{description}</p>
+        <p className="mt-4 text-body text-text-muted">{description}</p>
         <div className="mt-6 flex items-center justify-between">
-          <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs uppercase tracking-widest text-white/70">
+          <span className="rounded-full border border-line-strong px-3 py-1 font-mono text-label text-text-muted">
             {playground.language}
           </span>
         </div>

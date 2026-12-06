@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/common/Button";
+import { Icon } from "@/components/common/Icon";
 
 interface InputActionsProps {
   onClearInput: () => void;
@@ -32,15 +33,15 @@ export function InputActions({
         aria-label={t("actions.clearInput")}
         title={t("common.clear")}
       >
-        <i className="fas fa-trash"></i>
+        <Icon name="trash" />
       </Button>
       <Button
-        variant="success"
+        variant="secondary"
         onClick={onLoadExample}
         aria-label={t("actions.loadExample")}
         title={t("common.example")}
       >
-        <i className="fas fa-file-import"></i>
+        <Icon name="file-import" />
       </Button>
       {onImportFile && (
         <>
@@ -56,40 +57,40 @@ export function InputActions({
             }}
           />
           <Button
-            variant="primary"
+            variant="secondary"
             onClick={() => fileInputRef.current?.click()}
             aria-label={t("actions.importFile")}
             title={t("common.open")}
           >
-            <i className="fas fa-folder-open"></i>
+            <Icon name="folder-open" />
           </Button>
         </>
       )}
       <Button
-        variant="cyan"
+        variant="secondary"
         onClick={onDownloadInput}
         aria-label={t("actions.downloadInput")}
         title={t("common.download")}
       >
-        <i className="fas fa-download"></i>
+        <Icon name="download" />
       </Button>
       {onUseInputAsOutput && (
         <Button
-          variant="orange"
+          variant="secondary"
           onClick={onUseInputAsOutput}
           aria-label={t("actions.useInputAsOutput")}
           title={t("actions.useInputAsOutput")}
         >
-          <i className="fas fa-arrow-right" aria-hidden="true"></i>
+          <Icon name="arrow-right" />
         </Button>
       )}
       <Button
-        variant="purple"
+        variant="secondary"
         onClick={onExpand}
         aria-label={t("actions.expandEditor")}
         title={t("actions.expandEditor")}
       >
-        <i className="fas fa-expand" aria-hidden="true"></i>
+        <Icon name="expand" />
       </Button>
     </>
   );

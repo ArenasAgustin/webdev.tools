@@ -1,5 +1,6 @@
 import { Component, createRef, type ReactNode } from "react";
 import { withTranslation, type WithTranslation } from "react-i18next";
+import { Icon } from "@/components/common/Icon";
 
 interface ErrorBoundaryOwnProps {
   children: ReactNode;
@@ -45,24 +46,22 @@ class ErrorBoundaryBase extends Component<ErrorBoundaryProps, ErrorBoundaryState
 
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded-xl border border-red-500/20 bg-red-500/5 p-8 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
-            <i className="fas fa-triangle-exclamation text-2xl text-red-400" aria-hidden="true"></i>
+        <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded border border-danger bg-surface p-8 text-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface">
+            <Icon name="warning" className="text-2xl text-danger" />
           </div>
           <div className="space-y-2">
             <h2
               ref={this.headingRef}
               tabIndex={-1}
-              className="text-lg font-semibold text-white focus:outline-none"
+              className="text-lg font-semibold text-text"
               title={this.state.error?.message}
             >
               {name ? t("error.title", { name }) : t("error.titleDefault")}
             </h2>
-            <p className="max-w-sm text-sm text-white/60">
-              {t("error.message")}
-            </p>
+            <p className="max-w-sm text-sm text-text-muted">{t("error.message")}</p>
             {this.state.error && (
-              <p className="mt-2 max-w-sm truncate font-mono text-xs text-red-400/80">
+              <p className="mt-2 max-w-sm truncate font-mono text-xs text-danger">
                 {this.state.error.message}
               </p>
             )}
@@ -71,16 +70,16 @@ class ErrorBoundaryBase extends Component<ErrorBoundaryProps, ErrorBoundaryState
             <button
               type="button"
               onClick={this.handleReset}
-              className="rounded-lg border border-white/10 bg-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/20"
+              className="rounded border border-line bg-surface px-4 py-2 text-sm text-text transition hover:bg-line"
             >
-              <i className="fas fa-rotate-right mr-2" aria-hidden="true"></i>
+              <Icon name="retry" className="mr-2" />
               {t("error.retry")}
             </button>
             <a
               href="/"
-              className="rounded-lg border border-white/10 bg-white/10 px-4 py-2 text-sm text-white transition hover:bg-white/20"
+              className="rounded border border-line bg-surface px-4 py-2 text-sm text-text transition hover:bg-line"
             >
-              <i className="fas fa-house mr-2" aria-hidden="true"></i>
+              <Icon name="home" className="mr-2" />
               {t("error.backToHome")}
             </a>
           </div>

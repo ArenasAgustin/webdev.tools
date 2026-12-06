@@ -8,6 +8,7 @@ import { UpdatePromptBanner } from "@/components/common/UpdatePromptBanner";
 import { Home } from "@/pages/Home";
 import { NotFound } from "@/pages/NotFound";
 import { PlaygroundPage } from "@/pages/PlaygroundPage";
+import { AppHeader } from "@/components/layout/AppHeader";
 
 function App() {
   return (
@@ -16,19 +17,20 @@ function App() {
         <OfflineBanner />
         {/* Viewport-height shell: routes scroll inside the flexible area, so the
             in-flow install banner below never overlaps page controls. */}
-        <div className="flex h-dvh flex-col">
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            <BrowserRouter>
+        <BrowserRouter>
+          <div className="flex h-dvh flex-col">
+            <AppHeader />
+            <div className="min-h-0 flex-1 overflow-y-auto">
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/playground/:playgroundId" element={<PlaygroundPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
-            </BrowserRouter>
+            </div>
+            <UpdatePromptBanner />
+            <InstallPromptBanner />
           </div>
-          <UpdatePromptBanner />
-          <InstallPromptBanner />
-        </div>
+        </BrowserRouter>
         <ToastContainer />
       </ToastProvider>
     </ErrorBoundary>

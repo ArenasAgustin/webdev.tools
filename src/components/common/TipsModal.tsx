@@ -2,13 +2,12 @@ import { Modal } from "./Modal";
 import { Card } from "./Card";
 import { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { IconColorKey } from "@/utils/constants/colors";
+import type { IconName } from "@/components/common/Icon";
 
 export interface TipItem {
   id: string;
   category: string;
-  categoryIcon?: string;
-  categoryColor?: IconColorKey; // color class like "blue-400", "purple-400", etc.
+  categoryIcon?: IconName;
   items: {
     code: string;
     description: string;
@@ -24,47 +23,17 @@ export interface QuickExample {
 interface TipsModalProps {
   isOpen: boolean;
   title: string;
-  icon: string;
-  iconColor?: IconColorKey;
+  icon: IconName;
   tips: TipItem[];
   quickExamples?: QuickExample[];
   onClose: () => void;
   onTryExample: (code: string) => void;
 }
 
-const TIP_COLOR_MAP: Record<string, { container: string; text: string; code: string }> = {
-  "blue-400": {
-    container: "bg-blue-500/10 border-blue-500/20",
-    text: "text-blue-400",
-    code: "text-blue-300",
-  },
-  "purple-400": {
-    container: "bg-purple-500/10 border-purple-500/20",
-    text: "text-purple-400",
-    code: "text-purple-300",
-  },
-  "green-400": {
-    container: "bg-green-500/10 border-green-500/20",
-    text: "text-green-400",
-    code: "text-green-300",
-  },
-  "orange-400": {
-    container: "bg-orange-500/10 border-orange-500/20",
-    text: "text-orange-400",
-    code: "text-orange-300",
-  },
-  "pink-400": {
-    container: "bg-pink-500/10 border-pink-500/20",
-    text: "text-pink-400",
-    code: "text-pink-300",
-  },
-};
-
 export const TipsModal = memo(function TipsModal({
   isOpen,
   title,
   icon,
-  iconColor = "yellow-400",
   tips,
   quickExamples = [],
   onClose,
@@ -74,21 +43,21 @@ export const TipsModal = memo(function TipsModal({
   const renderedTips = useMemo(
     () =>
       tips.map((tip) => {
-        const color = TIP_COLOR_MAP[tip.categoryColor ?? "blue-400"] ?? TIP_COLOR_MAP["blue-400"];
-
         return (
           <Card
             key={tip.id}
             title={tip.category}
             icon={tip.categoryIcon}
-            className={color.container}
-            headerClassName={color.text}
+            className="bg-surface-sunken"
+            headerClassName="text-text"
           >
-            <ul className="space-y-1 text-gray-300">
+            <ul className="space-y-1 text-text-muted">
               {tip.items.map((item) => (
                 <li key={item.code}>
-                  <code className={`bg-gray-800 px-1 rounded ${color.code}`}>{item.code}</code> -{" "}
-                  {item.description}
+                  <code className="bg-background px-1 rounded font-mono text-code-literal">
+                    {item.code}
+                  </code>{" "}
+                  - {item.description}
                 </li>
               ))}
             </ul>
@@ -104,18 +73,18 @@ export const TipsModal = memo(function TipsModal({
         <Card
           title={t("tips.quickExamples")}
           icon="magic"
-          className="bg-pink-500/10 border-pink-500/20"
-          headerClassName="text-pink-400"
+          className="bg-surface-sunken"
+          headerClassName="text-text"
         >
           <div className="grid grid-cols-2 gap-2">
             {quickExamples.map((example) => (
               <button
                 key={example.code}
                 onClick={() => onTryExample(example.code)}
-                className="p-2 bg-white/5 hover:bg-white/10 rounded text-gray-300 text-left text-xs transition-colors"
+                className="min-h-target p-2 border border-line-strong hover:bg-surface rounded text-text-muted text-left text-label transition-colors"
               >
-                <code className="text-pink-400">{example.label}</code>
-                <div className="text-gray-500 mt-1 text-xs">{example.description}</div>
+                <code className="font-mono text-code-literal">{example.label}</code>
+                <div className="text-text-subtle mt-1 text-label">{example.description}</div>
               </button>
             ))}
           </div>
@@ -125,8 +94,8 @@ export const TipsModal = memo(function TipsModal({
   );
 
   return (
-    <Modal isOpen={isOpen} title={title} icon={icon} iconColor={iconColor} onClose={onClose}>
-      <div className="space-y-4 text-xs max-h-[60vh] overflow-y-auto pr-2 scrollbar-thin">
+    <Modal isOpen={isOpen} title={title} icon={icon} onClose={onClose}>
+      <div className="space-y-4 text-label max-h-[60vh] overflow-y-auto pr-2 scrollbar-thin">
         {renderedTips}
         {renderedQuickExamples}
       </div>

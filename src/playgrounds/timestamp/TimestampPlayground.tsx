@@ -16,6 +16,7 @@ import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { SearchableSelect } from "@/components/common/SearchableSelect";
 import { usePersistedState } from "@/hooks/usePersistedState";
 import { STORAGE_KEYS } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 const ALL_TIMEZONES: string[] = withUtc(
   typeof Intl.supportedValuesOf === "function"
@@ -40,7 +41,6 @@ const UNIT_KEYS: Record<UnixUnit, string> = {
   seconds: "timestamp.unitSeconds",
   milliseconds: "timestamp.unitMilliseconds",
 };
-
 
 /** How often the relative time is refreshed while a result is shown, in ms. */
 const RELATIVE_TICK_MS = 1000;
@@ -86,8 +86,7 @@ export function TimestampPlayground() {
   }, [convertedInput]);
 
   const result = useMemo<TimestampResult | null>(
-    () =>
-      convertedInput === null ? null : convertTimestamp(convertedInput, timezone, lang, now),
+    () => (convertedInput === null ? null : convertTimestamp(convertedInput, timezone, lang, now)),
     [convertedInput, timezone, lang, now],
   );
 
@@ -157,13 +156,13 @@ export function TimestampPlayground() {
           onKeyDown={(e) => e.key === "Enter" && handleConvert()}
           placeholder={t("timestamp.placeholder")}
           aria-label={t("timestamp.inputLabel")}
-          className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-3 text-white font-mono focus:outline-none focus:ring-1 focus:ring-cyan-400"
+          className="w-full bg-surface border border-line-strong rounded px-3 py-3 text-text font-mono"
           spellCheck={false}
         />
 
         {/* Timezone selector */}
         <div className="flex items-center gap-2">
-          <span id={timezoneLabelId} className="text-gray-300 text-sm">
+          <span id={timezoneLabelId} className="text-text-muted text-sm">
             {t("timestamp.timezoneLabel")}:
           </span>
           <SearchableSelect
@@ -181,25 +180,25 @@ export function TimestampPlayground() {
           <button
             type="button"
             onClick={handleConvert}
-            className="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white rounded-lg font-medium transition-colors"
+            className="px-4 py-2 bg-primary text-on-primary hover:opacity-90 min-h-target rounded font-medium transition-colors"
           >
-            <i className="fas fa-exchange-alt mr-2"></i>
+            <Icon name="swap" className="mr-2" />
             {t("timestamp.convert")}
           </button>
           <button
             type="button"
             onClick={handleNow}
-            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium transition-colors"
+            className="px-4 py-2 border border-line-strong hover:bg-surface text-text rounded font-medium transition-colors"
           >
-            <i className="fas fa-clock mr-2"></i>
+            <Icon name="clock" className="mr-2" />
             {t("timestamp.now")}
           </button>
           <button
             type="button"
             onClick={handleClear}
-            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-gray-300 rounded-lg font-medium transition-colors"
+            className="px-4 py-2 border border-line-strong hover:bg-surface text-text-muted rounded font-medium transition-colors"
           >
-            <i className="fas fa-trash-alt mr-2"></i>
+            <Icon name="trash" className="mr-2" />
             {t("common.clear")}
           </button>
         </div>
@@ -207,10 +206,7 @@ export function TimestampPlayground() {
 
       {/* Error Message */}
       {error && (
-        <div
-          role="alert"
-          className="p-3 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300"
-        >
+        <div role="alert" className="p-3 bg-surface border border-danger rounded text-danger">
           {error}
         </div>
       )}
@@ -219,13 +215,13 @@ export function TimestampPlayground() {
       {result && (
         <div className="flex flex-col gap-2">
           {result.isFuture && (
-            <div className="p-2 bg-cyan-500/20 border border-cyan-500/50 rounded-lg text-cyan-300 text-sm">
+            <div className="p-2 bg-surface border border-primary rounded text-primary text-sm">
               ⏱️ {t("timestamp.futureDate")}
             </div>
           )}
 
           {result.unit && (
-            <p className="text-gray-400 text-sm">
+            <p className="text-text-subtle text-sm">
               {t("timestamp.detectedUnit", { unit: t(UNIT_KEYS[result.unit]) })}
             </p>
           )}
@@ -233,20 +229,20 @@ export function TimestampPlayground() {
           {formatLabels.map(({ key, label }) => (
             <div
               key={key}
-              className="flex items-center justify-between bg-white/5 rounded-lg px-4 py-3"
+              className="flex items-center justify-between bg-surface rounded px-4 py-3"
             >
-              <span className="text-xs font-mono text-gray-400 uppercase w-24">{label}</span>
-              <code className="text-sm text-white font-mono flex-1 text-right select-all">
+              <span className="text-xs font-mono text-text-subtle w-24">{label}</span>
+              <code className="text-sm text-text font-mono flex-1 text-right select-all">
                 {result[key]}
               </code>
               <button
                 type="button"
                 onClick={() => copyToClipboard(String(result[key]))}
-                className="ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-gray-400 hover:text-white transition-colors"
+                className="ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-text-subtle hover:text-text transition-colors"
                 title={t("common.copy")}
                 aria-label={`${t("common.copy")} ${label}`}
               >
-                <i className="fas fa-copy"></i>
+                <Icon name="copy" />
               </button>
             </div>
           ))}

@@ -42,19 +42,19 @@ describe("Card", () => {
     );
 
     const card = container.firstChild;
-    expect(card).toHaveClass("border");
-    expect(card).toHaveClass("rounded-lg");
+    expect(card).toHaveClass("border", "border-line", "bg-surface");
+    expect(card).toHaveClass("rounded");
     expect(card).toHaveClass("p-3");
   });
 
   it("should apply custom className", () => {
     const { container } = renderWithI18n(
-      <Card className="bg-gray-800">
+      <Card className="x-custom">
         <p>Content</p>
       </Card>,
     );
 
     const card = container.firstChild;
-    expect(card).toHaveClass("bg-gray-800");
+    expect(card).toHaveClass("x-custom");
   });
 });

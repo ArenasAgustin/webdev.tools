@@ -122,6 +122,13 @@ describe("GenericEditors — features", () => {
     expect(screen.getAllByText("Resultado").length).toBeGreaterThan(0);
   });
 
+  it("uses the A/B labels as panel titles when provided", () => {
+    render(<GenericEditors {...baseProps} inputLabel="A — Entrada" outputLabel="B — Salida · Formatear" />);
+
+    expect(screen.getByText("A — Entrada")).toBeInTheDocument();
+    expect(screen.getByText("B — Salida · Formatear")).toBeInTheDocument();
+  });
+
   it("leaves the main landmark to the page (no nested main)", () => {
     render(<GenericEditors {...baseProps} />);
     expect(screen.queryByRole("main")).not.toBeInTheDocument();

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createFakeLoader, createFakeMonaco, type FakeMonaco } from "@/test/fakeMonaco";
 import { DiffCodeEditor } from "./DiffCodeEditor";
+import { __resetForestThemeForTests } from "./forestTheme";
 
 let fake: FakeMonaco;
 let fakeLoader: ReturnType<typeof createFakeLoader>;
@@ -12,6 +13,7 @@ vi.mock("@monaco-editor/react", () => ({
 
 describe("DiffCodeEditor", () => {
   beforeEach(() => {
+    __resetForestThemeForTests();
     fake = createFakeMonaco();
     fakeLoader = createFakeLoader(fake.monaco);
   });
@@ -19,6 +21,28 @@ describe("DiffCodeEditor", () => {
   const loadMonaco = async () => {
     await act(async () => fakeLoader.resolve());
   };
+
+  it("applies the Forest theme and Red Hat Mono, defining the theme before creating the editor", async () => {
+    const calls: string[] = [];
+    const defineTheme = vi.fn(() => calls.push("defineTheme"));
+    const create = fake.monaco.editor.createDiffEditor;
+    fake.monaco.editor.defineTheme = defineTheme;
+    fake.monaco.editor.createDiffEditor = ((...args: Parameters<typeof create>) => {
+      calls.push("createDiffEditor");
+      return create(...args);
+    });
+
+    render(<DiffCodeEditor original="a" modified="b" language="json" />);
+    await loadMonaco();
+
+    expect(calls).toEqual(["defineTheme", "createDiffEditor"]);
+    expect(defineTheme).toHaveBeenCalledWith("webdev-forest", expect.anything());
+    const options = fake.diffEditors.at(-1)?.options;
+    expect(options?.theme).toBe("webdev-forest");
+    expect(options?.fontFamily).toContain("Red Hat Mono");
+    expect(options?.fontSize).toBe(13);
+    expect(options?.lineHeight).toBe(22);
+  });
 
   it("passes accessible names for both diff sides to Monaco", async () => {
     render(<DiffCodeEditor original="a" modified="b" language="json" />);

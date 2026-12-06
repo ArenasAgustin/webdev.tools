@@ -6,7 +6,7 @@ export const colorsConfig: PlaygroundConfig = {
     es: "Color Picker",
     en: "Color Picker",
   },
-  icon: "fas fa-palette",
+  icon: "palette",
   description: {
     es: "Convierte colores entre diferentes formatos: HEX, RGB, HSL, HSV, CMYK",
     en: "Convert colors between different formats: HEX, RGB, HSL, HSV, CMYK",

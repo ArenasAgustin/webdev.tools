@@ -57,7 +57,7 @@ describe("useToolbarConfig", () => {
 
       expect(result.current.toolbarTools.actions).toHaveLength(3);
       expect(result.current.toolbarTools.actions[0].label).toBe("Ejecutar");
-      expect(result.current.toolbarTools.actions[0].variant).toBe("orange");
+      expect(result.current.toolbarTools.actions[0].variant).toBe("primary");
       expect(result.current.toolbarTools.actions[1].label).toBe("Formatear");
       expect(result.current.toolbarTools.actions[2].label).toBe("Minificar");
     });
@@ -78,24 +78,55 @@ describe("useToolbarConfig", () => {
       expect(result.current.toolbarTools.actions[2].label).toBe("Limpiar vacíos");
     });
 
-    it("should use default grid class name", () => {
+    it("should not expose a grid class name (the action list replaced the grid)", () => {
       const { result } = renderHook(() => useToolbarConfig(baseParams()));
 
-      expect(result.current.toolbarTools.gridClassName).toBe(
-        "grid grid-cols-2 lg:grid-cols-5 gap-2",
-      );
+      expect(result.current.toolbarTools).not.toHaveProperty("gridClassName");
     });
 
-    it("should use custom grid class name when provided", () => {
+    it("should make Format the single primary action when there is no Execute", () => {
+      const { result } = renderHook(() => useToolbarConfig(baseParams()));
+      const actions = result.current.toolbarTools.actions;
+
+      expect(actions.map((a) => a.variant)).toEqual(["primary", "secondary"]);
+    });
+
+    it("should make Execute the single primary action and Format secondary when Execute exists", () => {
       const params = {
         ...baseParams(),
-        gridClassName: "grid grid-cols-2 sm:grid-cols-3 gap-2",
+        handleExecute: vi.fn(),
+        handleClean: vi.fn(),
+        cleanConfig: { removeEmpty: true },
+        setCleanConfig: vi.fn(),
+      };
+      const { result } = renderHook(() => useToolbarConfig(params));
+      const actions = result.current.toolbarTools.actions;
+
+      expect(actions.map((a) => a.variant)).toEqual([
+        "primary",
+        "secondary",
+        "secondary",
+        "secondary",
+      ]);
+      expect(actions.filter((a) => a.variant === "primary")).toHaveLength(1);
+    });
+
+    it("should tag every action with an id and its shortcut", () => {
+      const params = {
+        ...baseParams(),
+        handleExecute: vi.fn(),
+        handleClean: vi.fn(),
+        cleanConfig: { removeEmpty: true },
+        setCleanConfig: vi.fn(),
       };
       const { result } = renderHook(() => useToolbarConfig(params));
 
-      expect(result.current.toolbarTools.gridClassName).toBe(
-        "grid grid-cols-2 sm:grid-cols-3 gap-2",
-      );
+      expect(result.current.toolbarTools.actions.map((a) => [a.id, a.shortcut])).toEqual([
+        ["execute", "execute"],
+        ["format", "format"],
+        ["minify", "minify"],
+        ["clean", "clean"],
+      ]);
     });
 
     it("should include configButtonTitle", () => {

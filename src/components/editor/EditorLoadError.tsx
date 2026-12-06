@@ -10,13 +10,13 @@ export function EditorLoadError() {
   return (
     <div
       role="alert"
-      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/40 p-4 text-center text-xs text-white"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-surface-sunken p-4 text-center text-xs text-text"
     >
       <span>{t("editor.loadError")}</span>
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="rounded-md bg-white/10 px-3 py-1 text-white transition-colors hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+        className="rounded bg-surface px-3 py-1 text-text transition-colors hover:bg-line"
       >
         {t("editor.retry")}
       </button>

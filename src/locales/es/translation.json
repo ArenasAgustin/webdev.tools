@@ -20,13 +20,22 @@
     "export": "Exportar"
   },
   "sidebar": {
-    "title": "WebDev Tools",
-    "home": "Inicio",
-    "playgrounds": "Playgrounds",
-    "navigation": "Panel de navegación",
-    "closeSidebar": "Cerrar panel",
-    "availablePlaygrounds": "Playgrounds disponibles",
     "githubRepository": "Repositorio en GitHub"
+  },
+  "header": {
+    "navLabel": "Herramientas",
+    "homeLink": "webdev.tools — inicio",
+    "tagline": "funciona sin conexión",
+    "privacy": "nada sale de tu equipo"
+  },
+  "search": {
+    "button": "Buscar",
+    "openLabel": "Buscar herramientas (Ctrl K)",
+    "dialogTitle": "Buscar herramientas",
+    "inputLabel": "Nombre de la herramienta",
+    "placeholder": "Escribe para filtrar…",
+    "resultsLabel": "Herramientas encontradas",
+    "noResults": "Ninguna herramienta coincide con “{{query}}”"
   },
   "actions": {
     "clearInput": "Limpiar entrada",
@@ -41,8 +50,6 @@
     "viewDifferences": "Ver diferencias input/output",
     "viewShortcuts": "Ver atajos de teclado",
     "configure": "Configurar herramientas",
-    "showTools": "Mostrar herramientas",
-    "hideTools": "Ocultar herramientas",
     "execute": "Ejecutar",
     "cleanEmpty": "Limpiar vacíos"
   },
@@ -50,7 +57,8 @@
     "title": "Herramientas",
     "shortcuts": "Atajos de teclado (?)",
     "differences": "Ver diferencias",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "actionsLabel": "Acciones"
   },
   "modal": {
     "close": "Cerrar modal",
@@ -72,6 +80,7 @@
     "viewDifferences": "Ver diferencias",
     "editor": "Editor",
     "toggleTabFocus": "Alternar Tab: indentar / mover el foco fuera del editor",
+    "search": "Buscar herramientas",
     "backspaceKey": "Retroceso"
   },
   "tips": {
@@ -168,7 +177,10 @@
     "retry": "Reintentar",
     "diffTitle": "Diferencias",
     "expandedPlaceholder": "Contenido de {{title}}...",
-    "panelsLabel": "Paneles del editor"
+    "panelsLabel": "Paneles del editor",
+    "labelInput": "A — Entrada",
+    "labelOutput": "B — Salida · {{action}}",
+    "labelOutputIdle": "B — Salida"
   },
   "password": {
     "aria": {
@@ -221,7 +233,10 @@
     "meta": {
       "description": "Suite de herramientas online para desarrolladores: formatear, minificar y filtrar JSON, ejecutar JavaScript, y más. Sin instalación, 100% en el navegador.",
       "keywords": "JSON formatter, JSON minifier, JSONPath, JavaScript playground, herramientas desarrollo web, formatear JSON online"
-    }
+    },
+    "privacy": "nada sale de tu equipo",
+    "offline": "funciona sin conexión",
+    "toolsHeading": "Herramientas"
   },
   "error": {
     "title": "Error en {{name}}",
@@ -337,8 +352,6 @@
   },
   "page": {
     "playground": "Playground",
-    "closeSidebarOverlay": "Cerrar overlay del panel",
-    "openSidebar": "Abrir panel",
     "meta": {
       "description": "{{description}}. Herramienta online para desarrolladores, sin instalación. Parte de webdev.tools.",
       "descriptionFallback": "Herramientas de desarrollo web online",

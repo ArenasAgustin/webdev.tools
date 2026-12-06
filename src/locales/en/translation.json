@@ -20,13 +20,22 @@
     "export": "Export"
   },
   "sidebar": {
-    "title": "WebDev Tools",
-    "home": "Home",
-    "playgrounds": "Playgrounds",
-    "navigation": "Navigation panel",
-    "closeSidebar": "Close panel",
-    "availablePlaygrounds": "Available playgrounds",
     "githubRepository": "GitHub repository"
+  },
+  "header": {
+    "navLabel": "Tools",
+    "homeLink": "webdev.tools — home",
+    "tagline": "runs offline",
+    "privacy": "nothing leaves your machine"
+  },
+  "search": {
+    "button": "Search",
+    "openLabel": "Search tools (Ctrl K)",
+    "dialogTitle": "Search tools",
+    "inputLabel": "Tool name",
+    "placeholder": "Type to filter…",
+    "resultsLabel": "Tools found",
+    "noResults": "No tools match “{{query}}”"
   },
   "actions": {
     "clearInput": "Clear input",
@@ -41,8 +50,6 @@
     "viewDifferences": "View input/output differences",
     "viewShortcuts": "View keyboard shortcuts",
     "configure": "Configure tools",
-    "showTools": "Show tools",
-    "hideTools": "Hide tools",
     "execute": "Execute",
     "cleanEmpty": "Clean empty"
   },
@@ -50,7 +57,8 @@
     "title": "Tools",
     "shortcuts": "Keyboard shortcuts (?)",
     "differences": "View differences",
-    "settings": "Settings"
+    "settings": "Settings",
+    "actionsLabel": "Actions"
   },
   "modal": {
     "close": "Close modal",
@@ -72,6 +80,7 @@
     "viewDifferences": "View differences",
     "editor": "Editor",
     "toggleTabFocus": "Toggle Tab: indent / move focus out of the editor",
+    "search": "Search tools",
     "backspaceKey": "Backspace"
   },
   "tips": {
@@ -168,7 +177,10 @@
     "retry": "Retry",
     "diffTitle": "Differences",
     "expandedPlaceholder": "{{title}} content...",
-    "panelsLabel": "Editor panels"
+    "panelsLabel": "Editor panels",
+    "labelInput": "A — Input",
+    "labelOutput": "B — Output · {{action}}",
+    "labelOutputIdle": "B — Output"
   },
   "password": {
     "aria": {
@@ -221,7 +233,10 @@
     "meta": {
       "description": "Online tools for web developers: format, minify and filter JSON, run JavaScript, and more. No installation, 100% in the browser.",
       "keywords": "JSON formatter, JSON minifier, JSONPath, JavaScript playground, web developer tools, format JSON online"
-    }
+    },
+    "privacy": "nothing leaves your machine",
+    "offline": "runs offline",
+    "toolsHeading": "Tools"
   },
   "error": {
     "title": "Error in {{name}}",
@@ -337,8 +352,6 @@
   },
   "page": {
     "playground": "Playground",
-    "closeSidebarOverlay": "Close sidebar overlay",
-    "openSidebar": "Open sidebar",
     "meta": {
       "description": "{{description}}. Online tool for developers, no installation required. Part of webdev.tools.",
       "descriptionFallback": "Online web development tools",

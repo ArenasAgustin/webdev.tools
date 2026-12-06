@@ -128,6 +128,8 @@ export function createFakeMonaco() {
         model.language = language;
       },
       setTheme: () => {},
+      defineTheme: () => {},
+      remeasureFonts: () => {},
       onDidChangeMarkers: () => ({ dispose: () => {} }),
       getModelMarkers: () => [],
       create: (_container: HTMLElement, options: Record<string, unknown> = {}) => {

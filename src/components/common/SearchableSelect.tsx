@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, useId } from "react";
 import { cn } from "@/utils/cn";
+import { Icon } from "@/components/common/Icon";
 
 interface SearchableSelectProps {
   value: string;
@@ -138,20 +139,20 @@ export function SearchableSelect({
         aria-expanded={open}
         aria-controls={open ? listboxId : undefined}
         aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
-        className="bg-gray-900 border border-white/20 rounded-lg px-3 py-2 text-white text-sm flex items-center gap-2 min-w-[220px] focus:outline-none focus:ring-1 focus:ring-cyan-400 cursor-pointer"
+        className="bg-surface-sunken border border-line-strong rounded px-3 min-h-target text-text text-body flex items-center gap-2 min-w-[220px] cursor-pointer"
       >
         <span id={valueId} className="flex-1 text-left truncate">
           {value}
         </span>
-        <i
-          className={cn("fas fa-chevron-down text-xs transition-transform duration-200", open && "rotate-180")}
-          aria-hidden="true"
+        <Icon
+          name="chevron-down"
+          className={cn("text-label transition-transform duration-150", open && "rotate-180")}
         />
       </button>
 
       {open && (
-        <div className="absolute top-full mt-1 left-0 z-50 w-72 bg-gray-900 border border-white/20 rounded-lg shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-white/10">
+        <div className="absolute top-full mt-1 left-0 z-50 w-72 bg-surface border border-line-strong rounded overflow-hidden">
+          <div className="p-2 border-b border-line">
             <input
               ref={inputRef}
               type="text"
@@ -165,12 +166,12 @@ export function SearchableSelect({
               onChange={(e) => handleSearchChange(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={placeholder}
-              className="w-full bg-white/10 rounded px-2 py-1.5 text-white text-sm placeholder-white/40 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+              className="w-full bg-surface-sunken border border-line-strong rounded px-2 min-h-target text-text text-body placeholder:text-text-subtle"
             />
           </div>
           <ul ref={listRef} id={listboxId} className="max-h-60 overflow-y-auto py-1" role="listbox">
             {filtered.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-white/40">{noResultsLabel}</li>
+              <li className="px-3 py-2 text-body text-text-subtle">{noResultsLabel}</li>
             ) : (
               filtered.map((option, index) => (
                 <li
@@ -183,9 +184,9 @@ export function SearchableSelect({
                     if (index !== active) setActiveIndex(index);
                   }}
                   className={cn(
-                    "w-full text-left px-3 py-2 text-sm cursor-pointer transition-colors",
-                    option === value ? "text-cyan-300" : "text-white/80",
-                    index === active ? "bg-white/10" : option === value && "bg-cyan-500/20",
+                    "w-full text-left px-3 min-h-target flex items-center text-body cursor-pointer transition-colors",
+                    option === value ? "text-text font-bold" : "text-text-muted",
+                    index === active ? "bg-background" : option === value && "bg-surface-sunken",
                   )}
                 >
                   {option}

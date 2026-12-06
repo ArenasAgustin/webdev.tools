@@ -79,7 +79,7 @@ function emptyFunction() {}`,
 export const jsPlaygroundConfig: PlaygroundConfig = {
   id: "js",
   name: "JavaScript tools",
-  icon: "fab fa-js",
+  icon: "lang-js",
   description: {
     es: "Ejecutar y probar código JavaScript",
     en: "Run and test JavaScript code",

@@ -1,26 +1,36 @@
 import { useTranslation } from "react-i18next";
 import { Modal } from "./Modal";
+import { localizedShortcutKeys, type ShortcutId } from "@/utils/shortcuts";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface ShortcutRowProps {
-  keys: string[];
+  keys: readonly string[];
   description: string;
 }
 
 function ShortcutRow({ keys, description }: ShortcutRowProps) {
   return (
-    <div className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-      <span className="text-gray-300 text-sm">{description}</span>
+    <div className="flex min-h-target items-center justify-between py-2 border-b border-line last:border-0">
+      <span className="text-text-muted text-body">{description}</span>
       <div className="flex items-center gap-1">
         {keys.map((key, i) => (
           <span key={key} className="flex items-center gap-1">
-            {i > 0 && <span className="text-gray-500 text-xs">+</span>}
-            <kbd className="px-2 py-0.5 bg-white/10 border border-white/20 rounded text-xs text-white font-mono">
+            {i > 0 && <span className="text-text-subtle text-label">+</span>}
+            <kbd className="px-2 py-0.5 border border-line-strong rounded text-label text-text font-mono">
               {key}
             </kbd>
           </span>
         ))}
       </div>
     </div>
+  );
+}
+
+function SectionTitle({ icon, children }: { icon: IconName; children: string }) {
+  return (
+    <h4 className="font-mono text-label text-text-subtle mb-3 flex items-center gap-2">
+      <Icon name={icon} /> {children}
+    </h4>
   );
 }
 
@@ -38,70 +48,49 @@ export function ShortcutsModal({
   hasExecute = false,
 }: ShortcutsModalProps) {
   const { t } = useTranslation();
+  const row = (id: ShortcutId, label: string) => (
+    <ShortcutRow keys={localizedShortcutKeys(id, t)} description={label} />
+  );
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       title={t("shortcuts.title")}
       icon="keyboard"
-      iconColor="yellow-400"
       maxWidth="max-w-lg"
     >
       <div className="space-y-5">
-        {/* Transformar */}
         <section>
-          <h4 className="text-xs font-semibold text-yellow-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-            <i className="fas fa-tools" aria-hidden="true"></i> {t("shortcuts.transform")}
-          </h4>
+          <SectionTitle icon="tools">{t("shortcuts.transform")}</SectionTitle>
           <div>
-            <ShortcutRow keys={["Ctrl/⌘", "Shift", "F"]} description={t("shortcuts.format")} />
-            <ShortcutRow keys={["Alt/⌥", "Shift", "M"]} description={t("shortcuts.minify")} />
-            {hasClean && (
-              <ShortcutRow
-                keys={["Ctrl/⌘", "Shift", "L"]}
-                description={t("shortcuts.cleanEmpty")}
-              />
-            )}
+            {row("format", t("shortcuts.format"))}
+            {row("minify", t("shortcuts.minify"))}
+            {hasClean && row("clean", t("shortcuts.cleanEmpty"))}
           </div>
         </section>
 
-        {/* Resultado */}
         <section>
-          <h4 className="text-xs font-semibold text-green-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-            <i className="fas fa-terminal" aria-hidden="true"></i> {t("shortcuts.result")}
-          </h4>
+          <SectionTitle icon="terminal">{t("shortcuts.result")}</SectionTitle>
           <div>
-            {hasExecute && (
-              <ShortcutRow keys={["Ctrl/⌘", "Shift", "Enter"]} description={t("shortcuts.execute")} />
-            )}
-            <ShortcutRow keys={["Ctrl/⌘", "Shift", "C"]} description={t("shortcuts.copyResult")} />
-            <ShortcutRow
-              keys={["Ctrl/⌘", "Shift", t("shortcuts.backspaceKey")]}
-              description={t("shortcuts.clearInput")}
-            />
+            {hasExecute && row("execute", t("shortcuts.execute"))}
+            {row("copyOutput", t("shortcuts.copyResult"))}
+            {row("clearInput", t("shortcuts.clearInput"))}
           </div>
         </section>
 
-        {/* Interfaz */}
         <section>
-          <h4 className="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-            <i className="fas fa-sliders-h" aria-hidden="true"></i> {t("shortcuts.interface")}
-          </h4>
+          <SectionTitle icon="sliders">{t("shortcuts.interface")}</SectionTitle>
           <div>
-            <ShortcutRow keys={["Ctrl/⌘", ","]} description={t("shortcuts.openConfig")} />
-            <ShortcutRow keys={["Ctrl/⌘", "'"]} description={t("shortcuts.viewShortcuts")} />
-            <ShortcutRow
-              keys={["Ctrl/⌘", "Shift", "D"]}
-              description={t("shortcuts.viewDifferences")}
-            />
+            {row("search", t("shortcuts.search"))}
+            {row("openConfig", t("shortcuts.openConfig"))}
+            {row("openShortcuts", t("shortcuts.viewShortcuts"))}
+            {row("openDiff", t("shortcuts.viewDifferences"))}
           </div>
         </section>
 
         {/* Editor — Monaco's native tab-focus toggle, documented for keyboard users (WCAG 2.1.2) */}
         <section>
-          <h4 className="text-xs font-semibold text-purple-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-            <i className="fas fa-code" aria-hidden="true"></i> {t("shortcuts.editor")}
-          </h4>
+          <SectionTitle icon="code">{t("shortcuts.editor")}</SectionTitle>
           <div>
             <ShortcutRow keys={["Ctrl", "M"]} description={t("shortcuts.toggleTabFocus")} />
           </div>

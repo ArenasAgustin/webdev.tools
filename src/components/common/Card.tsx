@@ -1,9 +1,10 @@
 import { type ReactNode, memo } from "react";
 import { cn } from "@/utils/cn";
+import { Icon, type IconName } from "@/components/common/Icon";
 
 interface CardProps {
   title?: string;
-  icon?: string;
+  icon?: IconName;
   children: ReactNode;
   className?: string;
   headerClassName?: string;
@@ -22,10 +23,10 @@ export const Card = memo(function Card({
   titleClassName = "",
 }: CardProps) {
   return (
-    <div className={cn("border rounded-lg p-3", className)}>
+    <div className={cn("border border-line bg-surface rounded p-3", className)}>
       {title && (
-        <h4 className={cn("font-semibold mb-2 flex items-center gap-2", headerClassName)}>
-          {icon && <i className={`fas fa-${icon}`}></i>}
+        <h4 className={cn("font-bold mb-2 flex items-center gap-2 text-text", headerClassName)}>
+          {icon && <Icon name={icon} />}
           <span className={titleClassName}>{title}</span>
         </h4>
       )}

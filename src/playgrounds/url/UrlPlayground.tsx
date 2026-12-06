@@ -20,6 +20,7 @@ import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
 import { useToast } from "@/hooks/useToast";
 import { STORAGE_KEYS, removeItem } from "@/services/storage";
+import { Icon } from "@/components/common/Icon";
 
 type UrlResult = { ok: true; value: string } | { ok: false; code: UrlErrorCode };
 
@@ -29,9 +30,9 @@ const ERROR_KEYS: Record<UrlErrorCode, string> = {
 };
 
 const TEXTAREA_CLASS =
-  "w-full h-32 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white font-mono resize-none focus:outline-none focus:ring-1 focus:ring-cyan-400";
+  "w-full h-32 bg-surface border border-line-strong rounded px-3 py-2 text-text font-mono resize-none";
 const ACTION_BUTTON_CLASS =
-  "px-3 py-1 bg-white/10 hover:bg-white/20 text-gray-300 rounded-lg text-sm transition-colors disabled:opacity-50";
+  "px-3 py-1 border border-line-strong hover:bg-surface text-text-muted rounded text-sm transition-colors disabled:opacity-50";
 
 export function UrlPlayground() {
   const { t } = useTranslation();
@@ -153,19 +154,19 @@ export function UrlPlayground() {
         onChange={setVariant}
       />
 
-      <label className="flex items-center gap-2 text-gray-300">
+      <label className="flex items-center gap-2 text-text-muted">
         <input
           type="checkbox"
           checked={options.strict}
           disabled={variant === "uri"}
           onChange={(e) => handleStrictChange(e.target.checked)}
-          className="w-4 h-4 rounded bg-white/10 border-white/20 disabled:opacity-50"
+          className="w-4 h-4 rounded bg-surface border-line-strong disabled:opacity-50"
         />
         {t("url.strict")}
       </label>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="url-input" className="text-gray-300 font-medium">
+        <label htmlFor="url-input" className="text-text-muted font-medium">
           {t("url.inputLabel")}
         </label>
         <textarea
@@ -185,14 +186,14 @@ export function UrlPlayground() {
       </div>
 
       {!result.ok && (
-        <p id="url-error" role="alert" className="text-red-400 text-sm">
+        <p id="url-error" role="alert" className="text-danger text-sm">
           {t(ERROR_KEYS[result.code])}
         </p>
       )}
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-gray-300 font-medium">{t("url.outputLabel")}</span>
+          <span className="text-text-muted font-medium">{t("url.outputLabel")}</span>
           <div className="flex gap-2">
             <button
               type="button"
@@ -200,7 +201,7 @@ export function UrlPlayground() {
               disabled={!canUseOutput}
               className={ACTION_BUTTON_CLASS}
             >
-              <i className="fas fa-copy mr-1"></i>
+              <Icon name="copy" className="mr-1" />
               {t("url.copy")}
             </button>
             <button
@@ -209,11 +210,11 @@ export function UrlPlayground() {
               disabled={!canUseOutput}
               className={ACTION_BUTTON_CLASS}
             >
-              <i className="fas fa-exchange-alt mr-1"></i>
+              <Icon name="swap" className="mr-1" />
               {t("url.swap")}
             </button>
             <button type="button" onClick={handleClear} className={ACTION_BUTTON_CLASS}>
-              <i className="fas fa-eraser mr-1"></i>
+              <Icon name="clean" className="mr-1" />
               {t("url.clear")}
             </button>
           </div>

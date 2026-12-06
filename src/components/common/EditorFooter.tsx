@@ -2,6 +2,7 @@ import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { StatusIndicator } from "./StatusIndicator";
 import { Stats } from "./Stats";
+import { Icon } from "@/components/common/Icon";
 
 interface InputEditorFooterProps {
   variant: "input";
@@ -56,9 +57,9 @@ export const EditorFooter = memo(function EditorFooter(props: EditorFooterProps)
 
   if (props.isProcessing) {
     return (
-      <div className="text-xs h-4 flex items-center gap-1">
-        <span className="text-yellow-400 flex items-center gap-1">
-          <i className="fas fa-spinner fa-spin" aria-hidden="true"></i> {t("common.processing")}
+      <div className="font-mono text-label h-4 flex items-center gap-1">
+        <span className="text-text-muted flex items-center gap-1">
+          <Icon name="spinner" spin /> {t("common.processing")}
         </span>
       </div>
     );
@@ -72,15 +73,15 @@ export const EditorFooter = memo(function EditorFooter(props: EditorFooterProps)
       showValidLabel={false}
       withWrapper
       className="min-w-0 max-w-full overflow-hidden text-ellipsis whitespace-nowrap"
-       validExtra={
-         <Stats
-           data-testid="output-stats"
-           lines={props.stats.lines}
-           characters={props.stats.characters}
-           bytes={props.stats.bytes}
-           comparisonBytes={props.comparisonBytes}
-         />
-       }
+      validExtra={
+        <Stats
+          data-testid="output-stats"
+          lines={props.stats.lines}
+          characters={props.stats.characters}
+          bytes={props.stats.bytes}
+          comparisonBytes={props.comparisonBytes}
+        />
+      }
     />
   );
 });

@@ -68,7 +68,7 @@ ORDER BY
 export const sqlPlaygroundConfig: PlaygroundConfig = {
   id: "sql",
   name: "SQL tools",
-  icon: "fas fa-database",
+  icon: "database",
   description: {
     es: "Formatear, minificar y ejecutar consultas SQL en el navegador",
     en: "Format, minify and run SQL queries in the browser",
