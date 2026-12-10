@@ -55,6 +55,10 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 - [x] Favicon, íconos PWA y apple touch icon con la identidad Forest
 - Nota: los playgrounds sin botón de ejecución explícito (url, base64, colors) no tienen acción `primary`.
 
+### Paleta de comandos
+
+- [x] Paleta de comandos completa (`Ctrl K`): acciones del playground, herramientas y aplicación (configuración, atajos, tips de JSON e idioma), con atajos visibles, comandos deshabilitados y ejecución después de cerrar
+
 ---
 
 ## En progreso
@@ -65,7 +69,6 @@ Nada por ahora.
 
 ## Próximo
 
-- [ ] Paleta de comandos completa (`Ctrl K`): hoy solo busca herramientas (diferida del rediseño Forest)
 - [ ] Modo claro: el sistema de diseño solo define el tema oscuro (deuda del rediseño Forest)
 
 - [x] Base64 encoder/decoder
