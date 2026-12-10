@@ -25,7 +25,7 @@ describe("accessible names follow the UI language", () => {
     );
     expect(screen.getByRole("link", { name: "Repositorio en GitHub" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Herramientas" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" })).toBeInTheDocument();
   });
 
   it("color picker sliders", () => {

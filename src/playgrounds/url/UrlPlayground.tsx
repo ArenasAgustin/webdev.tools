@@ -18,6 +18,8 @@ import {
 import { ToggleButtonGroup } from "@/components/common/ToggleButtonGroup";
 import { usePersistedState } from "@/hooks/usePersistedState";
 import { useClipboardCopy } from "@/hooks/useClipboardCopy";
+import { useRegisterCommands } from "@/hooks/useRegisterCommands";
+import type { Command } from "@/types/command";
 import { useToast } from "@/hooks/useToast";
 import { STORAGE_KEYS, removeItem } from "@/services/storage";
 import { Icon } from "@/components/common/Icon";
@@ -113,6 +115,38 @@ export function UrlPlayground() {
       setMode(flipped);
     }
   }, [mode, input, variant, options, setInput, setMode]);
+
+  // Same actions as the output buttons, published to the Ctrl K palette with the
+  // same disabled state.
+  const commands = useMemo<readonly Command[]>(
+    () => [
+      {
+        id: "action:copy-output",
+        group: "actions",
+        label: t("actions.copyResult"),
+        icon: "copy",
+        disabled: !canUseOutput,
+        run: () => void handleCopy(),
+      },
+      {
+        id: "action:swap",
+        group: "actions",
+        label: t("url.swap"),
+        icon: "swap",
+        disabled: !canUseOutput,
+        run: handleSwap,
+      },
+      {
+        id: "action:clear-input",
+        group: "actions",
+        label: t("actions.clearInput"),
+        icon: "clean",
+        run: handleClear,
+      },
+    ],
+    [t, canUseOutput, handleCopy, handleSwap, handleClear],
+  );
+  useRegisterCommands("url", commands);
 
   const handleStrictChange = useCallback(
     (strict: boolean) => setOptions({ ...options, strict }),

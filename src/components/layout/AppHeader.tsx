@@ -54,6 +54,7 @@ export function AppHeader() {
     id: `app:lang-${code}`,
     group: "app",
     label: t(`palette.language.${code}`),
+    icon: "languages",
     keywords: LANGUAGE_KEYWORDS,
     disabled: code === currentLanguage,
     run: () => void i18n.changeLanguage(code),
