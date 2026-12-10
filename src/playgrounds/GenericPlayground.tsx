@@ -198,6 +198,7 @@ export function GenericPlayground({
         isProcessing: actions.isProcessing,
         onOpenShortcuts: overlays.shortcuts.open,
         onOpenDiff: overlays.diff.open,
+        hasOutput: ctx.output !== "",
       }
     : {
         handleFormat: trackedFormat,
@@ -214,6 +215,7 @@ export function GenericPlayground({
         isProcessing: actions.isProcessing,
         onOpenShortcuts: overlays.shortcuts.open,
         onOpenDiff: overlays.diff.open,
+        hasOutput: ctx.output !== "",
       };
 
   const { toolbarTools, toolbarConfig } = usePlaygroundToolbar(toolbarParams);

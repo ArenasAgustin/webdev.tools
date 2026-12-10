@@ -8,6 +8,8 @@ import { Button } from "@/components/common/Button";
 import { getJsonPathTips, getJsonPathQuickExamples } from "./jsonPathTips";
 import { useJsonPathHistory } from "@/hooks/useJsonPathHistory";
 import { Icon } from "@/components/common/Icon";
+import { useRegisterCommands } from "@/hooks/useRegisterCommands";
+import type { Command } from "@/types/command";
 
 /**
  * JSON Playground - Uses GenericPlayground with JSONPath features
@@ -21,6 +23,21 @@ export function JsonPlayground() {
   const handleShowTips = useCallback(() => setJsonPathModal("tips"), []);
   const handleShowHistory = useCallback(() => setJsonPathModal("history"), []);
   const handleCloseJsonPathModal = useCallback(() => setJsonPathModal(null), []);
+
+  // Published to the Ctrl K palette; only this playground offers the filter tips.
+  const tipsCommands = useMemo<readonly Command[]>(
+    () => [
+      {
+        id: "app:tips",
+        group: "app",
+        label: t("json.filterTips"),
+        icon: "lightbulb",
+        run: handleShowTips,
+      },
+    ],
+    [t, handleShowTips],
+  );
+  useRegisterCommands("json:tips", tipsCommands);
 
   const extraActionsParams = useMemo(
     () => ({

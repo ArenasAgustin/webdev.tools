@@ -255,6 +255,17 @@ Fondo `surface-sunken`, borde `line`, radio `sm`. Encima, una etiqueta en `label
 
 Links en `text-muted`. El link activo pasa a `text`, peso 700, con subrayado de 2px en `primary` y `aria-current="page"`.
 
+### Paleta de comandos
+
+Se abre con `Ctrl K` (o `⌘ K`) desde cualquier lugar, incluso con el foco en Monaco, y es un modal con un combobox sobre una lista agrupada.
+
+- **Grupos:** **Acciones** (las del playground actual: ejecutar, formatear, minificar, limpiar, copiar resultado, limpiar entrada, comparar), **Herramientas** (navegación a cada playground) y **Aplicación** (configuración, atajos, tips de JSON e idioma). Un grupo vacío no se muestra, y con un solo grupo no hay encabezados.
+- **Orden:** en un playground, Acciones → Herramientas → Aplicación; en el inicio y en la 404 no hay Acciones, así que queda Herramientas → Aplicación. Al escribir se mantiene el mismo orden y solo quedan las coincidencias (sin distinguir mayúsculas ni acentos, por etiqueta, id y palabras clave).
+- **Idioma:** dos entradas fijas, "Español" y "English", sin traducir y en todas las rutas. La del idioma activo aparece deshabilitada.
+- **Atajos:** los comandos que ya tienen atajo muestran la combinación en `label` a la derecha, igual que la lista de acciones. Es solo una pista visual (`aria-hidden`): el nombre accesible de la opción sigue siendo la etiqueta. La paleta no agrega atajos nuevos.
+- **Deshabilitados:** se ven en `text-subtle` con `aria-disabled`; las flechas los saltan y Enter o clic no hacen nada. Las transformaciones se deshabilitan mientras hay una operación en curso.
+- **Ejecución:** primero se cierra la paleta y después corre el comando, así el foco vuelve a quien la abrió y un comando que abre otro modal (configuración, atajos, tips) nunca deja dos overlays abiertos. Escape o clic afuera cierran sin ejecutar nada.
+
 ### Modales y toasts
 
 Fondo `surface`, borde `line-strong`, overlay `overlay` al 70%. Los toasts van con texto en el color del estado (`success`, `danger`) sobre `surface`, sin fondos de color.
