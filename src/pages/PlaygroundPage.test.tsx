@@ -59,7 +59,7 @@ describe("PlaygroundPage with a known id", () => {
     renderHash();
     await screen.findByRole("main");
     expect(screen.getByRole("navigation", { name: "Herramientas" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" })).toBeInTheDocument();
     expect(document.querySelector('nav [aria-current="page"]')).toHaveAttribute(
       "href",
       "/playground/hash",

@@ -54,7 +54,7 @@ describe("AppHeader", () => {
     expect(nav.className).toContain("hidden");
     expect(nav.className).toContain("sm:block");
     expect(
-      screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" }).className,
+      screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" }).className,
     ).not.toContain("hidden");
   });
 
@@ -66,7 +66,7 @@ describe("AppHeader", () => {
 
   it("opens the search dialog from the button, with the Ctrl K hint", () => {
     renderAt("/");
-    const button = screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" });
+    const button = screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" });
     expect(button).toHaveTextContent("Buscar");
     expect(button).toHaveTextContent("Ctrl K");
     fireEvent.click(button);
@@ -83,7 +83,7 @@ describe("AppHeader", () => {
 
   it("navigates to the chosen tool and closes the dialog", () => {
     renderAt("/");
-    fireEvent.click(screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" }));
+    fireEvent.click(screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" }));
     const dialog = screen.getByRole("dialog");
     fireEvent.change(within(dialog).getByRole("combobox"), { target: { value: "has" } });
     fireEvent.keyDown(within(dialog).getByRole("combobox"), { key: "Enter" });
@@ -133,7 +133,7 @@ describe("AppHeader", () => {
       );
     }
 
-    const searchButton = () => screen.getByRole("button", { name: "Buscar herramientas (Ctrl K)" });
+    const searchButton = () => screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" });
 
     it("lists Actions first, then Tools, then App", () => {
       renderWithSource(vi.fn());
@@ -209,6 +209,15 @@ describe("AppHeader", () => {
       expect(screen.getByRole("option", { name: "English" })).not.toHaveAttribute("aria-disabled");
     });
 
+    it("shows the languages icon on both entries", () => {
+      renderAt("/");
+      openPalette();
+      for (const name of ["Español", "English"]) {
+        const option = screen.getByRole("option", { name });
+        expect(option.querySelector('svg[data-icon="languages"]')).not.toBeNull();
+      }
+    });
+
     it("finds both entries by the idioma keyword", () => {
       renderAt("/");
       openPalette();
@@ -225,7 +234,7 @@ describe("AppHeader", () => {
       fireEvent.click(screen.getByRole("option", { name: "English" }));
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       expect(i18n.resolvedLanguage).toBe("en");
-      expect(screen.getByRole("button", { name: "Search tools (Ctrl K)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Search tools and commands (Ctrl K)" })).toBeInTheDocument();
     });
 
     it("renders no shortcut hint on tool and language rows", () => {

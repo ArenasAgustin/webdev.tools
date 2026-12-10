@@ -17,6 +17,8 @@ import { SearchableSelect } from "@/components/common/SearchableSelect";
 import { usePersistedState } from "@/hooks/usePersistedState";
 import { STORAGE_KEYS } from "@/services/storage";
 import { Icon } from "@/components/common/Icon";
+import { useRegisterCommands } from "@/hooks/useRegisterCommands";
+import type { Command } from "@/types/command";
 
 const ALL_TIMEZONES: string[] = withUtc(
   typeof Intl.supportedValuesOf === "function"
@@ -121,6 +123,35 @@ export function TimestampPlayground() {
     setConvertedInput(null);
     setError(null);
   }, [setInput]);
+
+  // Same actions as the buttons below, published to the Ctrl K palette.
+  const commands = useMemo<readonly Command[]>(
+    () => [
+      {
+        id: "action:convert",
+        group: "actions",
+        label: t("timestamp.convert"),
+        icon: "swap",
+        run: handleConvert,
+      },
+      {
+        id: "action:now",
+        group: "actions",
+        label: t("timestamp.now"),
+        icon: "clock",
+        run: handleNow,
+      },
+      {
+        id: "action:clear-input",
+        group: "actions",
+        label: t("actions.clearInput"),
+        icon: "trash",
+        run: handleClear,
+      },
+    ],
+    [t, handleConvert, handleNow, handleClear],
+  );
+  useRegisterCommands("timestamp", commands);
 
   const copyToClipboard = useCallback(
     async (value: string) => {

@@ -30,7 +30,7 @@
   },
   "search": {
     "button": "Search",
-    "openLabel": "Search tools (Ctrl K)",
+    "openLabel": "Search tools and commands (Ctrl K)",
     "dialogTitle": "Command palette",
     "inputLabel": "Search tools and commands",
     "placeholder": "Search tools and commands",

@@ -30,7 +30,7 @@
   },
   "search": {
     "button": "Buscar",
-    "openLabel": "Buscar herramientas (Ctrl K)",
+    "openLabel": "Buscar herramientas y comandos (Ctrl K)",
     "dialogTitle": "Paleta de comandos",
     "inputLabel": "Buscar herramientas y comandos",
     "placeholder": "Buscar herramientas y comandos",
