@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ToastProvider } from "@/context/ToastContext";
+import { CommandRegistryProvider } from "@/context/CommandRegistryContext";
 import { ToastContainer } from "@/components/common/ToastContainer";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { OfflineBanner } from "@/components/common/OfflineBanner";
@@ -18,18 +19,20 @@ function App() {
         {/* Viewport-height shell: routes scroll inside the flexible area, so the
             in-flow install banner below never overlaps page controls. */}
         <BrowserRouter>
-          <div className="flex h-dvh flex-col">
-            <AppHeader />
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/playground/:playgroundId" element={<PlaygroundPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
+          <CommandRegistryProvider>
+            <div className="flex h-dvh flex-col">
+              <AppHeader />
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/playground/:playgroundId" element={<PlaygroundPage />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </div>
+              <UpdatePromptBanner />
+              <InstallPromptBanner />
             </div>
-            <UpdatePromptBanner />
-            <InstallPromptBanner />
-          </div>
+          </CommandRegistryProvider>
         </BrowserRouter>
         <ToastContainer />
       </ToastProvider>

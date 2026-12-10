@@ -31,11 +31,22 @@
   "search": {
     "button": "Search",
     "openLabel": "Search tools (Ctrl K)",
-    "dialogTitle": "Search tools",
-    "inputLabel": "Tool name",
-    "placeholder": "Type to filter…",
-    "resultsLabel": "Tools found",
-    "noResults": "No tools match “{{query}}”"
+    "dialogTitle": "Command palette",
+    "inputLabel": "Search tools and commands",
+    "placeholder": "Search tools and commands",
+    "resultsLabel": "Results",
+    "noResults": "Nothing matches “{{query}}”"
+  },
+  "palette": {
+    "groups": {
+      "actions": "Actions",
+      "tools": "Tools",
+      "app": "App"
+    },
+    "language": {
+      "es": "Español",
+      "en": "English"
+    }
   },
   "actions": {
     "clearInput": "Clear input",

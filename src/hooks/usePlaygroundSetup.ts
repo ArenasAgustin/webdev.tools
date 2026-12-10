@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/useToast";
 import { usePlaygroundInputLifecycle } from "@/hooks/usePlaygroundInputLifecycle";
 import { useMergedConfigState } from "@/hooks/useMergedConfigState";
 import { usePlaygroundShortcuts } from "@/hooks/usePlaygroundShortcuts";
+import { usePlaygroundCommands } from "@/hooks/usePlaygroundCommands";
 import { useIdleCallback } from "@/hooks/useIdleCallback";
 import { useToolbarConfig } from "@/hooks/useToolbarConfig";
 import { MAX_INPUT_LABEL } from "@/utils/constants/limits";
@@ -99,6 +100,8 @@ interface PlaygroundToolbarBase<M extends string, TFormat, TMinify> {
   onOpenShortcuts?: () => void;
   /** Handler to open the diff viewer modal */
   onOpenDiff?: () => void;
+  /** Whether there is output to copy; disables the palette's copy command when false */
+  hasOutput?: boolean;
 }
 
 interface PlaygroundToolbarWithClean<
@@ -150,6 +153,7 @@ export function usePlaygroundToolbar<
   isProcessing,
   onOpenShortcuts,
   onOpenDiff,
+  hasOutput,
   ...cleanParams
 }: PlaygroundToolbarBase<M, TFormat, TMinify> &
   Partial<
@@ -170,6 +174,21 @@ export function usePlaygroundToolbar<
     onOpenShortcuts,
     onOpenDiff,
     onExecute: handleExecute,
+  });
+
+  usePlaygroundCommands({
+    sourceId: mode,
+    onFormat: handleFormat,
+    onMinify: handleMinify,
+    onClean: handleClean,
+    onExecute: handleExecute,
+    onCopyOutput: handleCopyOutput,
+    onClearInput: handleClearInput,
+    onOpenDiff,
+    onOpenConfig: configModal.open,
+    onOpenShortcuts,
+    isProcessing,
+    hasOutput,
   });
 
   const toolbarParams = {

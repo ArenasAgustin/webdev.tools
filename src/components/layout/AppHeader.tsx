@@ -1,23 +1,32 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useMatch, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { LanguageSelector } from "@/components/LanguageSelector";
-import { ToolSearchDialog } from "@/components/common/ToolSearchDialog";
+import { CommandPalette } from "@/components/common/CommandPalette";
 import { ToolNav } from "@/components/layout/ToolNav";
+import { useRegisteredCommands } from "@/hooks/useRegisteredCommands";
 import { useToolSearchShortcut } from "@/hooks/useToolSearchShortcut";
 import { playgroundRegistry } from "@/playgrounds/registry";
+import type { Command, CommandGroup } from "@/types/command";
 import { getLocalizedString } from "@/types/playground";
 import { Icon } from "@/components/common/Icon";
+
+const GROUP_ORDER: readonly CommandGroup[] = ["tools", "app"];
+const GROUP_ORDER_WITH_ACTIONS: readonly CommandGroup[] = ["actions", "tools", "app"];
+const LANGUAGES = ["es", "en"] as const;
+const LANGUAGE_KEYWORDS = ["idioma", "language", "lang"] as const;
 
 /**
  * Global header: brand, tool navigation (hidden below 640px), language toggle and the
  * Ctrl K tool search. Mounted once inside the router; it is the page's only banner.
  */
 export function AppHeader() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const match = useMatch("/playground/:playgroundId");
   const [searchOpen, setSearchOpen] = useState(false);
+  const registered = useRegisteredCommands();
+  const pendingRunRef = useRef<(() => void) | null>(null);
 
   useToolSearchShortcut(useCallback(() => setSearchOpen((open) => !open), []));
 
@@ -30,10 +39,46 @@ export function AppHeader() {
     href: `/playground/${playground.id}`,
   }));
 
-  const handleSelect = (id: string) => {
+  const toolCommands: Command[] = items.map((item) => ({
+    id: `tool:${item.id}`,
+    group: "tools",
+    label: item.name,
+    keywords: item.keywords,
+    icon: item.icon,
+    run: () => void navigate(item.href),
+  }));
+
+  // Language names are never translated; the active one is listed but disabled.
+  const currentLanguage = i18n.resolvedLanguage ?? i18n.language;
+  const languageCommands: Command[] = LANGUAGES.map((code) => ({
+    id: `app:lang-${code}`,
+    group: "app",
+    label: t(`palette.language.${code}`),
+    keywords: LANGUAGE_KEYWORDS,
+    disabled: code === currentLanguage,
+    run: () => void i18n.changeLanguage(code),
+  }));
+
+  const commands = [...registered, ...toolCommands, ...languageCommands];
+  const groupOrder = registered.some((command) => command.group === "actions")
+    ? GROUP_ORDER_WITH_ACTIONS
+    : GROUP_ORDER;
+
+  // Close first, run after: the palette's modal cleanup restores focus to the opener in
+  // the commit that closes it, then this effect runs the command. A command that opens
+  // its own modal therefore captures the already-restored opener, and only one overlay
+  // is ever active.
+  const handleRun = (command: Command) => {
+    pendingRunRef.current = command.run;
     setSearchOpen(false);
-    void navigate(`/playground/${id}`);
   };
+
+  useEffect(() => {
+    if (searchOpen) return;
+    const run = pendingRunRef.current;
+    pendingRunRef.current = null;
+    run?.();
+  }, [searchOpen]);
 
   return (
     <>
@@ -87,11 +132,12 @@ export function AppHeader() {
         </div>
       </header>
 
-      <ToolSearchDialog
+      <CommandPalette
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
-        items={items}
-        onSelect={handleSelect}
+        commands={commands}
+        groupOrder={groupOrder}
+        onRun={handleRun}
       />
     </>
   );
