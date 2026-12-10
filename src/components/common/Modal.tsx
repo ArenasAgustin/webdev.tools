@@ -77,12 +77,12 @@ export const Modal = memo(function Modal({
     >
       <div
         ref={focusTrapRef}
-        className={`bg-surface border border-line-strong rounded ${maxWidth} w-full mx-4 max-h-[80vh] overflow-hidden fade-in`}
+        className={`flex flex-col bg-surface border border-line-strong rounded ${maxWidth} w-full mx-4 max-h-[80vh] overflow-hidden fade-in`}
         onClick={(e) => e.stopPropagation()}
         role="document"
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-line">
+        <div className="flex shrink-0 items-center justify-between p-4 border-b border-line">
           <h3 id={titleId} className="font-sans text-heading text-text flex items-center gap-2">
             <Icon name={icon} className="text-text-subtle" />
             {title}
@@ -97,13 +97,13 @@ export const Modal = memo(function Modal({
           </button>
         </div>
 
-        {/* Content */}
-        <div className="p-4 overflow-y-auto max-h-[calc(80vh-120px)] scrollbar-thin">
+        {/* Content: takes the space left by header and footer, so the footer is never clipped */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 scrollbar-thin">
           {children}
         </div>
 
         {/* Footer */}
-        {footer != null ? <div className="p-4 border-t border-line">{footer}</div> : null}
+        {footer != null ? <div className="shrink-0 p-4 border-t border-line">{footer}</div> : null}
       </div>
     </div>
   );
