@@ -57,7 +57,7 @@ export const jsonEngine = {
   saveLastInput: saveLastJson,
   hasConfigModal: true,
   preload: () => {
-    void import("@/services/formatter/prettier");
+    void import("@/services/formatter/prettier").then((m) => m.loadPrettierPlugins("json-stringify"));
     void import("@/services/json/transform");
     void import("@/services/json/workerClient");
   },

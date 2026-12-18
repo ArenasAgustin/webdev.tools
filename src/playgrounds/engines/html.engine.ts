@@ -45,7 +45,7 @@ export const htmlEngine = {
   saveLastInput: saveLastHtml,
   hasConfigModal: true,
   preload: () => {
-    void import("@/services/formatter/prettier");
+    void import("@/services/formatter/prettier").then((m) => m.loadPrettierPlugins("html"));
     void import("@/services/html/transform");
     void import("@/services/html/workerClient");
   },

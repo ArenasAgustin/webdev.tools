@@ -1,11 +1,32 @@
+import type { Plugin } from "prettier";
 import { format as prettierFormat } from "prettier/standalone";
-import babelPlugin from "prettier/plugins/babel";
-import estreePlugin from "prettier/plugins/estree";
-import htmlPlugin from "prettier/plugins/html";
-import postcssPlugin from "prettier/plugins/postcss";
 import type { IndentStyle } from "@/types/format";
 
 export type PrettierParser = "babel" | "json-stringify" | "html" | "css";
+
+const loadScriptPlugins = (): Promise<Plugin>[] => [
+  import("prettier/plugins/babel").then((module) => module.default),
+  import("prettier/plugins/estree").then((module) => module.default as Plugin),
+];
+
+const loadStylePlugin = (): Promise<Plugin> =>
+  import("prettier/plugins/postcss").then((module) => module.default);
+
+const loadMarkupPlugin = (): Promise<Plugin> =>
+  import("prettier/plugins/html").then((module) => module.default);
+
+/**
+ * Load only the plugins `parser` needs, so a playground does not download the
+ * formatters of the others. HTML embeds CSS and JS; JS can embed CSS and HTML, but
+ * only in template literals, so those plugins wait until `input` has a backtick.
+ */
+export const loadPrettierPlugins = (parser: PrettierParser, input = ""): Promise<Plugin[]> => {
+  if (parser === "css") return Promise.all([loadStylePlugin()]);
+  if (parser === "html" || (parser === "babel" && input.includes("`"))) {
+    return Promise.all([...loadScriptPlugins(), loadMarkupPlugin(), loadStylePlugin()]);
+  }
+  return Promise.all(loadScriptPlugins());
+};
 
 interface ResolveIndentResult {
   tabWidth: number;
@@ -29,7 +50,7 @@ export const formatWithPrettier = async (
 
   const formatted = await prettierFormat(input, {
     parser,
-    plugins: [babelPlugin, estreePlugin, htmlPlugin, postcssPlugin],
+    plugins: await loadPrettierPlugins(parser, input),
     embeddedLanguageFormatting: "auto",
     tabWidth,
     useTabs,
