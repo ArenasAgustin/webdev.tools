@@ -9,6 +9,8 @@ type Handler = () => void;
 export interface PlaygroundCommandsParams {
   /** Registry source key; one playground, one source. */
   sourceId: string;
+  /** i18n key that names the execute action */
+  executeLabelKey?: string;
   onFormat: Handler;
   onMinify?: Handler;
   onClean?: Handler;
@@ -43,7 +45,12 @@ type HandlerKey =
  */
 export function usePlaygroundCommands(params: PlaygroundCommandsParams): void {
   const { t } = useTranslation();
-  const { sourceId, isProcessing = false, hasOutput = true } = params;
+  const {
+    sourceId,
+    executeLabelKey = "actions.execute",
+    isProcessing = false,
+    hasOutput = true,
+  } = params;
 
   // Latest handlers, read only when a command runs (never during render).
   const [latest] = useState(() => ({ handlers: params }));
@@ -84,7 +91,7 @@ export function usePlaygroundCommands(params: PlaygroundCommandsParams): void {
       });
 
     if (hasExecute)
-      action("execute", t("actions.execute"), "onExecute", "play", "execute", isProcessing);
+      action("execute", t(executeLabelKey), "onExecute", "play", "execute", isProcessing);
     action("format", t("common.format"), "onFormat", "indent", "format", isProcessing);
     if (hasMinify)
       action("minify", t("common.minify"), "onMinify", "minimize", "minify", isProcessing);
@@ -126,6 +133,7 @@ export function usePlaygroundCommands(params: PlaygroundCommandsParams): void {
     return list;
   }, [
     t,
+    executeLabelKey,
     isProcessing,
     hasOutput,
     hasExecute,

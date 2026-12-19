@@ -107,7 +107,15 @@ export default defineConfig(({ mode }) => ({
         // Build-time social previews (scripts/og-images.mjs, scripts/prerender.mjs) are for
         // crawlers only: keep the 13 OG PNGs and per-route HTML shells out of the precache.
         // stats.html is the on-demand bundle report (see visualizer below).
-        globIgnores: ["**/node_modules/**", "og/**", "playground/**/index.html", "stats.html"],
+        // The Sass compiler (3.3 MB) is over Workbox's size limit, which fails the build before
+        // manifestTransforms can drop it.
+        globIgnores: [
+          "**/node_modules/**",
+          "og/**",
+          "playground/**/index.html",
+          "stats.html",
+          "assets/sass.default-*.js",
+        ],
         // Precache only the app shell and the light playgrounds. The others, with their
         // editors, formatters and workers, are cached on first use (playground-assets).
         manifestTransforms: [

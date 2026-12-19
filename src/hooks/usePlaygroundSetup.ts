@@ -88,6 +88,8 @@ interface PlaygroundToolbarBase<M extends string, TFormat, TMinify> {
   handleCopyOutput: () => void;
   handleClearInput: () => void;
   handleExecute?: () => void;
+  /** i18n key that names the execute action ("actions.execute" by default) */
+  executeLabelKey?: string;
   configModal: ReturnType<typeof useModalState>;
   mode: M;
   formatConfig: TFormat;
@@ -144,6 +146,7 @@ export function usePlaygroundToolbar<
   handleCopyOutput,
   handleClearInput,
   handleExecute,
+  executeLabelKey,
   configModal,
   mode,
   formatConfig,
@@ -178,6 +181,7 @@ export function usePlaygroundToolbar<
 
   usePlaygroundCommands({
     sourceId: mode,
+    executeLabelKey,
     onFormat: handleFormat,
     onMinify: handleMinify,
     onClean: handleClean,
@@ -196,6 +200,7 @@ export function usePlaygroundToolbar<
     handleFormat,
     handleMinify,
     handleExecute,
+    executeLabelKey,
     formatConfig,
     setFormatConfig,
     minifyConfig,

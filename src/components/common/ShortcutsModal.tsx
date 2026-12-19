@@ -39,6 +39,8 @@ interface ShortcutsModalProps {
   onClose: () => void;
   hasClean?: boolean;
   hasExecute?: boolean;
+  /** Names the execute action when the playground calls it something else (Compile). */
+  executeLabel?: string;
 }
 
 export function ShortcutsModal({
@@ -46,6 +48,7 @@ export function ShortcutsModal({
   onClose,
   hasClean = false,
   hasExecute = false,
+  executeLabel,
 }: ShortcutsModalProps) {
   const { t } = useTranslation();
   const row = (id: ShortcutId, label: string) => (
@@ -72,7 +75,7 @@ export function ShortcutsModal({
         <section>
           <SectionTitle icon="terminal">{t("shortcuts.result")}</SectionTitle>
           <div>
-            {hasExecute && row("execute", t("shortcuts.execute"))}
+            {hasExecute && row("execute", executeLabel ?? t("shortcuts.execute"))}
             {row("copyOutput", t("shortcuts.copyResult"))}
             {row("clearInput", t("shortcuts.clearInput"))}
           </div>

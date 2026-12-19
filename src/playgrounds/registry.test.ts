@@ -14,6 +14,7 @@ vi.mock("./colors/ColorsPlayground", () => ({ ColorsPlayground: vi.fn() }));
 vi.mock("./hash/HashPlayground", () => ({ HashPlayground: vi.fn() }));
 vi.mock("./password/PasswordPlayground", () => ({ PasswordPlayground: vi.fn() }));
 vi.mock("./timestamp/TimestampPlayground", () => ({ TimestampPlayground: vi.fn() }));
+vi.mock("./sass/SassPlayground", () => ({ SassPlayground: vi.fn() }));
 vi.mock("./php/PhpPlayground", () => ({ PhpPlayground: vi.fn() }));
 vi.mock("./sql/SqlPlayground", () => ({ SqlPlayground: vi.fn() }));
 vi.mock("./base64/Base64Playground", () => ({ Base64Playground: vi.fn() }));
@@ -32,7 +33,7 @@ describe("playgroundRegistry", () => {
   it("exports playground registry with correct number of playgrounds", () => {
     expect(playgroundRegistry).toBeDefined();
     expect(Array.isArray(playgroundRegistry)).toBe(true);
-    expect(playgroundRegistry).toHaveLength(12);
+    expect(playgroundRegistry).toHaveLength(13);
   });
 
   it("contains sql playground", () => {

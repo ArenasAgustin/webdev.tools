@@ -5,12 +5,21 @@ import type { ValidationState } from "@/hooks/useAsyncValidator";
 /**
  * Playground mode - identifies which playground is active
  */
-export type PlaygroundMode = "json" | "js" | "html" | "css" | "php" | "sql";
+export type PlaygroundMode = "json" | "js" | "html" | "css" | "php" | "sql" | "sass";
 
 /**
  * Monaco editor language identifiers
  */
-export type MonacoLanguage = "json" | "javascript" | "html" | "css" | "php" | "sql";
+export type MonacoLanguage =
+  | "json"
+  | "javascript"
+  | "html"
+  | "css"
+  | "php"
+  | "sql"
+  | "scss"
+  | "less"
+  | "plaintext";
 
 /**
  * Playground features - what special capabilities each playground supports
@@ -178,6 +187,9 @@ export interface PlaygroundEngine {
 
   /** Features supported by this playground */
   features: readonly PlaygroundFeature[];
+
+  /** i18n key that names the execute action; "actions.execute" by default */
+  executeLabelKey?: string;
 
   /** Default format config */
   defaultFormatConfig: BaseFormatConfig;

@@ -22,6 +22,7 @@ const workerEntries = {
   js: () => import("@/workers/jsWorker"),
   html: () => import("@/workers/htmlWorker"),
   json: () => import("@/workers/jsonWorker"),
+  sass: () => import("@/workers/sassWorker"),
   sql: () => import(/* @vite-ignore */ SQL_WORKER_ENTRY),
 } as const;
 

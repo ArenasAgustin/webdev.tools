@@ -62,7 +62,8 @@
     "viewShortcuts": "Ver atajos de teclado",
     "configure": "Configurar herramientas",
     "execute": "Ejecutar",
-    "cleanEmpty": "Limpiar vacíos"
+    "cleanEmpty": "Limpiar vacíos",
+    "compile": "Compilar"
   },
   "toolbar": {
     "title": "Herramientas",
@@ -191,7 +192,8 @@
     "panelsLabel": "Paneles del editor",
     "labelInput": "A — Entrada",
     "labelOutput": "B — Salida · {{action}}",
-    "labelOutputIdle": "B — Salida"
+    "labelOutputIdle": "B — Salida",
+    "outputIdleCompile": "Compilá, formateá o minificá para ver un resultado"
   },
   "password": {
     "aria": {
@@ -509,6 +511,9 @@
     "sql": {
       "executed": "Consulta ejecutada correctamente",
       "reset": "Base de datos reseteada"
+    },
+    "sass": {
+      "compiled": "{{language}} compilado correctamente"
     }
   },
   "validation": {
@@ -599,6 +604,15 @@
       "executeError": "Error al ejecutar SQL",
       "resetError": "Error al reiniciar la base de datos",
       "loadError": "No se pudo cargar el motor SQL. Revisa tu conexión y vuelve a ejecutar la consulta."
+    },
+    "sass": {
+      "loadError": "No se pudo cargar el compilador. Revisá tu conexión y volvé a compilar.",
+      "compileError": "Error al compilar",
+      "importUnavailable": "No se pueden importar archivos: solo los módulos incluidos en Sass (sass:math, sass:color…)",
+      "formatUnsupported": "No se puede formatear la sintaxis indentada de Sass. Compilar y minificar sí funcionan."
     }
+  },
+  "sass": {
+    "dialect": "Lenguaje"
   }
 }

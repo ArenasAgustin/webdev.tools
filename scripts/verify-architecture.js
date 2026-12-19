@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 
-const PLAYGROUNDS = ["css", "html", "js", "json"];
+const PLAYGROUNDS = ["css", "html", "js", "json", "sass"];
 
 const red = (text) => `\x1b[31m${text}\x1b[0m`;
 const green = (text) => `\x1b[32m${text}\x1b[0m`;
@@ -109,6 +109,7 @@ for (const lang of PLAYGROUNDS) {
 console.log(bold("\nOptional test files (informational)\n"));
 const optionalTests = [
   { path: "src/services/css/transform.test.ts", label: "CSS transform tests" },
+  { path: "src/services/sass/transform.test.ts", label: "SASS transform tests" },
   { path: "src/services/html/transform.test.ts", label: "HTML transform tests" },
   { path: "src/services/js/transform.test.ts", label: "JS transform tests" },
   { path: "src/services/json/transform.test.ts", label: "JSON transform tests" },

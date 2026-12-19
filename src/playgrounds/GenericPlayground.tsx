@@ -44,11 +44,10 @@ function hasCleanConfigEngine(engine: PlaygroundEngine): engine is PlaygroundEng
 
 type LastAction = "format" | "minify" | "clean" | "execute";
 
-const LAST_ACTION_LABEL_KEYS: Record<LastAction, string> = {
+const LAST_ACTION_LABEL_KEYS: Record<Exclude<LastAction, "execute">, string> = {
   format: "common.format",
   minify: "common.minify",
   clean: "actions.cleanEmpty",
-  execute: "actions.execute",
 };
 
 /** Stable no-op used only as a compiler-satisfying fallback; never runs at runtime. */
@@ -72,6 +71,7 @@ export function GenericPlayground({
   // Check features
   const hasExecute = engine.features.includes("execute");
   const hasMinify = engine.features.includes("minify");
+  const executeLabelKey = engine.executeLabelKey ?? "actions.execute";
 
   // Handle clean config — the type guard narrows the engine so the clean
   // config is accessed without non-null assertions or `as` casts.
@@ -218,7 +218,10 @@ export function GenericPlayground({
         hasOutput: ctx.output !== "",
       };
 
-  const { toolbarTools, toolbarConfig } = usePlaygroundToolbar(toolbarParams);
+  const { toolbarTools, toolbarConfig } = usePlaygroundToolbar({
+    ...toolbarParams,
+    executeLabelKey,
+  });
 
   // Use engine's render functions or props
   const extraParams = { input: ctx.input, output: ctx.output, actions, overlays };
@@ -248,14 +251,20 @@ export function GenericPlayground({
             inputLabel={t("editor.labelInput")}
             outputLabel={
               lastAction
-                ? t("editor.labelOutput", { action: t(LAST_ACTION_LABEL_KEYS[lastAction]) })
+                ? t("editor.labelOutput", { 
+                    action: t(
+                      lastAction === "execute"
+                        ? executeLabelKey
+                        : LAST_ACTION_LABEL_KEYS[lastAction],
+                    ),
+                  })
                 : t("editor.labelOutputIdle")
             }
             inputPlaceholder={t("editor.inputPlaceholder", { language: engine.fileConfig.language })}
             waitingLabel={t("editor.waitingLabel", { language: engine.fileConfig.language })}
             validLabel={t("editor.validLabel", { language: engine.fileConfig.language })}
             invalidLabel={t("editor.invalidLabel", { language: engine.fileConfig.language })}
-            outputIdleLabel={t(outputIdleKey({ hasMinify, hasExecute }))}
+            outputIdleLabel={t(outputIdleKey({ hasMinify, hasExecute, executeLabelKey }))}
             onInputChange={ctx.setInput}
             onClearInput={actions.handleClearInput}
             onLoadExample={actions.handleLoadExample}

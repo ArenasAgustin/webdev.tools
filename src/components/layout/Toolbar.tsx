@@ -10,6 +10,7 @@ import type { HtmlFormatConfig, HtmlMinifyConfig, HtmlCleanConfig } from "@/type
 import type { CssFormatConfig, CssMinifyConfig, CssCleanConfig } from "@/types/css";
 import type { PhpFormatConfig } from "@/types/php";
 import type { SqlFormatConfig, SqlMinifyConfig } from "@/types/sql";
+import type { SassFormatConfig, SassMinifyConfig } from "@/types/sass";
 import type { ToolbarConfig } from "@/types/toolbar";
 
 export interface ToolbarProps {
@@ -82,6 +83,15 @@ export interface ToolbarProps {
         onMinifyChange: (config: SqlMinifyConfig) => void;
         isOpen?: boolean;
         onOpenChange?: (isOpen: boolean) => void;
+      }
+    | {
+        mode: "sass";
+        format: SassFormatConfig;
+        onFormatChange: (config: SassFormatConfig) => void;
+        minify: SassMinifyConfig;
+        onMinifyChange: (config: SassMinifyConfig) => void;
+        isOpen?: boolean;
+        onOpenChange?: (isOpen: boolean) => void;
       };
 }
 
@@ -89,7 +99,7 @@ export function Toolbar(props: ToolbarProps) {
   const { t } = useTranslation();
   const [openModal, setOpenModal] = useState<"config" | null>(null);
   const hasClean = !!props.config?.mode;
-  const hasExecute = props.tools.actions.some((action) => action.id === "execute");
+  const executeAction = props.tools.actions.find((action) => action.id === "execute");
 
   const toolsTitle = props.tools.title ?? t("toolbar.title");
   const genericConfig = props.config;
@@ -227,12 +237,25 @@ export function Toolbar(props: ToolbarProps) {
         />
       )}
 
+      {genericConfig?.mode === "sass" && (
+        <ConfigModal
+          mode="sass"
+          isOpen={showGenericConfig}
+          onClose={() => setShowGenericConfigState(false)}
+          formatConfig={genericConfig.format}
+          onFormatConfigChange={genericConfig.onFormatChange}
+          minifyConfig={genericConfig.minify}
+          onMinifyConfigChange={genericConfig.onMinifyChange}
+        />
+      )}
+
       {props.shortcuts && (
         <ShortcutsModal
           isOpen={props.shortcuts.isOpen}
           onClose={props.shortcuts.close}
           hasClean={hasClean}
-          hasExecute={hasExecute}
+          hasExecute={executeAction !== undefined}
+          executeLabel={executeAction?.label}
         />
       )}
     </>
