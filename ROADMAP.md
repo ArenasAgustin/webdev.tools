@@ -12,6 +12,7 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 - [x] GenericPlayground shell — componente único que consume cualquier engine
 - [x] Worker offloading — inputs ≥ 100KB van a Web Worker, menores corren sync en main thread
 - [x] PWA + Workbox — cacheo offline, autoUpdate
+- [x] Precache liviano — solo el shell y las herramientas livianas; cada playground (editor, formateadores, workers) se cachea al abrirlo
 - [x] i18n — español (default) e inglés con i18next
 - [x] Monaco Editor — lazy loaded, chunk separado
 - [x] React Router DOM 7 — routing por playground

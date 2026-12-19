@@ -253,6 +253,7 @@
     "title": "Error in {{name}}",
     "titleDefault": "Something went wrong",
     "message": "An unexpected error occurred. You can try reloading the playground or return to the home page.",
+    "notDownloaded": "This tool has not been downloaded yet. Connect to the internet and try again: after that it works offline.",
     "retry": "Retry",
     "backToHome": "Home"
   },
@@ -377,7 +378,7 @@
     "backHome": "Back to all tools"
   },
   "offline": {
-    "message": "No connection — tools continue working locally"
+    "message": "Offline — the tools you have already opened keep working"
   },
   "install": {
     "title": "Install webdev.tools",
