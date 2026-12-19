@@ -14,6 +14,7 @@ import { sqlPlaygroundConfig } from "./sql/sql.config";
 import { sassPlaygroundConfig } from "./sass/sass.config";
 import { base64Config } from "./base64/base64.config";
 import { urlConfig } from "./url/url.config";
+import { jwtConfig } from "./jwt/jwt.config";
 
 export type PlaygroundRegistryItem = PlaygroundConfig & {
   component: LazyExoticComponent<ComponentType>;
@@ -93,6 +94,11 @@ const entries: RegistryEntry[] = [
     config: urlConfig,
     load: () =>
       import("./url/UrlPlayground").then((m) => ({ default: m.UrlPlayground })),
+  },
+  {
+    config: jwtConfig,
+    load: () =>
+      import("./jwt/JwtPlayground").then((m) => ({ default: m.JwtPlayground })),
   },
 ];
 

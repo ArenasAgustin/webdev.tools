@@ -316,7 +316,7 @@ export function unixToDate(unix: number): Date {
 /**
  * Generate relative time string
  */
-function getRelativeTime(date: Date, lang = "es", now = Date.now()): string {
+export function getRelativeTime(date: Date, lang = "es", now = Date.now()): string {
   const diff = now - date.getTime();
   const absDiff = Math.abs(diff);
   const isFuture = diff < 0;

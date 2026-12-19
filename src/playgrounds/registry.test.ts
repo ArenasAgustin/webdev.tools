@@ -19,6 +19,7 @@ vi.mock("./php/PhpPlayground", () => ({ PhpPlayground: vi.fn() }));
 vi.mock("./sql/SqlPlayground", () => ({ SqlPlayground: vi.fn() }));
 vi.mock("./base64/Base64Playground", () => ({ Base64Playground: vi.fn() }));
 vi.mock("./url/UrlPlayground", () => ({ UrlPlayground: vi.fn() }));
+vi.mock("./jwt/JwtPlayground", () => ({ JwtPlayground: vi.fn() }));
 
 // Mockear las funciones de preload para evitar cargar módulos reales
 vi.mock("./registry", async (importOriginal) => {
@@ -33,7 +34,7 @@ describe("playgroundRegistry", () => {
   it("exports playground registry with correct number of playgrounds", () => {
     expect(playgroundRegistry).toBeDefined();
     expect(Array.isArray(playgroundRegistry)).toBe(true);
-    expect(playgroundRegistry).toHaveLength(13);
+    expect(playgroundRegistry).toHaveLength(14);
   });
 
   it("contains sql playground", () => {

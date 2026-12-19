@@ -614,5 +614,33 @@
   },
   "sass": {
     "dialect": "Language"
+  },
+  "jwt": {
+    "inputLabel": "Token",
+    "inputPlaceholder": "Paste a JWT or the whole Authorization header...",
+    "privacy": "The token is decoded on your device: it is never sent or saved.",
+    "header": "Header",
+    "payload": "Payload",
+    "copy": "Copy",
+    "copyHeader": "Copy header",
+    "copyPayload": "Copy payload",
+    "copied": "Copied to clipboard",
+    "copyError": "Could not copy to clipboard",
+    "clear": "Clear",
+    "statusValid": "Valid according to its dates",
+    "statusExpired": "Expired",
+    "statusNotYetValid": "Not valid yet",
+    "statusNoExpiration": "No expiration date",
+    "statusInvalidDates": "Invalid dates: exp and nbf must be seconds since 1970",
+    "signatureNotVerified": "The signature is not verified: anyone could have written this content.",
+    "unsigned": "This token is unsigned: anyone could have written this content.",
+    "claimIat": "Issued",
+    "claimNbf": "Valid from",
+    "claimExp": "Expires",
+    "claimAuthTime": "Authenticated",
+    "errorFormat": "Not a JWT: it must have three parts separated by dots",
+    "errorEncrypted": "This is an encrypted token (JWE): it cannot be read without the key",
+    "errorHeader": "The header is not base64url-encoded JSON",
+    "errorPayload": "The payload is not base64url-encoded JSON"
   }
 }
