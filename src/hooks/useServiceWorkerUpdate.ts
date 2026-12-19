@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 /**
  * Event the inline bootstrap script in index.html dispatches when a new service
@@ -17,21 +18,62 @@ interface UseServiceWorkerUpdateReturn {
   dismiss: () => void;
 }
 
+const isUpdateReady = () => (window as UpdateFlagWindow).__swUpdateReady === true;
+
+const LAST_AUTO_RELOAD_KEY = "__sw_auto_reload_at";
+const MIN_AUTO_RELOAD_INTERVAL_MS = 60_000;
+
+/** What counts as using the page: anything that may have left work a reload would lose. */
+const INTERACTION_EVENTS = ["pointerdown", "keydown", "drop"] as const;
+
 /**
- * Tells the app a new version is available. The page is never reloaded on its
- * own (that would lose unsaved input, the SQL database, run output…): the user
- * reloads when ready.
+ * Reload without asking, at most once a minute so a misbehaving update can never loop.
+ * Returns false when it did not reload.
+ */
+function autoReload(): boolean {
+  try {
+    const last = Number(sessionStorage.getItem(LAST_AUTO_RELOAD_KEY));
+    if (Date.now() - last < MIN_AUTO_RELOAD_INTERVAL_MS) return false;
+    sessionStorage.setItem(LAST_AUTO_RELOAD_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
+/**
+ * Applies a new version when nothing can be lost: while the current tool is untouched,
+ * or as soon as the user switches to another one (its output is discarded anyway).
+ * Otherwise a reload would lose unsaved input, the SQL database or run output, so
+ * `updateReady` asks for a notice and the user reloads when ready.
  */
 export function useServiceWorkerUpdate(): UseServiceWorkerUpdateReturn {
-  const [updateReady, setUpdateReady] = useState(
-    () => (window as UpdateFlagWindow).__swUpdateReady === true,
-  );
+  const { pathname } = useLocation();
+  const [updateReady, setUpdateReady] = useState(isUpdateReady);
+  const touchedRef = useRef(false);
 
   useEffect(() => {
-    const onUpdate = () => setUpdateReady(true);
+    const onInteraction = () => {
+      touchedRef.current = true;
+    };
+    const onUpdate = () => {
+      if (touchedRef.current || !autoReload()) setUpdateReady(true);
+    };
+    // Capture: an editor or dialog may stop the event before it reaches the window.
+    INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, onInteraction, true));
     window.addEventListener(SW_UPDATE_EVENT, onUpdate);
-    return () => window.removeEventListener(SW_UPDATE_EVENT, onUpdate);
+    return () => {
+      INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, onInteraction, true));
+      window.removeEventListener(SW_UPDATE_EVENT, onUpdate);
+    };
   }, []);
+
+  // On mount and on every switch of tool, the page is untouched again.
+  useEffect(() => {
+    touchedRef.current = false;
+    if (isUpdateReady()) autoReload();
+  }, [pathname]);
 
   const reload = useCallback(() => window.location.reload(), []);
   const dismiss = useCallback(() => setUpdateReady(false), []);
