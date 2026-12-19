@@ -3,24 +3,15 @@ import { useTranslation } from "react-i18next";
 import { PlaygroundCard } from "@/components/layout/PlaygroundCard";
 import {
   playgroundRegistry,
-  preloadAllPlaygrounds,
   preloadPlaygroundById,
 } from "@/playgrounds/registry";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { getHomeMeta } from "@/utils/routeMeta";
-import { useIdleCallback } from "@/hooks/useIdleCallback";
 
 export function Home() {
   const { t } = useTranslation();
 
   useDocumentMeta(getHomeMeta((key, options) => t(key, options)));
-
-  useIdleCallback(
-    () => {
-      void preloadAllPlaygrounds();
-    },
-    { timeout: 1500 },
-  );
 
   const headline = t("home.headline");
   const headlineBody = headline.replace(/.$/, "");

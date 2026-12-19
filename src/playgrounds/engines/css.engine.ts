@@ -45,7 +45,7 @@ export const cssEngine = {
   saveLastInput: saveLastCss,
   hasConfigModal: true,
   preload: () => {
-    void import("@/services/formatter/prettier");
+    void import("@/services/formatter/prettier").then((m) => m.loadPrettierPlugins("css"));
     void import("@/services/css/transform");
     void import("@/services/css/workerClient");
   },

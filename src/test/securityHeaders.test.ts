@@ -29,6 +29,7 @@ interface ViteConfigLike {
 const root = process.cwd();
 const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")) as {
   headers: HeaderRule[];
+  rewrites: { source: string }[];
 };
 
 /** Headers Vercel sends for `pathname`: every rule whose source matches, in order. */
@@ -51,6 +52,17 @@ async function loadViteConfig(): Promise<ViteConfigLike> {
   };
   return mod.default({ mode: "production", command: "serve" });
 }
+
+describe("SPA rewrite", () => {
+  const isRewritten = (pathname: string) =>
+    vercel.rewrites.some(({ source }) => new RegExp(`^${source}$`).test(pathname));
+
+  it("serves the app for routes, but a 404 for missing assets", () => {
+    expect(isRewritten("/playground/css")).toBe(true);
+    // Otherwise index.html would be cached by the service worker as if it were the script.
+    expect(isRewritten("/assets/cssWorker-old.js")).toBe(false);
+  });
+});
 
 describe("cross-origin isolation headers", () => {
   it("uses COEP credentialless on Vercel, so the HTML preview can load external images", () => {

@@ -87,6 +87,19 @@
 
         function heal() {
           if (sessionStorage.getItem(GUARD)) return; // already healed this session
+          // Playgrounds are cached when opened, so a chunk also fails to load offline.
+          // Healing then would delete the caches the app runs from: only do it once the
+          // server answers (the query string keeps the request out of the precache).
+          fetch("/?sw-heal=" + Date.now(), { cache: "no-store" }).then(
+            function (res) {
+              if (res.ok) reset();
+            },
+            function () {},
+          );
+        }
+
+        function reset() {
+          if (sessionStorage.getItem(GUARD)) return;
           sessionStorage.setItem(GUARD, "1");
           navigator.serviceWorker
             .getRegistrations()

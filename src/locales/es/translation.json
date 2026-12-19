@@ -253,6 +253,7 @@
     "title": "Error en {{name}}",
     "titleDefault": "Algo salió mal",
     "message": "Ocurrió un error inesperado. Podés intentar recargar el playground o volver al inicio.",
+    "notDownloaded": "Esta herramienta todavía no está descargada. Conectate a internet y reintentá: después va a funcionar sin conexión.",
     "retry": "Reintentar",
     "backToHome": "Inicio"
   },
@@ -377,7 +378,7 @@
     "backHome": "Volver a todas las herramientas"
   },
   "offline": {
-    "message": "Sin conexión — las herramientas siguen funcionando localmente"
+    "message": "Sin conexión — las herramientas que ya abriste siguen funcionando"
   },
   "install": {
     "title": "Instalar webdev.tools",

@@ -3,6 +3,7 @@ import type { IndentStyle } from "@/types/format";
 import { serviceMessage } from "@/services/serviceMessage";
 import { friendlySyntaxError } from "@/services/syntaxErrors";
 import { formatWithPrettier } from "@/services/formatter/prettier";
+import { optimizeCss } from "@/services/css/optimize";
 import { parse } from "css-tree";
 
 interface CssMinifyOptions {
@@ -336,7 +337,7 @@ function minifyCssString(source: string): string {
     .trim();
 
   // Restore with a replacer function so `$&`-style patterns in literals stay verbatim.
-  return compact.replace(/\uE000(\d+)\uE001/g, (_, index: string) => preserved[Number(index)]);
+  return optimizeCss(compact).replace(/\uE000(\d+)\uE001/g, (_, index: string) => preserved[Number(index)]);
 }
 
 const CSS_ERROR_MESSAGES = {

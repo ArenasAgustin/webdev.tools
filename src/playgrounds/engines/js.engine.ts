@@ -45,7 +45,7 @@ export const jsEngine = {
   saveLastInput: saveLastJs,
   hasConfigModal: true,
   preload: () => {
-    void import("@/services/formatter/prettier");
+    void import("@/services/formatter/prettier").then((m) => m.loadPrettierPlugins("babel"));
     void import("@/services/js/transform");
     void import("@/services/js/workerClient");
   },

@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import {
   getPlaygroundById,
   preloadPlaygroundById,
-  preloadAllPlaygrounds,
   playgroundRegistry,
 } from "./registry";
 
@@ -26,7 +25,6 @@ vi.mock("./registry", async (importOriginal) => {
   return {
     ...mod,
     preloadPlaygroundById: vi.fn().mockResolvedValue(undefined),
-    preloadAllPlaygrounds: vi.fn().mockResolvedValue(undefined),
   };
 });
 
@@ -147,12 +145,6 @@ describe("preloadPlaygroundById", () => {
 
   it("handles empty id without throwing", async () => {
     await expect(preloadPlaygroundById("")).resolves.toBeUndefined();
-  });
-});
-
-describe("preloadAllPlaygrounds", () => {
-  it("preloads all playgrounds without throwing", async () => {
-    await expect(preloadAllPlaygrounds()).resolves.toBeUndefined();
   });
 
   it("preloads specific playgrounds one by one", async () => {

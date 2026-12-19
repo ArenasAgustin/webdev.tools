@@ -109,7 +109,3 @@ export const preloadPlaygroundById = async (id: string): Promise<void> => {
   if (!loader) return;
   await loader();
 };
-
-export const preloadAllPlaygrounds = async (): Promise<void> => {
-  await Promise.all(Object.values(playgroundLoaders).map((loader) => loader()));
-};

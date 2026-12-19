@@ -5,6 +5,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 import { VitePWA } from "vite-plugin-pwa";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import wasm from "vite-plugin-wasm";
+import { getPrecachedChunks, isPrecached } from "./src/utils/precache";
 
 /**
  * Cross-origin isolation (SharedArrayBuffer for php-wasm). COEP credentialless,
@@ -47,6 +48,23 @@ function jsRunnerWorkerCsp(): Plugin {
   };
 }
 
+/** Chunks in the service worker's precache; filled in by the build (see src/utils/precache.ts). */
+let precachedChunks = new Set<string>();
+
+function collectPrecachedChunks(): Plugin {
+  return {
+    name: "collect-precached-chunks",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      precachedChunks = getPrecachedChunks(
+        Object.values(bundle).flatMap((file) =>
+          file.type === "chunk" ? [{ ...file, size: file.code.length }] : [],
+        ),
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   test: {
@@ -79,6 +97,7 @@ export default defineConfig(({ mode }) => ({
     wasm(),
     react(),
     nodePolyfills(),
+    collectPrecachedChunks(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
@@ -89,6 +108,14 @@ export default defineConfig(({ mode }) => ({
         // crawlers only: keep the 13 OG PNGs and per-route HTML shells out of the precache.
         // stats.html is the on-demand bundle report (see visualizer below).
         globIgnores: ["**/node_modules/**", "og/**", "playground/**/index.html", "stats.html"],
+        // Precache only the app shell and the light playgrounds. The others, with their
+        // editors, formatters and workers, are cached on first use (playground-assets).
+        manifestTransforms: [
+          (entries) => ({
+            manifest: entries.filter(({ url }) => isPrecached(url, precachedChunks)),
+            warnings: [],
+          }),
+        ],
         cleanupOutdatedCaches: true,
         // Auto-activate a new SW without waiting for a client SKIP_WAITING message.
         // Without this, a fresh SW can stay stuck in "waiting" while a stale SW keeps
@@ -125,10 +152,29 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
+            // Scripts of the playgrounds the user opens. Their names carry a content
+            // hash, so a cached copy never goes stale; old versions expire. Files loaded
+            // before this SW controlled the page (first visit) are added to the same
+            // cache by src/utils/warmAssetCache.ts.
+            urlPattern: /\/assets\/[^/?]+\.js$/,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "playground-assets",
+              // The copies added by warmAssetCache were requested with other headers than a
+              // module import, so a `Vary: Origin` response would never match.
+              matchOptions: { ignoreVary: true },
+              expiration: {
+                maxEntries: 150,
+                maxAgeSeconds: 60 * 60 * 24 * 60,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
             // The sql.js and php-wasm binaries are large and only needed when SQL or PHP
             // runs, so they are not precached: cache them on first use instead. Their
-            // file names carry a content hash, so a cached copy never goes stale. Their
-            // JS loaders are ordinary build chunks, already precached.
+            // file names carry a content hash, so a cached copy never goes stale.
             urlPattern: /\.wasm$/,
             handler: "CacheFirst",
             options: {

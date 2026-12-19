@@ -1,6 +1,7 @@
 import { Component, createRef, type ReactNode } from "react";
 import { withTranslation, type WithTranslation } from "react-i18next";
 import { Icon } from "@/components/common/Icon";
+import { isChunkLoadError } from "@/utils/chunkLoadError";
 
 interface ErrorBoundaryOwnProps {
   children: ReactNode;
@@ -38,6 +39,11 @@ class ErrorBoundaryBase extends Component<ErrorBoundaryProps, ErrorBoundaryState
   }
 
   handleReset = () => {
+    // React.lazy and the browser both remember a failed chunk: only a reload retries it.
+    if (isChunkLoadError(this.state.error)) {
+      window.location.reload();
+      return;
+    }
     this.setState({ hasError: false, error: null });
   };
 
@@ -45,6 +51,7 @@ class ErrorBoundaryBase extends Component<ErrorBoundaryProps, ErrorBoundaryState
     const { t, name } = this.props;
 
     if (this.state.hasError) {
+      const isChunkError = isChunkLoadError(this.state.error);
       return (
         <div className="flex min-h-[400px] flex-col items-center justify-center gap-6 rounded border border-danger bg-surface p-8 text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface">
@@ -59,8 +66,10 @@ class ErrorBoundaryBase extends Component<ErrorBoundaryProps, ErrorBoundaryState
             >
               {name ? t("error.title", { name }) : t("error.titleDefault")}
             </h2>
-            <p className="max-w-sm text-sm text-text-muted">{t("error.message")}</p>
-            {this.state.error && (
+            <p className="max-w-sm text-sm text-text-muted">
+              {t(isChunkError ? "error.notDownloaded" : "error.message")}
+            </p>
+            {this.state.error && !isChunkError && (
               <p className="mt-2 max-w-sm truncate font-mono text-xs text-danger">
                 {this.state.error.message}
               </p>
