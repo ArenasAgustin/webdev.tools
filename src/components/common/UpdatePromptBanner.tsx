@@ -5,7 +5,8 @@ import { Icon } from "@/components/common/Icon";
 /**
  * Non-blocking "new version available" notice with a Reload button.
  * Rendered in normal flow at the bottom of the app shell, like the install banner,
- * so it never covers page controls. The page reloads only when the user asks.
+ * so it never covers page controls. Shown only when the update cannot be applied on its
+ * own without losing work (see useServiceWorkerUpdate).
  */
 export function UpdatePromptBanner() {
   const { t } = useTranslation();
