@@ -10,7 +10,7 @@ describe("Types", () => {
     });
 
     it("includes all existing modes", () => {
-      type AllModes = "json" | "js" | "html" | "css" | "php" | "sql";
+      type AllModes = "json" | "js" | "html" | "css" | "php" | "sql" | "sass";
       expectTypeOf<PlaygroundMode>().toEqualTypeOf<AllModes>();
     });
 
@@ -27,7 +27,7 @@ describe("Types", () => {
     });
 
     it("includes all expected languages", () => {
-      type AllLangs = "json" | "javascript" | "html" | "css" | "php" | "sql";
+      type AllLangs = "json" | "javascript" | "html" | "css" | "php" | "sql" | "scss" | "less" | "plaintext";
       expectTypeOf<MonacoLanguage>().toEqualTypeOf<AllLangs>();
     });
 

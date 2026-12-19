@@ -11,6 +11,12 @@ import type { HtmlFormatConfig, HtmlMinifyConfig, HtmlCleanConfig } from "@/type
 import type { CssFormatConfig, CssMinifyConfig, CssCleanConfig } from "@/types/css";
 import type { PhpFormatConfig } from "@/types/php";
 import type { SqlFormatConfig, SqlMinifyConfig } from "@/types/sql";
+import {
+  DEFAULT_SASS_FORMAT_CONFIG,
+  DEFAULT_SASS_MINIFY_CONFIG,
+  type SassFormatConfig,
+  type SassMinifyConfig,
+} from "@/types/sass";
 import { INDENT_OPTIONS } from "@/types/format";
 import {
   DEFAULT_JSON_FORMAT_CONFIG,
@@ -45,6 +51,8 @@ import {
   removePhpToolsConfig,
   saveSqlToolsConfig,
   removeSqlToolsConfig,
+  saveSassToolsConfig,
+  removeSassToolsConfig,
 } from "@/services/storage";
 import { Icon } from "@/components/common/Icon";
 
@@ -114,13 +122,24 @@ interface SqlConfigModalProps {
   onMinifyConfigChange: (config: SqlMinifyConfig) => void;
 }
 
+interface SassConfigModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  mode: "sass";
+  formatConfig: SassFormatConfig;
+  onFormatConfigChange: (config: SassFormatConfig) => void;
+  minifyConfig: SassMinifyConfig;
+  onMinifyConfigChange: (config: SassMinifyConfig) => void;
+}
+
 type ConfigModalProps =
   | JsonConfigModalProps
   | JsConfigModalProps
   | HtmlConfigModalProps
   | CssConfigModalProps
   | PhpConfigModalProps
-  | SqlConfigModalProps;
+  | SqlConfigModalProps
+  | SassConfigModalProps;
 
 const MODE_LABELS: Record<string, string> = {
   json: "JSON",
@@ -129,6 +148,7 @@ const MODE_LABELS: Record<string, string> = {
   css: "CSS",
   php: "PHP",
   sql: "SQL",
+  sass: "Sass / Less",
 };
 
 export function ConfigModal(props: ConfigModalProps) {
@@ -159,6 +179,7 @@ export function ConfigModal(props: ConfigModalProps) {
     else if (props.mode === "css") props.onFormatConfigChange(updated as CssFormatConfig);
     else if (props.mode === "php") props.onFormatConfigChange(updated as PhpFormatConfig);
     else if (props.mode === "sql") props.onFormatConfigChange(updated as SqlFormatConfig);
+    else if (props.mode === "sass") props.onFormatConfigChange(updated as SassFormatConfig);
     else props.onFormatConfigChange(updated as JsonFormatConfig);
   };
   const updateMinify = (patch: Record<string, unknown>) => {
@@ -171,6 +192,7 @@ export function ConfigModal(props: ConfigModalProps) {
     else if (props.mode === "html") props.onMinifyConfigChange(updated as HtmlMinifyConfig);
     else if (props.mode === "css") props.onMinifyConfigChange(updated as CssMinifyConfig);
     else if (props.mode === "sql") props.onMinifyConfigChange(updated);
+    else if (props.mode === "sass") props.onMinifyConfigChange(updated as SassMinifyConfig);
     else props.onMinifyConfigChange(updated as JsonMinifyConfig);
   };
 
@@ -197,6 +219,10 @@ export function ConfigModal(props: ConfigModalProps) {
       props.onFormatConfigChange({ dialect: "sql", tabWidth: 2, autoCopy: false });
       props.onMinifyConfigChange({ autoCopy: false });
       removeSqlToolsConfig();
+    } else if (props.mode === "sass") {
+      props.onFormatConfigChange(DEFAULT_SASS_FORMAT_CONFIG);
+      props.onMinifyConfigChange(DEFAULT_SASS_MINIFY_CONFIG);
+      removeSassToolsConfig();
     } else {
       props.onFormatConfigChange(DEFAULT_JSON_FORMAT_CONFIG);
       props.onMinifyConfigChange(DEFAULT_JSON_MINIFY_CONFIG);
@@ -228,6 +254,8 @@ export function ConfigModal(props: ConfigModalProps) {
       savePhpToolsConfig({ format: props.formatConfig });
     } else if (props.mode === "sql") {
       saveSqlToolsConfig({ format: props.formatConfig, minify: props.minifyConfig });
+    } else if (props.mode === "sass") {
+      saveSassToolsConfig({ format: props.formatConfig, minify: props.minifyConfig });
     } else {
       saveJsonToolsConfig({
         format: props.formatConfig,

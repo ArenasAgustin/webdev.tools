@@ -5,10 +5,13 @@
 export function outputIdleKey({
   hasMinify,
   hasExecute,
+  executeLabelKey,
 }: {
   hasMinify: boolean;
   hasExecute: boolean;
+  executeLabelKey?: string;
 }): string {
+  if (hasExecute && executeLabelKey === "actions.compile") return "editor.outputIdleCompile";
   if (hasMinify && hasExecute) return "editor.outputIdle";
   if (hasExecute) return "editor.outputIdleFormatRun";
   if (hasMinify) return "editor.outputIdleFormatMinify";

@@ -2,7 +2,7 @@ import type { Plugin } from "prettier";
 import { format as prettierFormat } from "prettier/standalone";
 import type { IndentStyle } from "@/types/format";
 
-export type PrettierParser = "babel" | "json-stringify" | "html" | "css";
+export type PrettierParser = "babel" | "json-stringify" | "html" | "css" | "scss" | "less";
 
 const loadScriptPlugins = (): Promise<Plugin>[] => [
   import("prettier/plugins/babel").then((module) => module.default),
@@ -21,7 +21,9 @@ const loadMarkupPlugin = (): Promise<Plugin> =>
  * only in template literals, so those plugins wait until `input` has a backtick.
  */
 export const loadPrettierPlugins = (parser: PrettierParser, input = ""): Promise<Plugin[]> => {
-  if (parser === "css") return Promise.all([loadStylePlugin()]);
+  if (parser === "css" || parser === "scss" || parser === "less") {
+    return Promise.all([loadStylePlugin()]);
+  }
   if (parser === "html" || (parser === "babel" && input.includes("`"))) {
     return Promise.all([...loadScriptPlugins(), loadMarkupPlugin(), loadStylePlugin()]);
   }

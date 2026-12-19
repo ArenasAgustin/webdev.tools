@@ -35,6 +35,7 @@ PWA de herramientas para desarrolladores web. React 19 + Vite 6 + TypeScript 5.9
 - [x] PHP — format, validate, parse, highlight errors, execute (client-side via `@php-wasm/web`, lazy load ~15MB)
   - Stack: `php-parser` (AST/validate) + formatter heurístico propio + `@php-wasm/web` para ejecución
   - Servicios en `services/php/transform.ts`, `services/php/phpExecutor.ts`, adapter `usePhpPlaygroundActions`, página `PhpPlayground.tsx`
+- [x] Sass / Less — compila SCSS, Sass indentado y Less a CSS; format (SCSS y Less), minify
 - [x] SQL — format, validate, minify, execute (SQLite WASM via sql.js)
 - [x] Colors — conversión entre formatos de color
 - [x] Hash — generación de hashes
@@ -76,7 +77,6 @@ Nada por ahora.
 - [x] URL encoder/decoder
 - [ ] JWT decoder
 - [ ] TypeScript playground
-- [ ] SASS/SCSS/LESS playground
 - [ ] Transformación de JSON a TOML, CSV, XML, YAML
 - [ ] Convertidor de unidades de CSS
 - [ ] Generador de QR codes

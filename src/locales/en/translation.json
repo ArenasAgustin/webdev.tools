@@ -62,7 +62,8 @@
     "viewShortcuts": "View keyboard shortcuts",
     "configure": "Configure tools",
     "execute": "Execute",
-    "cleanEmpty": "Clean empty"
+    "cleanEmpty": "Clean empty",
+    "compile": "Compile"
   },
   "toolbar": {
     "title": "Tools",
@@ -191,7 +192,8 @@
     "panelsLabel": "Editor panels",
     "labelInput": "A — Input",
     "labelOutput": "B — Output · {{action}}",
-    "labelOutputIdle": "B — Output"
+    "labelOutputIdle": "B — Output",
+    "outputIdleCompile": "Compile, format or minify to see a result"
   },
   "password": {
     "aria": {
@@ -509,6 +511,9 @@
     "sql": {
       "executed": "Query executed successfully",
       "reset": "Database reset"
+    },
+    "sass": {
+      "compiled": "{{language}} compiled successfully"
     }
   },
   "validation": {
@@ -599,6 +604,15 @@
       "executeError": "Error running SQL",
       "resetError": "Error resetting the database",
       "loadError": "Could not load the SQL engine. Check your connection and run the query again."
+    },
+    "sass": {
+      "loadError": "Could not load the compiler. Check your connection and compile again.",
+      "compileError": "Error compiling",
+      "importUnavailable": "Files cannot be imported: only the modules built into Sass (sass:math, sass:color…)",
+      "formatUnsupported": "The indented Sass syntax cannot be formatted. Compile and minify do work."
     }
+  },
+  "sass": {
+    "dialect": "Language"
   }
 }

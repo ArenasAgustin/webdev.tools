@@ -41,4 +41,9 @@ export const CUSTOM_PATHS = {
     SHIELD,
     ["path", { d: "M8.5 7.5h7l-.4 4H9.2M15.1 11.5l-.4 4.5-2.7 1-2.7-1-.2-1.8" }],
   ],
+  /** Shield with an S, after the CSS mark: Sass and Less compile to CSS. */
+  "lang-sass": [
+    SHIELD,
+    ["path", { d: "M15 9a3 2.2 0 0 0-3-1.8c-1.7 0-3 .9-3 2.2 0 3 6.2 1.9 6.2 4.9 0 1.4-1.4 2.4-3.2 2.4a3.2 2.4 0 0 1-3.2-2" }],
+  ],
 } as const satisfies Record<string, IconNode>;

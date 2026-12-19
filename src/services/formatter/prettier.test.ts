@@ -11,6 +11,8 @@ const loadedParsers = async (parser: PrettierParser, input?: string) => {
 describe("loadPrettierPlugins", () => {
   it("loads only the PostCSS plugin for CSS", async () => {
     expect(await loadedParsers("css")).toEqual(["css"]);
+    expect(await loadedParsers("scss")).toEqual(["css"]);
+    expect(await loadedParsers("less")).toEqual(["css"]);
   });
 
   it("loads only the JavaScript plugins for JSON", async () => {
@@ -30,6 +32,8 @@ describe("loadPrettierPlugins", () => {
 describe("formatWithPrettier", () => {
   it.each<[PrettierParser, string, string]>([
     ["css", "a{color:red}", "a {\n  color: red;\n}"],
+    ["scss", "$a:1px;.b{&:hover{top:$a}}", "$a: 1px;\n.b {\n  &:hover {\n    top: $a;\n  }\n}"],
+    ["less", "@a:1px;.b{top:@a}", "@a: 1px;\n.b {\n  top: @a;\n}"],
     ["json-stringify", '{"a":1}', '{\n  "a": 1\n}'],
     ["babel", "const a=1", "const a = 1;"],
     ["babel", "const a=css`a{color:red}`", "const a = css`\n  a {\n    color: red;\n  }\n`;"],

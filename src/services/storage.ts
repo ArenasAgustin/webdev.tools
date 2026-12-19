@@ -9,6 +9,7 @@ import type { HtmlToolsConfig } from "@/types/html";
 import type { PhpToolsConfig } from "@/types/php";
 import type { CssToolsConfig } from "@/types/css";
 import type { SqlToolsConfig } from "@/types/sql";
+import { SASS_DIALECTS, type SassDialect, type SassToolsConfig } from "@/types/sass";
 
 const getStorage = (): Storage | null => {
   if (typeof window !== "undefined" && window.localStorage) {
@@ -44,6 +45,11 @@ export const STORAGE_KEYS = {
   PWA_INSTALL_DISMISSED: "pwaInstallDismissed",
   LAST_SQL: "lastSql",
   SQL_TOOLS_CONFIG: "sqlToolsConfig",
+  LAST_SCSS: "lastScss",
+  LAST_SASS: "lastSass",
+  LAST_LESS: "lastLess",
+  SASS_DIALECT: "sassDialect",
+  SASS_TOOLS_CONFIG: "sassToolsConfig",
   TIMESTAMP_INPUT: "timestampInput",
   TIMESTAMP_TIMEZONE: "timestampTimezone",
   COLORS_INPUT: "colorsInput",
@@ -373,3 +379,42 @@ export function saveSqlToolsConfig(config: Partial<SqlToolsConfig>): boolean {
 export function removeSqlToolsConfig(): boolean {
   return removeItem(STORAGE_KEYS.SQL_TOOLS_CONFIG);
 }
+
+// ============================================
+// Sass / Less Playground storage helpers
+// ============================================
+
+const LAST_SASS_KEYS: Record<SassDialect, string> = {
+  scss: STORAGE_KEYS.LAST_SCSS,
+  sass: STORAGE_KEYS.LAST_SASS,
+  less: STORAGE_KEYS.LAST_LESS,
+};
+
+/** Load the last input of a dialect from localStorage */
+export const loadLastSass = (dialect: SassDialect) =>
+  loadLastInput(LAST_SASS_KEYS[dialect], dialect);
+
+/** Save the last input of a dialect to localStorage */
+export const saveLastSass = (dialect: SassDialect, value: string): boolean =>
+  saveLastInput(LAST_SASS_KEYS[dialect], dialect, value);
+
+/** Load the selected dialect; SCSS when nothing valid is stored */
+export function loadSassDialect(): SassDialect {
+  const saved = getItem<SassDialect>(STORAGE_KEYS.SASS_DIALECT);
+  return saved && SASS_DIALECTS.includes(saved) ? saved : "scss";
+}
+
+/** Save the selected dialect to localStorage */
+export const saveSassDialect = (dialect: SassDialect): boolean =>
+  setItem(STORAGE_KEYS.SASS_DIALECT, dialect);
+
+/** Load Sass / Less tools configuration from localStorage */
+export const loadSassToolsConfig = () =>
+  getItem<Partial<SassToolsConfig>>(STORAGE_KEYS.SASS_TOOLS_CONFIG);
+
+/** Save Sass / Less tools configuration to localStorage */
+export const saveSassToolsConfig = (config: Partial<SassToolsConfig>): boolean =>
+  setItem(STORAGE_KEYS.SASS_TOOLS_CONFIG, config);
+
+/** Remove Sass / Less tools configuration from localStorage */
+export const removeSassToolsConfig = (): boolean => removeItem(STORAGE_KEYS.SASS_TOOLS_CONFIG);

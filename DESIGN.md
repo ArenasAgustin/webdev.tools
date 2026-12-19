@@ -275,7 +275,7 @@ Fondo `surface`, borde `line-strong`, overlay `overlay` al 70%. Los toasts van c
 Todos los íconos viven en el repo como SVG (`src/components/common/icons/`) y se muestran con el componente `Icon` (`src/components/common/Icon.tsx`). No hay dependencia de una librería de íconos.
 
 - **Estilo único:** grilla de 24, trazo `currentColor` de 1.75, extremos y uniones redondeados, sin relleno.
-- **Origen:** la mayoría viene de [lucide](https://lucide.dev) (licencia ISC, aviso en `LICENSE-lucide.txt`); las marcas de lenguaje (JS, PHP, HTML, CSS) y GitHub están dibujadas en el mismo estilo, en `customPaths.ts`.
+- **Origen:** la mayoría viene de [lucide](https://lucide.dev) (licencia ISC, aviso en `LICENSE-lucide.txt`); las marcas de lenguaje (JS, PHP, HTML, CSS, Sass) y GitHub están dibujadas en el mismo estilo, en `customPaths.ts`.
 - **Tamaño y color:** heredan el tamaño (`1em`) y el color del texto que los rodea, así que se ajustan con utilidades de texto.
 - **Accesibilidad:** son decorativos por defecto (`aria-hidden`); con `label` pasan a tener nombre accesible.
 - No se usan clases de Font Awesome: un test de guarda lo impide.

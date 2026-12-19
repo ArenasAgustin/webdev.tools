@@ -11,6 +11,7 @@ import { passwordConfig } from "./password/password.config";
 import { timestampConfig } from "./timestamp/timestamp.config";
 import { phpPlaygroundConfig } from "./php/php.config";
 import { sqlPlaygroundConfig } from "./sql/sql.config";
+import { sassPlaygroundConfig } from "./sass/sass.config";
 import { base64Config } from "./base64/base64.config";
 import { urlConfig } from "./url/url.config";
 
@@ -43,6 +44,11 @@ const entries: RegistryEntry[] = [
     config: cssPlaygroundConfig,
     load: () =>
       import("./css/CssPlayground").then((m) => ({ default: m.CssPlayground })),
+  },
+  {
+    config: sassPlaygroundConfig,
+    load: () =>
+      import("./sass/SassPlayground").then((m) => ({ default: m.SassPlayground })),
   },
   {
     config: phpPlaygroundConfig,

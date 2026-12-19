@@ -7,6 +7,7 @@ import { jsPlaygroundConfig } from "./js/js.config";
 import { jsonPlaygroundConfig } from "./json/json.config";
 import { phpPlaygroundConfig } from "./php/php.config";
 import { sqlPlaygroundConfig } from "./sql/sql.config";
+import { sassPlaygroundConfig } from "./sass/sass.config";
 import { getJsonPathQuickExamples, getJsonPathTips } from "./json/jsonPathTips";
 
 const configs = [
@@ -16,6 +17,7 @@ const configs = [
   jsonPlaygroundConfig,
   phpPlaygroundConfig,
   sqlPlaygroundConfig,
+  sassPlaygroundConfig,
 ];
 
 describe("playground config i18n", () => {

@@ -13,6 +13,8 @@ export interface UseToolbarConfigParams<M extends string, TFormat, TMinify> {
   modal: { isOpen: boolean; setIsOpen: (open: boolean) => void };
   /** Execute action handler (JS) — prepended before Format */
   handleExecute?: () => void;
+  /** i18n key that names the execute action */
+  executeLabelKey?: string;
   /** Disables and shows spinner on all transform buttons while an operation is running */
   isProcessing?: boolean;
   /** Handler to open the keyboard shortcuts modal */
@@ -70,6 +72,7 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
   setMinifyConfig,
   modal,
   handleExecute,
+  executeLabelKey = "actions.execute",
   handleClean,
   cleanConfig,
   setCleanConfig,
@@ -84,7 +87,7 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
       actions.push({
         id: "execute",
         shortcut: "execute",
-        label: t("actions.execute"),
+        label: t(executeLabelKey),
         icon: "play",
         variant: "primary",
         onClick: handleExecute,
@@ -138,6 +141,7 @@ export function useToolbarConfig<M extends string, TFormat, TMinify, TClean = un
     handleFormat,
     handleMinify,
     handleExecute,
+    executeLabelKey,
     handleClean,
     isProcessing,
     onOpenShortcuts,
