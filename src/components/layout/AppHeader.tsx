@@ -123,11 +123,13 @@ export function AppHeader() {
               aria-label={t("search.openLabel")}
               aria-keyshortcuts="Control+K"
               aria-haspopup="dialog"
-              className="inline-flex min-h-target items-center gap-2 rounded border border-line-strong px-3 font-sans text-action text-text transition-colors hover:bg-surface"
+              className="inline-flex min-h-target min-w-target items-center justify-center gap-2 rounded border border-line-strong px-3 font-sans text-action text-text transition-colors hover:bg-surface"
             >
               <Icon name="search" />
-              <span>{t("search.button")}</span>
-              <kbd aria-hidden="true">Ctrl K</kbd>
+              <span className="hidden min-[380px]:inline">{t("search.button")}</span>
+              <kbd aria-hidden="true" className="hidden sm:inline">
+                Ctrl K
+              </kbd>
             </button>
           </div>
         </div>

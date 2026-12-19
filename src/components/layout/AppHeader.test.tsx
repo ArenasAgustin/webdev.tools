@@ -48,6 +48,15 @@ describe("AppHeader", () => {
     expect(document.querySelector('nav [aria-current="page"]')).toBeNull();
   });
 
+  it("shrinks the search button on phones without losing its accessible name", () => {
+    renderAt("/");
+    const button = screen.getByRole("button", { name: "Buscar herramientas y comandos (Ctrl K)" });
+    // The shortcut needs a keyboard, and the text does not fit next to the brand at 360px.
+    expect(within(button).getByText("Ctrl K")).toHaveClass("hidden", "sm:inline");
+    expect(within(button).getByText("Buscar")).toHaveClass("hidden", "min-[380px]:inline");
+    expect(button).toHaveClass("min-h-target", "min-w-target");
+  });
+
   it("hides the tool nav below 640px and keeps the search button visible", () => {
     renderAt("/");
     const nav = screen.getByRole("navigation", { name: "Herramientas" });
