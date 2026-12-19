@@ -614,5 +614,33 @@
   },
   "sass": {
     "dialect": "Lenguaje"
+  },
+  "jwt": {
+    "inputLabel": "Token",
+    "inputPlaceholder": "Pegá un JWT o el header Authorization completo...",
+    "privacy": "El token se decodifica en tu equipo: no se envía ni se guarda.",
+    "header": "Header",
+    "payload": "Payload",
+    "copy": "Copiar",
+    "copyHeader": "Copiar header",
+    "copyPayload": "Copiar payload",
+    "copied": "Copiado al portapapeles",
+    "copyError": "No se pudo copiar al portapapeles",
+    "clear": "Limpiar",
+    "statusValid": "Vigente según sus fechas",
+    "statusExpired": "Vencido",
+    "statusNotYetValid": "Todavía no es válido",
+    "statusNoExpiration": "Sin fecha de vencimiento",
+    "statusInvalidDates": "Fechas inválidas: exp y nbf deben ser segundos desde 1970",
+    "signatureNotVerified": "La firma no se verifica: cualquiera puede haber escrito este contenido.",
+    "unsigned": "Este token no tiene firma: cualquiera puede haber escrito este contenido.",
+    "claimIat": "Emitido",
+    "claimNbf": "Válido desde",
+    "claimExp": "Vence",
+    "claimAuthTime": "Autenticación",
+    "errorFormat": "No es un JWT: debe tener tres partes separadas por puntos",
+    "errorEncrypted": "Es un token cifrado (JWE): no se puede leer sin la clave",
+    "errorHeader": "El header no es JSON codificado en base64url",
+    "errorPayload": "El payload no es JSON codificado en base64url"
   }
 }
